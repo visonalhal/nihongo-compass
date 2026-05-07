@@ -1,0 +1,21 @@
+# Nihongo N3 Compass
+
+一套面向 JLPT N3 直考的日语学习笔记，从 N5/N4 地基补强一路推进到 N3 语法、词汇、阅读、听力和综合练习。
+
+## 内容目录
+
+- `00-roadmap.md` - N3 直考路线图
+- `01-checklist.md` - 掌握度 Checklist
+- `02-foundation.md` - N5/N4 地基复盘
+- `03-verbs.md` - 动词活用全表
+- `04-particles.md` - 助词体系
+- `05-grammar-patterns.md` - N3 语法句型速查
+- `06-vocab-kanji.md` - 高频词汇和汉字
+- `07-reading.md` - 阅读题型和解题方法
+- `08-listening.md` - 听力场景和陷阱
+- `09-keigo-adverbs-connectors.md` - 敬语、副词、接续词强化
+- `10-practice.md` - 综合练习和复盘
+
+## 使用方式
+
+建议先阅读 `00-roadmap.md` 建立整体路线，再用 `01-checklist.md` 做自测。基础薄弱时先补 `02-foundation.md` 到 `04-particles.md`，之后按语法、词汇、阅读、听力和综合练习推进。
