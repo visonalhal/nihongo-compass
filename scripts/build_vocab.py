@@ -21,6 +21,7 @@ RAW_DIR = ROOT / "data" / "vocab" / "raw" / "open-anki-jlpt-decks"
 DATA_DIR = ROOT / "data" / "vocab"
 VOCAB_DIR = ROOT / "vocab"
 TRANSLATION_CACHE = DATA_DIR / "translation-cache.csv"
+ZH_OVERRIDES = DATA_DIR / "zh-overrides.csv"
 SOURCE_COMMIT = "1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0"
 SOURCE_BASE = f"https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/{SOURCE_COMMIT}/src"
 SOURCE_NAME = "open-anki-jlpt-decks"
@@ -36,6 +37,7 @@ OUTPUT_FIELDS = [
     "pos_guess",
     "inflection_type",
     "study_domain",
+    "semantic_group",
     "scene",
     "subcategory",
     "priority",
@@ -584,6 +586,8 @@ DOMAIN_ORDER = (
     "动作动词",
     "性质/状态/形容词/副词",
     "阅读抽象词/因果/变化/评价/比较",
+    "自然/动物/天气/物品",
+    "方位/数量/助数词",
 )
 DOMAIN_PAGE_SPECS = [
     ("01-life-body-home.md", "生活/身体/家庭/住所", "生活、身体、家庭、住所"),
@@ -593,8 +597,25 @@ DOMAIN_PAGE_SPECS = [
     ("05-actions-verbs.md", "动作动词", "动作动词"),
     ("06-qualities-adjectives-adverbs.md", "性质/状态/形容词/副词", "性质、状态、形容词、副词"),
     ("07-reading-abstract.md", "阅读抽象词/因果/变化/评价/比较", "阅读抽象词、因果、变化、评价、比较"),
+    ("08-nature-weather-things.md", "自然/动物/天气/物品", "自然、动物、天气、物品"),
+    ("09-direction-quantity-counters.md", "方位/数量/助数词", "方位、数量、助数词"),
 ]
 DOMAIN_SLUGS = {domain: filename for filename, domain, _title in DOMAIN_PAGE_SPECS}
+SEMANTIC_GROUP_ORDER = {
+    "生活/身体/家庭/住所": ("家族称谓", "身体部位", "医疗健康", "住所房间", "家务日用品", "方位位置", "其他生活"),
+    "人际/沟通/情绪/态度": ("称呼人物", "关系交往", "说话沟通", "情绪感受", "态度评价", "记忆思考", "其他人际"),
+    "学校/考试/公司/职场/服务": ("学校场所", "学生教师", "课程学习", "考试作业", "公司组织", "职业身份", "会议业务", "电话邮政服务", "其他职场服务"),
+    "时间/数字/交通/购物/餐饮": ("时间日期", "数字数量", "价格金钱", "交通移动", "购物商品", "饮食餐厅", "衣物穿戴", "其他消费交通"),
+    "动作动词": ("移动到达", "出入放置", "穿戴生活", "说话交流", "感知认知", "给予取得", "制作工作", "变化开始结束", "情绪反应", "其他动作"),
+    "性质/状态/形容词/副词": ("い形容词", "な形容词", "程度副词", "频率时间副词", "方式状态副词", "评价状态", "其他性质状态"),
+    "阅读抽象词/因果/变化/评价/比较": ("原因结果", "变化增减", "比较差异", "判断评价", "方法条件", "社会文化", "组织制度", "数量范围", "抽象状态", "其他抽象"),
+    "自然/动物/天气/物品": ("动物", "天气自然", "植物", "物品工具", "其他自然物品"),
+    "方位/数量/助数词": ("方位位置", "数字数量", "助数词", "范围顺序", "其他方位数量"),
+}
+SEMANTIC_GROUP_RANK = {
+    domain: {group: index for index, group in enumerate(groups)}
+    for domain, groups in SEMANTIC_GROUP_ORDER.items()
+}
 VERB_TYPE_ORDER = ("五段动词", "一段动词", "する动词", "する名词", "来る", "复合/表达型动词", "其他动词")
 ADJ_ADV_TYPE_ORDER = ("い形容词", "な形容词", "形容词表达", "副词", "其他")
 OLD_VOCAB_FILES = [
@@ -677,8 +698,231 @@ I_ADJECTIVES = {
     "寒い",
     "熱い",
     "冷たい",
+    "明るい",
+    "うるさい",
 }
 I_ADJECTIVE_FALSE_POSITIVES = {"お手洗い", "はい", "下さい", "嫌い", "きれい", "綺麗"}
+BUILTIN_ZH_OVERRIDES = {
+    "妹": "妹妹",
+    "弟": "弟弟",
+    "おじいさん": "祖父；老爷爷",
+    "おばあさん": "祖母；老奶奶",
+    "お風呂": "浴室；洗澡",
+    "バス": "公交车；巴士",
+    "走る": "跑；行驶",
+    "駆ける": "跑；奔跑",
+    "戻る": "返回；回到原处",
+    "死ぬ": "死；死亡",
+    "背中": "背部；后背",
+    "帰宅": "回家",
+    "帰り": "回程；归途",
+    "具体": "具体",
+    "手段": "手段；方法",
+    "方法": "方法；办法",
+    "具合": "情况；状态；身体状况",
+    "状態": "状态",
+    "現状": "现状",
+    "症状": "症状",
+    "調子": "状态；情况；语调",
+    "景気": "经济状况；景气",
+    "格": "等级；资格；格",
+    "刑事": "刑事；刑警",
+    "器用": "灵巧；手巧",
+    "経由": "经由；经过",
+    "便": "航班；班次；便利",
+    "後ろ": "后面；后方",
+    "裏": "背面；反面；里面",
+    "鼠": "老鼠",
+    "細かい": "细小；详细",
+    "記録": "记录",
+    "国家": "国家",
+    "国民": "国民；公民",
+    "国": "国家；故乡",
+    "国会": "国会；议会",
+    "議会": "议会；国会",
+    "議員": "议员",
+    "国境": "国境；边境",
+    "郡": "郡；地区",
+    "高校生": "高中生",
+    "姉妹": "姐妹",
+    "従兄弟": "表兄弟；堂兄弟",
+    "従姉妹": "表姐妹；堂姐妹",
+    "鳥": "鸟",
+    "そば": "旁边；附近",
+    "大丈夫": "没关系；不要紧",
+    "お弁当": "便当",
+    "お皿": "盘子",
+    "お腹": "肚子",
+    "かばん": "包",
+    "おまわりさん": "警察",
+    "あそこ": "那里；那个地方",
+    "あちら": "那边；那位",
+    "あっち": "那边",
+    "ここ": "这里；这个地方",
+    "こちら": "这边；这位",
+    "こっち": "这边",
+    "そこ": "那里；那个地方",
+    "そちら": "那边；您那里",
+    "そっち": "那边",
+    "これ": "这个",
+    "それ": "那个",
+    "あれ": "那个",
+    "上": "上面；在上方",
+    "下": "下面；在下方",
+    "前": "前面；以前",
+    "右": "右边",
+    "左": "左边",
+    "向こう": "对面；那边",
+    "外": "外面",
+    "明るい": "明亮；开朗",
+    "うるさい": "吵闹；烦人",
+    "～個": "个；小物品量词",
+    "～冊": "册；书本量词",
+    "～匹": "匹；小动物量词",
+    "～台": "台；车辆/机器量词",
+    "～杯": "杯；杯数量词",
+    "～枚": "张；薄片量词",
+    "～階": "层；楼层量词",
+    "～人": "人；人数/国籍后缀",
+    "～軒": "户；栋；房屋量词",
+    "～敗": "败；失败次数",
+    "～中": "正在……；……之中",
+}
+FAMILY_EXPRESSIONS = {
+    "おじいさん",
+    "おばあさん",
+    "お兄さん",
+    "お姉さん",
+    "お母さん",
+    "お父さん",
+    "兄",
+    "姉",
+    "妹",
+    "弟",
+    "母",
+    "父",
+    "祖母",
+    "祖父",
+    "母親",
+    "父親",
+    "家族",
+    "家庭",
+    "一家",
+    "兄弟",
+    "姉妹",
+    "従兄弟",
+    "従姉妹",
+    "両親",
+    "親",
+    "子供",
+}
+COUNTER_EXPRESSIONS = {
+    "～個",
+    "～冊",
+    "～匹",
+    "～台",
+    "～杯",
+    "～枚",
+    "～階",
+    "～人",
+    "～軒",
+    "～敗",
+    "～番",
+    "～回",
+    "～度",
+    "～本",
+    "～つ",
+}
+DIRECTION_EXPRESSIONS = {
+    "後ろ",
+    "裏",
+    "前",
+    "後",
+    "右",
+    "左",
+    "上",
+    "下",
+    "中",
+    "外",
+    "向こう",
+    "隣",
+    "側",
+    "そば",
+    "辺り",
+    "周り",
+    "ここ",
+    "そこ",
+    "あそこ",
+    "こちら",
+    "そちら",
+    "あちら",
+    "こっち",
+    "そっち",
+    "あっち",
+    "これ",
+    "それ",
+    "あれ",
+}
+ANIMAL_NATURE_EXPRESSIONS = {
+    "鼠",
+    "鳥",
+    "犬",
+    "猫",
+    "牛",
+    "馬",
+    "魚",
+    "虫",
+    "森",
+    "林",
+    "木",
+    "花",
+    "草",
+    "空",
+    "海",
+    "山",
+    "川",
+    "雨",
+    "雪",
+    "風",
+    "雲",
+}
+PROFESSION_EXPRESSIONS = {
+    "医者",
+    "歯医者",
+    "医師",
+    "博士",
+    "先生",
+    "教師",
+    "公務員",
+    "運転手",
+    "歌手",
+    "作家",
+    "助手",
+    "店員",
+    "課長",
+    "部長",
+    "社長",
+    "主婦",
+}
+BODY_PART_EXPRESSIONS = {
+    "体",
+    "身体",
+    "頭",
+    "顔",
+    "手",
+    "足",
+    "脚",
+    "足; 脚",
+    "腕",
+    "背中",
+    "歯",
+    "全身",
+    "髪の毛",
+    "身",
+    "身長",
+    "体温",
+    "体重",
+}
 
 
 def read_csv(path: Path) -> List[dict]:
@@ -715,6 +959,11 @@ def keyword_in_chunk(keyword: str, chunk: str) -> bool:
     return keyword in chunk
 
 
+def text_has_any(expression: str, meaning: str, keywords: Iterable[str]) -> bool:
+    lower = meaning.lower()
+    return any(keyword in expression or keyword_in_chunk(keyword.lower(), lower) for keyword in keywords)
+
+
 def offline_translate_chunk(chunk: str) -> str:
     if chunk in EXACT_ZH:
         return EXACT_ZH[chunk]
@@ -722,6 +971,56 @@ def offline_translate_chunk(chunk: str) -> str:
     if found:
         return "、".join(dict.fromkeys(found))
     return ""
+
+
+def zh_key(expression: str, reading: str) -> str:
+    return f"{clean_text(expression)}\t{clean_text(reading)}"
+
+
+def load_zh_overrides() -> Dict[str, str]:
+    overrides = {}
+    if not ZH_OVERRIDES.exists():
+        return overrides
+    with ZH_OVERRIDES.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            expression = clean_text(row.get("expression", ""))
+            reading = clean_text(row.get("reading", ""))
+            meaning_zh = clean_text(row.get("meaning_zh", ""))
+            if expression and reading and meaning_zh:
+                overrides[zh_key(expression, reading)] = meaning_zh
+    return overrides
+
+
+def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
+    en = clean_text(meaning_en).lower()
+    zh = clean_text(meaning_zh)
+    if not zh:
+        return True
+    if re.search(r"[A-Za-z]{3,}", zh):
+        return True
+    if len(zh) > 80:
+        return True
+    if "镜子不当行为" in zh or "守财奴悲惨" in zh:
+        return True
+    if "counter" in en and "柜台" in zh:
+        return True
+    if "to run" in en and zh == "运行":
+        return True
+    if ("back" in en or "behind" in en or "rear" in en) and "回来" in zh:
+        return True
+    if "mouse" in en and "鼠标" in zh:
+        return True
+    if "means" in en and "意味着" in zh:
+        return True
+    if "concrete" in en and "混凝土" in zh:
+        return True
+    if "diet" in en and "饮食" in zh:
+        return True
+    return False
+
+
+def clean_translation_or_review(meaning_en: str, meaning_zh: str) -> str:
+    return "待补中文" if is_suspicious_zh(meaning_en, meaning_zh) else clean_text(meaning_zh)
 
 
 def translate_meaning(meaning: str, translation_cache: Optional[Mapping[str, str]] = None) -> str:
@@ -734,7 +1033,24 @@ def translate_meaning(meaning: str, translation_cache: Optional[Mapping[str, str
             parts.append(translation_cache[chunk])
         else:
             parts.append("需校对")
-    return "；".join(dict.fromkeys(parts)) or "需校对"
+    result = "；".join(dict.fromkeys(parts)) or "待补中文"
+    return clean_translation_or_review(meaning, result)
+
+
+def translate_entry(
+    expression: str,
+    reading: str,
+    meaning: str,
+    translation_cache: Optional[Mapping[str, str]] = None,
+    zh_overrides: Optional[Mapping[str, str]] = None,
+) -> str:
+    surface = first_expression(expression)
+    keyed = zh_key(expression, reading)
+    if surface in BUILTIN_ZH_OVERRIDES:
+        return BUILTIN_ZH_OVERRIDES[surface]
+    if zh_overrides and keyed in zh_overrides:
+        return clean_translation_or_review(meaning, zh_overrides[keyed])
+    return translate_meaning(meaning, translation_cache)
 
 
 def first_expression(expression: str) -> str:
@@ -860,10 +1176,35 @@ def classify_subcategory(scene: str, expression: str, meaning: str) -> str:
 
 def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -> str:
     lower = meaning.lower()
+    surface = first_expression(expression)
     if pos == "动词":
         return "动作动词"
     if pos in {"形容词", "副词"}:
         return "性质/状态/形容词/副词"
+    if surface in {"大丈夫"}:
+        return "性质/状态/形容词/副词"
+    if surface in {"お弁当"}:
+        return "时间/数字/交通/购物/餐饮"
+    if surface in {"お腹"}:
+        return "生活/身体/家庭/住所"
+    if surface in {"おまわりさん"}:
+        return "学校/考试/公司/职场/服务"
+    if surface in {"お皿", "かばん"}:
+        return "自然/动物/天气/物品"
+    if surface in COUNTER_EXPRESSIONS or keyword_in_chunk("counter", lower):
+        return "方位/数量/助数词"
+    if surface in DIRECTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below"]):
+        return "方位/数量/助数词"
+    if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "cousin", "family", "parent"]):
+        return "生活/身体/家庭/住所"
+    if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "face", "foot", "leg", "arm", "back of body", "tooth"]):
+        return "生活/身体/家庭/住所"
+    if surface in ANIMAL_NATURE_EXPRESSIONS or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat", "weather", "rain", "snow", "wind", "tree", "flower"]):
+        return "自然/动物/天气/物品"
+    if surface in {"国家", "国民", "国境", "制度", "組織", "団体", "政府", "具体", "手段"} or text_has_any(expression, meaning, ["state", "country", "nation", "citizen", "system", "organization"]):
+        return "阅读抽象词/因果/变化/评价/比较"
+    if surface in PROFESSION_EXPRESSIONS and surface not in {"医者", "歯医者", "医師", "博士"}:
+        return "学校/考试/公司/职场/服务"
     if scene in {"医院/身体/生活"}:
         return "生活/身体/家庭/住所"
     if scene in {"人际沟通/情绪/态度"}:
@@ -872,15 +1213,159 @@ def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -
         return "学校/考试/公司/职场/服务"
     if scene in {"交通/时间/数字", "购物/餐厅/服务"}:
         return "时间/数字/交通/购物/餐饮"
-    if any(keyword in lower or keyword in expression for keyword in ["body", "home", "house", "family", "room", "身体", "家", "部屋"]):
+    if text_has_any(expression, meaning, ["home", "house", "room", "身体", "部屋", "住所"]):
         return "生活/身体/家庭/住所"
-    if any(keyword in lower or keyword in expression for keyword in ["say", "talk", "feel", "friend", "person", "話", "言", "友", "人"]):
+    if text_has_any(expression, meaning, ["say", "talk", "feel", "friend", "話", "言", "友"]):
         return "人际/沟通/情绪/态度"
-    if any(keyword in lower or keyword in expression for keyword in ["school", "work", "company", "service", "学校", "仕事", "会社"]):
+    if text_has_any(expression, meaning, ["school", "work", "company", "service", "学校", "仕事", "会社"]):
         return "学校/考试/公司/职场/服务"
-    if any(keyword in lower or keyword in expression for keyword in ["time", "train", "buy", "food", "price", "時間", "駅", "買", "食"]):
+    if text_has_any(expression, meaning, ["time", "train", "buy", "food", "price", "時間", "駅", "買", "食"]):
         return "时间/数字/交通/购物/餐饮"
     return "阅读抽象词/因果/变化/评价/比较"
+
+
+def classify_semantic_group(expression: str, reading: str, meaning: str, pos: str, inflection_type: str, study_domain: str) -> str:
+    surface = first_expression(expression)
+    lower = meaning.lower()
+    if study_domain == "生活/身体/家庭/住所":
+        if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "grandfather", "grandmother", "cousin", "family", "parent"]):
+            return "家族称谓"
+        if text_has_any(expression, meaning, ["hospital", "doctor", "medicine", "illness", "health", "病院", "医者", "薬", "病気", "健康", "手術", "退院", "回復"]):
+            return "医疗健康"
+        if text_has_any(expression, meaning, ["right", "left", "direction", "右", "左", "向こう"]):
+            return "方位位置"
+        if text_has_any(expression, meaning, ["home", "house", "room", "address", "rent", "家", "宅", "部屋", "住所", "住宅", "居間", "家賃"]):
+            return "住所房间"
+        if text_has_any(expression, meaning, ["bath", "clean", "towel", "furniture", "housework", "風呂", "掃除", "タオル", "家具", "家事"]):
+            return "家务日用品"
+        if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "face", "foot", "leg", "arm", "back", "tooth"]):
+            return "身体部位"
+        return "其他生活"
+    if study_domain == "人际/沟通/情绪/态度":
+        if text_has_any(expression, meaning, ["person", "people", "child", "guest", "人", "方", "子"]):
+            return "称呼人物"
+        if text_has_any(expression, meaning, ["friend", "relationship", "invite", "meet", "友", "仲", "誘", "会"]):
+            return "关系交往"
+        if text_has_any(expression, meaning, ["say", "talk", "speak", "tell", "ask", "言", "話", "聞", "質問"]):
+            return "说话沟通"
+        if text_has_any(expression, meaning, ["happy", "sad", "angry", "worry", "feel", "嬉", "悲", "怒", "心配", "気持"]):
+            return "情绪感受"
+        if text_has_any(expression, meaning, ["like", "hate", "opinion", "attitude", "好", "嫌", "意見"]):
+            return "态度评价"
+        if text_has_any(expression, meaning, ["think", "remember", "forget", "思", "覚", "忘"]):
+            return "记忆思考"
+        return "其他人际"
+    if study_domain == "学校/考试/公司/职场/服务":
+        if surface in {"先生", "学生", "生徒", "留学生", "大学生", "高校生"} or text_has_any(expression, meaning, ["teacher", "student", "professor"]):
+            return "学生教师"
+        if text_has_any(expression, meaning, ["school", "university", "library", "office", "学校", "大学", "図書館", "事務所", "研究室"]):
+            return "学校场所"
+        if text_has_any(expression, meaning, ["class", "lesson", "lecture", "study", "practice", "education", "授業", "講義", "勉強", "練習", "教育", "研究"]):
+            return "课程学习"
+        if text_has_any(expression, meaning, ["exam", "test", "homework", "answer", "question", "試験", "宿題", "答", "質問", "点"]):
+            return "考试作业"
+        if text_has_any(expression, meaning, ["company", "department", "president", "会社", "社長", "課長", "部長", "組織"]):
+            return "公司组织"
+        if surface in PROFESSION_EXPRESSIONS or text_has_any(expression, meaning, ["worker", "servant", "driver", "singer", "writer", "clerk", "職員"]):
+            return "职业身份"
+        if text_has_any(expression, meaning, ["meeting", "business", "report", "plan", "会議", "仕事", "予定", "計画", "用事", "報告"]):
+            return "会议业务"
+        if text_has_any(expression, meaning, ["phone", "mail", "post", "service", "電話", "郵便", "受付", "客"]):
+            return "电话邮政服务"
+        return "其他职场服务"
+    if study_domain == "时间/数字/交通/购物/餐饮":
+        if text_has_any(expression, meaning, ["time", "day", "week", "month", "year", "hour", "minute", "時間", "日", "週", "月", "年", "分"]):
+            return "时间日期"
+        if text_has_any(expression, meaning, ["number", "count", "how many", "番", "数", "一", "二", "三"]):
+            return "数字数量"
+        if text_has_any(expression, meaning, ["price", "money", "yen", "pay", "円", "値段", "金", "払"]):
+            return "价格金钱"
+        if text_has_any(expression, meaning, ["train", "station", "bus", "car", "traffic", "travel", "駅", "電車", "車", "交通", "旅行", "乗"]):
+            return "交通移动"
+        if text_has_any(expression, meaning, ["buy", "sell", "shop", "store", "goods", "product", "買", "売", "店", "商品"]):
+            return "购物商品"
+        if text_has_any(expression, meaning, ["food", "meal", "restaurant", "drink", "eat", "bread", "tea", "食", "飲", "料理", "パン", "茶"]):
+            return "饮食餐厅"
+        if text_has_any(expression, meaning, ["clothes", "shirt", "wear", "服", "シャツ", "着"]):
+            return "衣物穿戴"
+        return "其他消费交通"
+    if study_domain == "动作动词":
+        if text_has_any(expression, meaning, ["go", "come", "arrive", "return", "walk", "run", "move", "行", "来", "着", "帰", "歩", "走", "動"]):
+            return "移动到达"
+        if text_has_any(expression, meaning, ["enter", "leave", "put", "place", "open", "close", "入", "出", "置", "開", "閉"]):
+            return "出入放置"
+        if text_has_any(expression, meaning, ["wear", "bathe", "sleep", "wash", "穿", "浴", "寝", "洗", "脱"]):
+            return "穿戴生活"
+        if text_has_any(expression, meaning, ["say", "speak", "ask", "call", "tell", "言", "話", "聞", "呼", "頼"]):
+            return "说话交流"
+        if text_has_any(expression, meaning, ["see", "look", "hear", "think", "know", "understand", "remember", "見", "思", "知", "分", "覚"]):
+            return "感知认知"
+        if text_has_any(expression, meaning, ["give", "receive", "take", "get", "borrow", "lend", "buy", "sell", "上げ", "取", "借", "貸", "買", "売"]):
+            return "给予取得"
+        if text_has_any(expression, meaning, ["make", "work", "write", "read", "teach", "study", "作", "働", "書", "読", "教", "習"]):
+            return "制作工作"
+        if text_has_any(expression, meaning, ["change", "start", "finish", "increase", "decrease", "become", "始", "終", "変", "増", "減", "なる"]):
+            return "变化开始结束"
+        if text_has_any(expression, meaning, ["happy", "angry", "worry", "surprised", "困", "怒", "驚", "喜"]):
+            return "情绪反应"
+        return "其他动作"
+    if study_domain == "性质/状态/形容词/副词":
+        if surface in {"大丈夫"}:
+            return "评价状态"
+        if inflection_type == "い形容词":
+            return "い形容词"
+        if inflection_type == "な形容词":
+            return "な形容词"
+        if text_has_any(expression, meaning, ["very", "much", "more", "程度", "かなり", "とても"]):
+            return "程度副词"
+        if text_has_any(expression, meaning, ["often", "always", "usually", "suddenly", "time", "いつも", "よく", "急"]):
+            return "频率时间副词"
+        if pos == "副词":
+            return "方式状态副词"
+        if text_has_any(expression, meaning, ["good", "bad", "important", "necessary", "possible", "良", "悪", "大切", "必要"]):
+            return "评价状态"
+        return "其他性质状态"
+    if study_domain == "阅读抽象词/因果/变化/评价/比较":
+        if text_has_any(expression, meaning, ["reason", "cause", "result", "effect", "理由", "原因", "結果", "影響"]):
+            return "原因结果"
+        if text_has_any(expression, meaning, ["change", "increase", "decrease", "変", "増", "減"]):
+            return "变化增减"
+        if text_has_any(expression, meaning, ["compare", "difference", "same", "違", "比", "同"]):
+            return "比较差异"
+        if text_has_any(expression, meaning, ["opinion", "evaluate", "important", "necessary", "意味", "意見", "評価", "重要", "必要"]):
+            return "判断评价"
+        if text_has_any(expression, meaning, ["method", "condition", "case", "方法", "条件", "場合"]):
+            return "方法条件"
+        if text_has_any(expression, meaning, ["society", "culture", "社会", "文化"]):
+            return "社会文化"
+        if text_has_any(expression, meaning, ["organization", "system", "country", "団体", "制度", "国家"]):
+            return "组织制度"
+        if text_has_any(expression, meaning, ["number", "amount", "range", "数量", "範囲", "全"]):
+            return "数量范围"
+        if text_has_any(expression, meaning, ["state", "condition", "thing", "matter", "状態", "様子", "事"]):
+            return "抽象状态"
+        return "其他抽象"
+    if study_domain == "自然/动物/天气/物品":
+        if surface in {"鼠", "鳥", "犬", "猫", "牛", "馬", "魚", "虫"} or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat"]):
+            return "动物"
+        if text_has_any(expression, meaning, ["weather", "rain", "snow", "wind", "sky", "雨", "雪", "風", "空", "雲"]):
+            return "天气自然"
+        if text_has_any(expression, meaning, ["tree", "flower", "grass", "木", "花", "草"]):
+            return "植物"
+        if surface in {"お皿", "かばん"} or text_has_any(expression, meaning, ["tool", "machine", "thing", "object", "bag", "plate", "dish", "道具", "機械", "物"]):
+            return "物品工具"
+        return "其他自然物品"
+    if study_domain == "方位/数量/助数词":
+        if surface in COUNTER_EXPRESSIONS or keyword_in_chunk("counter", lower):
+            return "助数词"
+        if surface in DIRECTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below"]):
+            return "方位位置"
+        if text_has_any(expression, meaning, ["number", "amount", "many", "few", "count", "数", "量"]):
+            return "数字数量"
+        if text_has_any(expression, meaning, ["order", "rank", "range", "first", "last", "番", "順"]):
+            return "范围顺序"
+        return "其他方位数量"
+    return "其他"
 
 
 def priority_for(level: str, scene: str, pos: str) -> str:
@@ -894,23 +1379,30 @@ def priority_for(level: str, scene: str, pos: str) -> str:
     return str(base + 1)
 
 
-def normalize_row(level: str, row: Mapping[str, str], translation_cache: Optional[Mapping[str, str]] = None) -> dict:
+def normalize_row(
+    level: str,
+    row: Mapping[str, str],
+    translation_cache: Optional[Mapping[str, str]] = None,
+    zh_overrides: Optional[Mapping[str, str]] = None,
+) -> dict:
     expression = clean_text(row.get("expression", ""))
     reading = clean_text(row.get("reading", ""))
     meaning_en = clean_text(row.get("meaning", ""))
     scene = classify_scene(expression, meaning_en)
     pos = guess_pos(expression, reading, meaning_en)
     inflection_type = classify_inflection_type(expression, reading, meaning_en, pos)
+    study_domain = classify_study_domain(expression, meaning_en, pos, scene)
     return {
         "level": level,
         "seen_in_levels": level,
         "expression": expression,
         "reading": reading,
         "meaning_en": meaning_en,
-        "meaning_zh": translate_meaning(meaning_en, translation_cache),
+        "meaning_zh": translate_entry(expression, reading, meaning_en, translation_cache, zh_overrides),
         "pos_guess": pos,
         "inflection_type": inflection_type,
-        "study_domain": classify_study_domain(expression, meaning_en, pos, scene),
+        "study_domain": study_domain,
+        "semantic_group": classify_semantic_group(expression, reading, meaning_en, pos, inflection_type, study_domain),
         "scene": scene,
         "subcategory": classify_subcategory(scene, expression, meaning_en),
         "priority": priority_for(level, scene, pos),
@@ -922,12 +1414,13 @@ def normalize_row(level: str, row: Mapping[str, str], translation_cache: Optiona
 def build_entries(
     rows_by_level: Mapping[str, Iterable[Mapping[str, str]]],
     translation_cache: Optional[Mapping[str, str]] = None,
+    zh_overrides: Optional[Mapping[str, str]] = None,
 ) -> List[dict]:
     by_key: Dict[tuple, dict] = {}
     seen: Dict[tuple, set] = {}
     for level in LEVELS:
         for row in rows_by_level.get(level, []):
-            entry = normalize_row(level, row, translation_cache)
+            entry = normalize_row(level, row, translation_cache, zh_overrides)
             if not entry["expression"] or not entry["reading"]:
                 continue
             key = (entry["expression"], entry["reading"])
@@ -958,10 +1451,25 @@ def load_translation_cache() -> Dict[str, str]:
 def write_translation_cache(cache: Mapping[str, str]) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     with TRANSLATION_CACHE.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["meaning_en", "meaning_zh"])
+        writer = csv.DictWriter(handle, fieldnames=["meaning_en", "meaning_zh"], lineterminator="\n")
         writer.writeheader()
         for meaning_en in sorted(cache):
             writer.writerow({"meaning_en": meaning_en, "meaning_zh": cache[meaning_en]})
+
+
+def write_zh_overrides(entries: List[dict]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with ZH_OVERRIDES.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["expression", "reading", "meaning_zh"], lineterminator="\n")
+        writer.writeheader()
+        for entry in sorted(entries, key=lambda item: (LEVEL_RANK[item["level"]], item["expression"], item["reading"])):
+            writer.writerow(
+                {
+                    "expression": entry["expression"],
+                    "reading": entry["reading"],
+                    "meaning_zh": clean_translation_or_review(entry["meaning_en"], entry["meaning_zh"]),
+                }
+            )
 
 
 def collect_meaning_chunks(rows_by_level: Mapping[str, Iterable[Mapping[str, str]]]) -> List[str]:
@@ -1006,16 +1514,19 @@ def prepare_translation_cache(
     translate_online: bool = False,
 ) -> Dict[str, str]:
     cache = load_translation_cache()
+    changed = False
     chunks = collect_meaning_chunks(rows_by_level)
     for chunk in chunks:
         if chunk not in cache:
             offline = offline_translate_chunk(chunk)
             if offline:
                 cache[chunk] = offline
+                changed = True
     missing = [chunk for chunk in chunks if chunk not in cache or cache[chunk] == "需校对"]
     if translate_online and missing:
         cache.update(google_translate_batch(missing))
-    if translate_online or missing != chunks:
+        changed = True
+    if changed:
         write_translation_cache(cache)
     return cache
 
@@ -1024,7 +1535,7 @@ def write_merged_csv(entries: List[dict]) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     target = DATA_DIR / "jlpt-n3-n4-n5.csv"
     with target.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(entries)
 
@@ -1036,7 +1547,7 @@ def clipped(entries: List[dict], limit: int = 140) -> List[dict]:
 def display_zh(entry: Mapping[str, str]) -> str:
     raw = clean_text(entry.get("meaning_zh", ""))
     if not raw:
-        return "需校对"
+        return "待补中文"
     parts = []
     for part in raw.split("；"):
         part = clean_text(part)
@@ -1044,12 +1555,12 @@ def display_zh(entry: Mapping[str, str]) -> str:
             continue
         if part.startswith("待校对:"):
             translated = offline_translate_chunk(part.split(":", 1)[1].strip())
-            parts.append(translated or "需校对")
+            parts.append(translated or "待补中文")
         else:
             parts.append(part)
     cleaned = list(dict.fromkeys(parts))
     if not cleaned:
-        return "需校对"
+        return "待补中文"
     return "；".join(cleaned)
 
 
@@ -1079,26 +1590,26 @@ def page_header(title: str, objective: str, entries: List[dict]) -> str:
 
 {objective}
 
-本页收录 {len(entries)} 词。等级分布：{count_text}。学习页只显示中文释义；机器翻译已生成，后续可人工复核。
+本页收录 {len(entries)} 词。等级分布：{count_text}。学习页只显示中文释义；可疑释义会显示为 `待补中文`。
 
 ## 2. 词表
 """
 
 
-def page_tail(entries: List[dict]) -> str:
+def page_tail(entries: List[dict], start: int = 3) -> str:
     return f"""
 
-## 3. 常见搭配/例句占位
+## {start}. 常见搭配/例句占位
 
 | 日文 | 搭配/例句 | 复盘重点 |
 |---|---|---|
 | {entries[0]['expression'] if entries else ''} | 待补：把这个词放进真实句子。 | 读音、意思、搭配 |
 
-## 4. 小测
+## {start + 1}. 小测
 
 {quiz(entries)}
 
-## 5. 错题归因
+## {start + 2}. 错题归因
 
 | 错误类型 | 处理方式 |
 |---|---|
@@ -1108,7 +1619,7 @@ def page_tail(entries: List[dict]) -> str:
 | 场景错 | 判断它更常出现在听力场景还是阅读抽象语境。 |
 | 词性错 | 回看 `pos_guess` 对应的活用或用法。 |
 
-## 6. Checklist
+## {start + 3}. Checklist
 
 | 检查项 | 完成 |
 |---|---|
@@ -1122,8 +1633,22 @@ def sort_entries(entries: List[dict]) -> List[dict]:
     return sorted(
         entries,
         key=lambda item: (
+            DOMAIN_ORDER.index(item["study_domain"]) if item["study_domain"] in DOMAIN_ORDER else 99,
+            SEMANTIC_GROUP_RANK.get(item["study_domain"], {}).get(item.get("semantic_group", ""), 99),
+            int(item["priority"]),
+            LEVEL_RANK[item["level"]],
+            item["expression"],
+        ),
+    )
+
+
+def level_first_sort(entries: List[dict]) -> List[dict]:
+    return sorted(
+        entries,
+        key=lambda item: (
             LEVEL_RANK[item["level"]],
             DOMAIN_ORDER.index(item["study_domain"]) if item["study_domain"] in DOMAIN_ORDER else 99,
+            SEMANTIC_GROUP_RANK.get(item["study_domain"], {}).get(item.get("semantic_group", ""), 99),
             int(item["priority"]),
             item["expression"],
         ),
@@ -1132,18 +1657,44 @@ def sort_entries(entries: List[dict]) -> List[dict]:
 
 def chunk_entries(entries: List[dict], limit: int = 150) -> List[List[dict]]:
     ordered = sort_entries(entries)
-    return [ordered[start : start + limit] for start in range(0, len(ordered), limit)] or [[]]
+    chunks: List[List[dict]] = []
+    current: List[dict] = []
+    for group in SEMANTIC_GROUP_ORDER.get(ordered[0]["study_domain"], ()) if ordered else ():
+        grouped = [entry for entry in ordered if entry.get("semantic_group") == group]
+        if not grouped:
+            continue
+        if len(grouped) > limit:
+            if current:
+                chunks.append(current)
+                current = []
+            chunks.extend(grouped[start : start + limit] for start in range(0, len(grouped), limit))
+            continue
+        if current and len(current) + len(grouped) > limit:
+            chunks.append(current)
+            current = []
+        current.extend(grouped)
+    leftovers = [entry for entry in ordered if entry.get("semantic_group") not in SEMANTIC_GROUP_ORDER.get(entry["study_domain"], ())]
+    for entry in leftovers:
+        if current and len(current) >= limit:
+            chunks.append(current)
+            current = []
+        current.append(entry)
+    if current:
+        chunks.append(current)
+    return chunks or [[]]
 
 
 def write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
+    path.write_text(content.rstrip() + "\n", encoding="utf-8")
 
 
-def grouped_table(entries: List[dict], include_domain: bool = False, include_type: bool = False) -> str:
+def grouped_table(entries: List[dict], include_domain: bool = False, include_type: bool = False, include_semantic: bool = False) -> str:
     headers = ["日文", "读音", "中文", "等级"]
     if include_domain:
         headers.append("主题")
+    if include_semantic:
+        headers.append("小类")
     if include_type:
         headers.append("类型")
     headers.append("优先级")
@@ -1152,6 +1703,8 @@ def grouped_table(entries: List[dict], include_domain: bool = False, include_typ
         row = [entry["expression"], entry["reading"], display_zh(entry), entry["level"]]
         if include_domain:
             row.append(entry["study_domain"])
+        if include_semantic:
+            row.append(entry.get("semantic_group", ""))
         if include_type:
             row.append(entry.get("inflection_type", ""))
         row.append(entry["priority"])
@@ -1166,7 +1719,7 @@ def render_pos_word_list(entries: List[dict]) -> str:
         "",
         "这份文档是全量词表的按词性索引。主背诵路径在 `../index.md`；这里用于查表、集中复习活用和词性。",
         "",
-        "学习页只显示中文释义；机器翻译已生成，后续可人工复核。",
+        "学习页只显示中文释义；可疑释义会显示为 `待补中文`。",
         "",
         "## 词性统计",
         "",
@@ -1269,7 +1822,55 @@ def render_study_index(entries: List[dict]) -> str:
         pages = len(chunk_entries(selected))
         link = filename if pages == 1 else filename.replace(".md", "-part-1.md")
         label = title if pages == 1 else f"{title}（{pages} 页）"
-        lines.append(f"| {title} | {count} | [{label}]({link}) |")
+        group_counts = Counter(entry.get("semantic_group", "") for entry in selected)
+        summary = "、".join(f"{group}: {group_counts[group]}" for group in SEMANTIC_GROUP_ORDER[domain] if group_counts[group])
+        lines.append(f"| {title} | {count} | [{label}]({link}) | {summary} |")
+    lines[4] = "| 主题 | 数量 | 页面 | 小类摘要 |"
+    lines[5] = "|---|---:|---|---|"
+    return "\n".join(lines) + "\n"
+
+
+def semantic_groups_for_entries(entries: List[dict]) -> List[tuple[str, List[dict]]]:
+    if not entries:
+        return []
+    domain = entries[0]["study_domain"]
+    ordered_groups = SEMANTIC_GROUP_ORDER.get(domain, ())
+    result = []
+    for group in ordered_groups:
+        grouped = [entry for entry in entries if entry.get("semantic_group") == group]
+        if grouped:
+            result.append((group, sort_entries(grouped)))
+    extra_groups = sorted({entry.get("semantic_group", "") for entry in entries} - set(ordered_groups) - {""})
+    for group in extra_groups:
+        grouped = [entry for entry in entries if entry.get("semantic_group") == group]
+        if grouped:
+            result.append((group, sort_entries(grouped)))
+    return result
+
+
+def render_study_page(title: str, objective: str, entries: List[dict]) -> str:
+    counts = Counter(entry["level"] for entry in entries)
+    count_text = "、".join(f"{level}: {counts[level]}" for level in LEVELS if counts[level])
+    groups = semantic_groups_for_entries(entries)
+    lines = [
+        f"# {title}",
+        "",
+        "## 1. 本页目标",
+        "",
+        objective,
+        "",
+        f"本页收录 {len(entries)} 词。等级分布：{count_text}。学习页只显示中文释义；可疑释义会显示为 `待补中文`。",
+        "",
+        "## 2. 小类目录",
+        "",
+        "| 小类 | 数量 |",
+        "|---|---:|",
+    ]
+    lines.extend(f"| {group} | {len(group_entries)} |" for group, group_entries in groups)
+    lines.extend(["", "## 3. 词表"])
+    for group, group_entries in groups:
+        lines.extend(["", f"### {group}", "", table_rows(group_entries)])
+    lines.append(page_tail(entries, start=4))
     return "\n".join(lines) + "\n"
 
 
@@ -1324,7 +1925,7 @@ def render_all_words(entries: List[dict]) -> str:
         "",
         "这是合并后的全量 Markdown 总表。等级只作为难度参考；主背诵建议从 `study/README.md` 进入。",
         "",
-        grouped_table(entries, include_domain=True),
+        grouped_table(entries, include_domain=True, include_semantic=True),
     ]
     return "\n".join(lines) + "\n"
 
@@ -1354,8 +1955,7 @@ def write_study_pages(entries: List[dict]) -> None:
             if not chunk:
                 continue
             target_name = filename if len(selected) <= 150 else filename.replace(".md", f"-part-{index}.md")
-            body = page_header(title, f"按主题背：{domain}。表格保留等级列，只作难度参考。", chunk)
-            body += "\n" + table_rows(chunk) + page_tail(chunk)
+            body = render_study_page(title, f"按主题背：{domain}。表格保留等级列，只作难度参考。", chunk)
             write_text(study_dir / target_name, body)
 
     by_pos_dir = VOCAB_DIR / "by-pos"
@@ -1417,6 +2017,7 @@ def write_data_readme(entries: List[dict]) -> None:
         "## 文件",
         "",
         "- `raw/open-anki-jlpt-decks/n3.csv`、`n4.csv`、`n5.csv`：原始 CSV。",
+        "- `zh-overrides.csv`：表达式级中文释义覆盖表，键为 `expression + reading`。",
         "- `jlpt-n3-n4-n5.csv`：合并、去重、分类后的本地词库。",
         "- `../../vocab/index.md`：Markdown 词表总入口。",
         "- `../../vocab/study/`：融合 N3/N4/N5 后按主题拆分的主背诵页。",
@@ -1446,10 +2047,11 @@ def write_data_readme(entries: List[dict]) -> None:
             "| `level` | 去重后的最低等级，N5 优先于 N4，N4 优先于 N3。 |",
             "| `seen_in_levels` | 原始来源里出现过的等级。 |",
             "| `meaning_en` | 原始英文释义。 |",
-            "| `meaning_zh` | 批量生成中文释义，必须允许后续人工校对。 |",
+            "| `meaning_zh` | 中文释义；表达式级覆盖表优先，可疑项显示为 `待补中文`。 |",
             "| `pos_guess` | 规则推断的词性。 |",
             "| `inflection_type` | 动词、形容词、副词等的细分类型。 |",
             "| `study_domain` | 主背诵路径使用的统一主题。 |",
+            "| `semantic_group` | study 页面内使用的二级语义小类。 |",
             "| `scene` | 保留的旧场景参考字段，不再作为 Markdown 主结构。 |",
             "| `needs_review` | 中文释义和分类是否需要校对；当前默认 `yes`。 |",
         ]
@@ -1481,7 +2083,7 @@ def write_index(entries: List[dict]) -> None:
         *[f"- {level}: {counts[level]} 词。" for level in LEVELS if counts[level]],
         "- 数据源：`data/vocab/raw/open-anki-jlpt-decks/*.csv`。",
         "- 合并结果：`data/vocab/jlpt-n3-n4-n5.csv`。",
-        "- 学习页只显示中文释义；机器翻译已生成，后续可人工复核。",
+        "- 学习页只显示中文释义；可疑释义会显示为 `待补中文`。",
         "- CSV 内部保留英文源释义，`needs_review=yes` 表示需要后续校对。",
         "",
         "## 2. 入口",
@@ -1517,7 +2119,7 @@ def write_index(entries: List[dict]) -> None:
             "",
             "| 易错点 | 正确做法 |",
             "|---|---|",
-            "| 机器翻译别盲信 | 背词时先用中文释义，复盘时修正明显不顺的词。 |",
+            "| 可疑释义别硬背 | 看到 `待补中文` 时先查词典，再补进 `data/vocab/zh-overrides.csv`。 |",
             "| 只看等级 | N3 默认吃掉 N4/N5 地基，要按主题混合复习。 |",
             "| 不背搭配 | 每个错词至少补一个例句或固定搭配。 |",
             "| 自他动词不分 | 回到 `vocab/by-pos/verbs.md` 和 `03-verbs.md`。 |",
@@ -1543,7 +2145,7 @@ def check(entries: List[dict]) -> int:
         return 1
     problems = []
     for index, entry in enumerate(entries, 1):
-        for field in ["expression", "reading", "level", "study_domain", "scene", "meaning_en"]:
+        for field in ["expression", "reading", "level", "study_domain", "semantic_group", "scene", "meaning_en"]:
             if not entry.get(field):
                 problems.append(f"row {index} missing {field}")
     if problems:
@@ -1572,7 +2174,9 @@ def build(force_download: bool = False, translate_online: bool = False) -> List[
     download_raw(force=force_download)
     rows = load_raw_rows()
     translation_cache = prepare_translation_cache(rows, translate_online=translate_online)
-    entries = build_entries(rows, translation_cache=translation_cache)
+    zh_overrides = load_zh_overrides()
+    entries = build_entries(rows, translation_cache=translation_cache, zh_overrides=zh_overrides)
+    write_zh_overrides(entries)
     write_merged_csv(entries)
     write_data_readme(entries)
     write_study_pages(entries)

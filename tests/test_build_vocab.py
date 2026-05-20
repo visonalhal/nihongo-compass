@@ -3,7 +3,15 @@ import tempfile
 from pathlib import Path
 
 import scripts.build_vocab as build_vocab
-from scripts.build_vocab import build_entries, display_zh, render_pos_word_list, table_rows, translate_meaning
+from scripts.build_vocab import (
+    build_entries,
+    display_zh,
+    is_suspicious_zh,
+    render_all_words,
+    render_pos_word_list,
+    table_rows,
+    translate_meaning,
+)
 
 
 class BuildVocabTest(unittest.TestCase):
@@ -94,6 +102,45 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["静か"]["pos_guess"], "形容词")
         self.assertEqual(by_expression["静か"]["inflection_type"], "な形容词")
         self.assertNotEqual(by_expression["お手洗い"]["pos_guess"], "形容词")
+
+    def test_assigns_semantic_groups_for_study_pages(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "お母さん", "reading": "おかあさん", "meaning": "mother", "tags": "", "guid": "mother"},
+                {"expression": "お父さん", "reading": "おとうさん", "meaning": "father", "tags": "", "guid": "father"},
+                {"expression": "妹", "reading": "いもうと", "meaning": "younger sister", "tags": "", "guid": "sister"},
+                {"expression": "姉", "reading": "あね", "meaning": "older sister", "tags": "", "guid": "older-sister"},
+                {"expression": "医者", "reading": "いしゃ", "meaning": "doctor", "tags": "", "guid": "doctor"},
+                {"expression": "病院", "reading": "びょういん", "meaning": "hospital", "tags": "", "guid": "hospital"},
+                {"expression": "薬", "reading": "くすり", "meaning": "medicine", "tags": "", "guid": "medicine"},
+                {"expression": "先生", "reading": "せんせい", "meaning": "teacher, professor", "tags": "", "guid": "teacher"},
+                {"expression": "学生", "reading": "がくせい", "meaning": "student", "tags": "", "guid": "student"},
+                {"expression": "学校", "reading": "がっこう", "meaning": "school", "tags": "", "guid": "school"},
+            ],
+            "N4": [
+                {"expression": "公務員", "reading": "こうむいん", "meaning": "government worker, public servant", "tags": "", "guid": "public-servant"},
+                {"expression": "運転手", "reading": "うんてんしゅ", "meaning": "driver, chauffeur", "tags": "", "guid": "driver"},
+            ],
+            "N3": [
+                {"expression": "歌手", "reading": "かしゅ", "meaning": "singer", "tags": "", "guid": "singer"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        for expression in ["お母さん", "お父さん", "妹", "姉"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "家族称谓")
+        for expression in ["医者", "病院", "薬"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "医疗健康")
+        self.assertEqual(by_expression["先生"]["semantic_group"], "学生教师")
+        self.assertEqual(by_expression["学生"]["semantic_group"], "学生教师")
+        self.assertEqual(by_expression["学校"]["semantic_group"], "学校场所")
+        for expression in ["公務員", "運転手", "歌手"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "职业身份")
+
+        self.assertEqual(by_expression["妹"]["meaning_zh"], "妹妹")
+        self.assertEqual(by_expression["お母さん"]["meaning_zh"], "母亲")
 
     def test_translation_keywords_do_not_match_inside_unrelated_words(self):
         rows_by_level = {
@@ -187,6 +234,90 @@ class BuildVocabTest(unittest.TestCase):
     def test_translate_meaning_uses_translation_cache_for_real_chinese(self):
         self.assertEqual(translate_meaning("to eat", {"to eat": "吃"}), "吃")
 
+    def test_suspicious_translation_patterns_are_blocked(self):
+        self.assertTrue(is_suspicious_zh("record, minutes, document", "记录；分钟镜子不当行为守财奴悲惨的不幸味噌想念薄雾错误误会护城河移动电话模型中等现代修改水分模具"))
+        self.assertTrue(is_suspicious_zh("counter for small items", "小件物品柜台"))
+        self.assertTrue(is_suspicious_zh("to run", "运行"))
+        self.assertTrue(is_suspicious_zh("back (of body)", "回来"))
+        self.assertTrue(is_suspicious_zh("mouse, rat", "鼠标；老鼠"))
+        self.assertFalse(is_suspicious_zh("to run", "跑；行驶"))
+
+    def test_known_bad_meanings_are_overridden_and_not_leaked(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "バス", "reading": "バス", "meaning": "bus; bath; bass", "tags": "", "guid": "bus"},
+                {"expression": "走る", "reading": "はしる", "meaning": "to run", "tags": "", "guid": "run"},
+                {"expression": "死ぬ", "reading": "しぬ", "meaning": "to die", "tags": "", "guid": "die"},
+                {"expression": "背中", "reading": "せなか", "meaning": "back (of body)", "tags": "", "guid": "back"},
+                {"expression": "～個", "reading": "～こ", "meaning": "counter for small items (e.g., fruits, cups)", "tags": "", "guid": "ko"},
+                {"expression": "～人", "reading": "～にん", "meaning": "counter for people", "tags": "", "guid": "nin"},
+            ],
+            "N3": [
+                {"expression": "駆ける", "reading": "かける", "meaning": "to run", "tags": "", "guid": "dash"},
+                {"expression": "帰宅", "reading": "きたく", "meaning": "returning home", "tags": "", "guid": "home"},
+                {"expression": "具体", "reading": "ぐたい", "meaning": "concrete, tangible, material", "tags": "", "guid": "concrete"},
+                {"expression": "手段", "reading": "しゅだん", "meaning": "means, way, measure", "tags": "", "guid": "means"},
+                {"expression": "方法", "reading": "ほうほう", "meaning": "method, means, technique", "tags": "", "guid": "method"},
+                {"expression": "鼠", "reading": "ねずみ", "meaning": "mouse, rat", "tags": "", "guid": "mouse"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        self.assertEqual(by_expression["バス"]["meaning_zh"], "公交车；巴士")
+        self.assertEqual(by_expression["走る"]["meaning_zh"], "跑；行驶")
+        self.assertEqual(by_expression["駆ける"]["meaning_zh"], "跑；奔跑")
+        self.assertEqual(by_expression["死ぬ"]["meaning_zh"], "死；死亡")
+        self.assertEqual(by_expression["背中"]["meaning_zh"], "背部；后背")
+        self.assertEqual(by_expression["帰宅"]["meaning_zh"], "回家")
+        self.assertEqual(by_expression["具体"]["meaning_zh"], "具体")
+        self.assertEqual(by_expression["手段"]["meaning_zh"], "手段；方法")
+        self.assertEqual(by_expression["方法"]["meaning_zh"], "方法；办法")
+        self.assertEqual(by_expression["鼠"]["meaning_zh"], "老鼠")
+        self.assertEqual(by_expression["～個"]["meaning_zh"], "个；小物品量词")
+        self.assertEqual(by_expression["～人"]["meaning_zh"], "人；人数/国籍后缀")
+
+        markdown = table_rows(entries)
+        self.assertNotIn("柜台", markdown)
+        self.assertNotIn("运行", markdown)
+        self.assertNotIn("回来", markdown)
+        self.assertNotIn("鼠标", markdown)
+
+    def test_problem_words_are_routed_to_study_domains(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "兄弟", "reading": "きょうだい", "meaning": "siblings (humble), brothers and sisters", "tags": "", "guid": "siblings"},
+                {"expression": "後ろ", "reading": "うしろ", "meaning": "back, behind, rear", "tags": "", "guid": "behind"},
+                {"expression": "～冊", "reading": "～さつ", "meaning": "counter for books", "tags": "", "guid": "satsu"},
+            ],
+            "N4": [
+                {"expression": "高校生", "reading": "こうこうせい", "meaning": "high school student", "tags": "", "guid": "student"},
+            ],
+            "N3": [
+                {"expression": "国家", "reading": "こっか", "meaning": "state, country, nation", "tags": "", "guid": "nation"},
+                {"expression": "姉妹", "reading": "しまい", "meaning": "sisters", "tags": "", "guid": "sisters"},
+                {"expression": "従兄弟", "reading": "いとこ", "meaning": "cousin (male)", "tags": "", "guid": "cousin"},
+                {"expression": "鼠", "reading": "ねずみ", "meaning": "mouse, rat", "tags": "", "guid": "mouse"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        self.assertEqual(by_expression["国家"]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
+        self.assertEqual(by_expression["国家"]["semantic_group"], "组织制度")
+        self.assertEqual(by_expression["高校生"]["semantic_group"], "学生教师")
+        for expression in ["兄弟", "姉妹", "従兄弟"]:
+            self.assertEqual(by_expression[expression]["study_domain"], "生活/身体/家庭/住所")
+            self.assertEqual(by_expression[expression]["semantic_group"], "家族称谓")
+        self.assertEqual(by_expression["～冊"]["study_domain"], "方位/数量/助数词")
+        self.assertEqual(by_expression["～冊"]["semantic_group"], "助数词")
+        self.assertEqual(by_expression["後ろ"]["study_domain"], "方位/数量/助数词")
+        self.assertEqual(by_expression["後ろ"]["semantic_group"], "方位位置")
+        self.assertEqual(by_expression["鼠"]["study_domain"], "自然/动物/天气/物品")
+        self.assertEqual(by_expression["鼠"]["semantic_group"], "动物")
+
     def test_display_zh_replaces_unknown_english_with_review_marker(self):
         entry = {"meaning_zh": "待校对:to eat"}
 
@@ -219,6 +350,9 @@ class BuildVocabTest(unittest.TestCase):
             "N5": [
                 {"expression": "食べる", "reading": "たべる", "meaning": "to eat", "tags": "", "guid": "eat"},
                 {"expression": "学校", "reading": "がっこう", "meaning": "school", "tags": "", "guid": "school"},
+                {"expression": "お母さん", "reading": "おかあさん", "meaning": "mother", "tags": "", "guid": "mother"},
+                {"expression": "お父さん", "reading": "おとうさん", "meaning": "father", "tags": "", "guid": "father"},
+                {"expression": "妹", "reading": "いもうと", "meaning": "younger sister", "tags": "", "guid": "sister"},
             ],
             "N4": [
                 {"expression": "会議", "reading": "かいぎ", "meaning": "meeting, conference", "tags": "", "guid": "meeting"}
@@ -255,8 +389,18 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertFalse(old_level_dir.exists())
 
                 all_markdown = (build_vocab.VOCAB_DIR / "all.md").read_text(encoding="utf-8")
-                self.assertIn("| 日文 | 读音 | 中文 | 等级 | 主题 | 优先级 |", all_markdown)
+                self.assertIn("| 日文 | 读音 | 中文 | 等级 | 主题 | 小类 | 优先级 |", all_markdown)
                 self.assertNotIn("| 英文 |", all_markdown)
+
+                life_markdown = (build_vocab.VOCAB_DIR / "study" / "01-life-body-home.md").read_text(encoding="utf-8")
+                self.assertIn("## 2. 小类目录", life_markdown)
+                self.assertIn("### 家族称谓", life_markdown)
+                self.assertLess(life_markdown.index("お母さん"), life_markdown.index("お父さん"))
+                self.assertLess(life_markdown.index("お父さん"), life_markdown.index("妹"))
+
+                direct_all = render_all_words(entries)
+                self.assertIn("| 日文 | 读音 | 中文 | 等级 | 主题 | 小类 | 优先级 |", direct_all)
+                self.assertNotIn("| 英文 |", direct_all)
 
                 index = (tmp / "06-vocab-kanji.md").read_text(encoding="utf-8")
                 self.assertIn("vocab/index.md", index)
