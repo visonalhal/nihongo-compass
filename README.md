@@ -16,6 +16,7 @@
 - `08-listening.md` - 听力场景和陷阱
 - `09-keigo-adverbs-connectors.md` - 敬语、副词、接续词强化
 - `10-practice.md` - 综合练习和复盘
+- `11-error-log.md` - 错题本和错误类型追踪
 
 ## 使用方式
 
