@@ -223,12 +223,12 @@ N5,N5,～個,～こ,"counter for small items (e.g., fruits, cups)",个；小物�
 N5,N5,～冊,～さつ,counter for books,册；书本量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,～匹,～ひき,counter for small animals,匹；小动物量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,～台,～だい,counter for vehicles; machines,台；车辆/机器量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,～回,～かい,counter for occurrences (~ times),发生次数计数器,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,～回,～かい,counter for occurrences (~ times),回；次,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,～度,～ど,counter for occurrences; ~ degree; ~ point,发生次数计数器；〜度；～点,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,～本,～ほん,counter for long cylindrical things,长圆柱形物体计数器,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,～本,～ほん,counter for long cylindrical things,根；条；瓶；细长物量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,～杯,～はい,counter for cupfuls,杯；杯数量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,～枚,～まい,counter for flat things,张；薄片量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,～番,～ばん,~st; ~th best,〜st；〜最好的,名词,,方位/数量/助数词,助数词,交通/时间/数字,数字价格,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,～番,～ばん,~st; ~th best,第……；第几号,名词,,方位/数量/助数词,助数词,交通/时间/数字,数字价格,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,～階,～かい,counter for stories (floors) of a building,层；楼层量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,おととし,おととし,year before last,前年,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,お弁当,おべんとう,a boxed lunch,便当,名词,,时间/数字/交通/购物/餐饮,其他消费交通,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
@@ -343,7 +343,7 @@ N5,N5,お父さん,おとうさん,father (formal),父亲,名词,,生活/身体/
 N5,N5,お腹,おなか,stomach,肚子,名词,,生活/身体/家庭/住所,其他生活,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,お風呂,おふろ,a bath,浴室；洗澡,名词,,生活/身体/家庭/住所,家务日用品,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,上手,じょうず,"be good at, skillful",擅长；熟练的,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,下手,へた,"unskillful, poor",不熟练的；穷,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,下手,へた,"unskillful, poor",不擅长；笨拙,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,両親,りょうしん,"parents (lit., both parents)",父母,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,体,からだ,body; health,身体；健康,名词,,生活/身体/家庭/住所,医疗健康,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,兄,あに,(my) older brother (humble),哥哥,名词,,生活/身体/家庭/住所,家族称谓,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
@@ -1010,12 +1010,12 @@ N4,N4,床屋,とこや,barber's (shop),理发店,名词,,时间/数字/交通/�
 N4,N4,為,ため,"good, advantage, in order to",好的；优势；为了,名词,,时间/数字/交通/购物/餐饮,其他消费交通,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,食事,しょくじする,meal,饭,する名词,する名词,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,食料品,しょくりょうひん,"foodstuff, groceries",食品；杂货,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,親,おや,a parent,一位家长,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,親,おや,a parent,父母；双亲,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,お宅,おたく,(someone else's) house; home -- polite word for 家 (いえ) --,房子；礼貌,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,下宿,げしゅく,"lodging, boarding house",住宿；寄宿处,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,住所,じゅうしょ,address; place of residence,地址；居住地,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,大体,だいたい,approximately; in most cases; in general; to begin with (same as もともと),大约；大多数情况下；一般而言,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,家内,かない,(one's own) wife,妻子,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,3,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,家内,かない,(one's own) wife,妻子；内人,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,寝坊,ねぼう,sleeping in late,睡得很晚,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,手袋,てぶくろ,glove(s),手套,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,歯医者,はいしゃ,dentist,牙医,名词,,生活/身体/家庭/住所,医疗健康,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,yes
@@ -2125,9 +2125,9 @@ N3,N3,中古,ちゅうこ,"used, second-hand",使用过的；二手的,名词,,�
 N3,N3,住,じゅう,"dwelling, living",住宅；生活,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,住宅,じゅうたく,"resident, housing",居民；住房,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,住民,じゅうみん,"inhabitants, residents",居民,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,体温,たいおん,temperature (body),温度,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,体温,たいおん,temperature (body),体温,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,体育,たいいく,"physical education, gymnastics, athletics",体育教育；体操；田径运动,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,体重,たいじゅう,(body) weight,重量,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,体重,たいじゅう,(body) weight,体重,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,健康,けんこう,health(y),健康,名词,,生活/身体/家庭/住所,医疗健康,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,全体,ぜんたい,"whole, entirety, whatever (is the matter)",整体；无论如何,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,全身,ぜんしん,"the whole body, full-length (portrait)",整个身体；全长,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -2165,12 +2165,12 @@ N3,N3,生命,せいめい,life,生活,名词,,生活/身体/家庭/住所,其他
 N3,N3,画家,がか,painter,画家,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,相手,あいて,partner; addressee; the person you are talking to,合伙人；收件人；正在和你说话的人,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,睡眠,すいみん,sleep,睡觉,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,苦手,にがて,"poor (at), weak (in), dislike (of)",穷；弱；不喜欢,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,苦手,にがて,"poor (at), weak (in), dislike (of)",不擅长；不喜欢,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,足袋,たび,Japanese socks (with split toe),日本袜子,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,身,み,"body, main part",身体；主要部分,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,身体,しんたい,the body,身体,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,身長,しんちょう,"height (of body), stature",高度；身材,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,農家,のうか,"farmer, farm family",农民；家人,名词,,生活/身体/家庭/住所,家族称谓,医院/身体/生活,家庭住所,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,身長,しんちょう,"height (of body), stature",身高,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,農家,のうか,"farmer, farm family",农户；农家,名词,,生活/身体/家庭/住所,家族称谓,医院/身体/生活,家庭住所,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,針,はり,"needle, hand (e.g., clock)",针；手,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,間,ま,"space, room, pause",空间；房间；暂停,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,頭痛,ずつう,headache,头痛,名词,,生活/身体/家庭/住所,其他生活,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes

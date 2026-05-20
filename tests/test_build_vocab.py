@@ -9,6 +9,7 @@ from scripts.build_vocab import (
     is_suspicious_zh,
     render_all_words,
     render_pos_word_list,
+    render_study_page,
     table_rows,
     translate_meaning,
 )
@@ -345,6 +346,49 @@ class BuildVocabTest(unittest.TestCase):
         self.assertIn("| 食べる | たべる | 吃 | N5 | 1 |", markdown)
         self.assertNotIn("to eat", markdown)
 
+    def test_study_page_adds_learning_notes_for_semantic_groups(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "お母さん", "reading": "おかあさん", "meaning": "mother", "tags": "", "guid": "mother"},
+                {"expression": "お父さん", "reading": "おとうさん", "meaning": "father", "tags": "", "guid": "father"},
+                {"expression": "兄", "reading": "あに", "meaning": "older brother", "tags": "", "guid": "older-brother"},
+                {"expression": "お兄さん", "reading": "おにいさん", "meaning": "older brother", "tags": "", "guid": "polite-older-brother"},
+            ]
+        }
+        entries = build_entries(rows_by_level)
+
+        markdown = render_study_page("生活、身体、家庭、住所", "按主题背。", entries)
+
+        self.assertIn("### 家族称谓", markdown)
+        self.assertIn("#### 关键区别", markdown)
+        self.assertIn("自己的家人", markdown)
+        self.assertIn("别人的或礼貌称呼", markdown)
+        self.assertIn("#### 记忆方法", markdown)
+        self.assertIn("#### 常见考点", markdown)
+        self.assertLess(markdown.index("### 家族称谓"), markdown.index("#### 关键区别"))
+        self.assertLess(markdown.index("#### 关键区别"), markdown.index("#### 记忆方法"))
+        self.assertLess(markdown.index("#### 记忆方法"), markdown.index("#### 常见考点"))
+        self.assertLess(markdown.index("#### 常见考点"), markdown.index("| 日文 | 读音 | 中文 | 等级 | 优先级 |"))
+
+    def test_every_semantic_group_has_learning_notes(self):
+        all_groups = {group for groups in build_vocab.SEMANTIC_GROUP_ORDER.values() for group in groups}
+
+        self.assertEqual(set(build_vocab.SEMANTIC_GROUP_STUDY_NOTES), all_groups)
+
+    def test_pos_pages_do_not_include_study_learning_notes(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "お母さん", "reading": "おかあさん", "meaning": "mother", "tags": "", "guid": "mother"},
+                {"expression": "食べる", "reading": "たべる", "meaning": "to eat", "tags": "", "guid": "eat"},
+            ]
+        }
+        entries = build_entries(rows_by_level)
+
+        markdown = render_pos_word_list(entries)
+
+        self.assertNotIn("#### 关键区别", markdown)
+        self.assertNotIn("自己的家人", markdown)
+
     def test_write_study_pages_uses_unified_study_directory_and_all_table(self):
         rows_by_level = {
             "N5": [
@@ -395,8 +439,10 @@ class BuildVocabTest(unittest.TestCase):
                 life_markdown = (build_vocab.VOCAB_DIR / "study" / "01-life-body-home.md").read_text(encoding="utf-8")
                 self.assertIn("## 2. 小类目录", life_markdown)
                 self.assertIn("### 家族称谓", life_markdown)
-                self.assertLess(life_markdown.index("お母さん"), life_markdown.index("お父さん"))
-                self.assertLess(life_markdown.index("お父さん"), life_markdown.index("妹"))
+                self.assertIn("#### 关键区别", life_markdown)
+                family_table = life_markdown[life_markdown.index("| 日文 | 读音 | 中文 | 等级 | 优先级 |") :]
+                self.assertLess(family_table.index("お母さん"), family_table.index("お父さん"))
+                self.assertLess(family_table.index("お父さん"), family_table.index("妹"))
 
                 direct_all = render_all_words(entries)
                 self.assertIn("| 日文 | 读音 | 中文 | 等级 | 主题 | 小类 | 优先级 |", direct_all)
