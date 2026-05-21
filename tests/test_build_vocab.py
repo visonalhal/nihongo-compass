@@ -1,10 +1,14 @@
+import contextlib
+import io
 import unittest
 import tempfile
 from pathlib import Path
 
 import scripts.build_vocab as build_vocab
 from scripts.build_vocab import (
+    audit_study_entries,
     build_entries,
+    check,
     display_zh,
     is_suspicious_zh,
     render_all_words,
@@ -16,6 +20,25 @@ from scripts.build_vocab import (
 
 
 class BuildVocabTest(unittest.TestCase):
+    def minimal_entry(self, expression, reading, meaning_en, meaning_zh, study_domain, semantic_group):
+        return {
+            "level": "N5",
+            "seen_in_levels": "N5",
+            "expression": expression,
+            "reading": reading,
+            "meaning_en": meaning_en,
+            "meaning_zh": meaning_zh,
+            "pos_guess": "名词",
+            "inflection_type": "",
+            "study_domain": study_domain,
+            "semantic_group": semantic_group,
+            "scene": "阅读抽象词",
+            "subcategory": "",
+            "priority": "1",
+            "source": "test",
+            "needs_review": "no",
+        }
+
     def test_dedupes_to_lowest_level_and_keeps_seen_levels(self):
         rows_by_level = {
             "N3": [
@@ -158,7 +181,7 @@ class BuildVocabTest(unittest.TestCase):
 
         entries = build_entries(rows_by_level)
 
-        self.assertEqual(entries[0]["meaning_zh"], "警察")
+        self.assertEqual(entries[0]["meaning_zh"], "警察；警官")
 
     def test_scene_keywords_do_not_match_inside_unrelated_words(self):
         rows_by_level = {
@@ -255,7 +278,9 @@ class BuildVocabTest(unittest.TestCase):
         self.assertTrue(is_suspicious_zh("(in) charge", "收费"))
         self.assertTrue(is_suspicious_zh("mere, sole, plain", "仅仅；鞋底；普通的"))
         self.assertTrue(is_suspicious_zh("sound, note", "声音；注释"))
+        self.assertTrue(is_suspicious_zh("humor, temper, mood", "幽默；脾气；心情"))
         self.assertFalse(is_suspicious_zh("to run", "跑；行驶"))
+        self.assertFalse(is_suspicious_zh("humor", "幽默"))
 
     def test_known_bad_meanings_are_overridden_and_not_leaked(self):
         rows_by_level = {
@@ -274,6 +299,7 @@ class BuildVocabTest(unittest.TestCase):
                 {"expression": "手段", "reading": "しゅだん", "meaning": "means, way, measure", "tags": "", "guid": "means"},
                 {"expression": "方法", "reading": "ほうほう", "meaning": "method, means, technique", "tags": "", "guid": "method"},
                 {"expression": "鼠", "reading": "ねずみ", "meaning": "mouse, rat", "tags": "", "guid": "mouse"},
+                {"expression": "機嫌", "reading": "きげん", "meaning": "humor, temper, mood", "tags": "", "guid": "mood"},
             ],
         }
 
@@ -290,6 +316,7 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["手段"]["meaning_zh"], "手段；方法")
         self.assertEqual(by_expression["方法"]["meaning_zh"], "方法；办法")
         self.assertEqual(by_expression["鼠"]["meaning_zh"], "老鼠")
+        self.assertEqual(by_expression["機嫌"]["meaning_zh"], "心情；情绪；脾气")
         self.assertEqual(by_expression["～個"]["meaning_zh"], "个；小物品量词")
         self.assertEqual(by_expression["～人"]["meaning_zh"], "人；人数/国籍后缀")
 
@@ -498,6 +525,7 @@ class BuildVocabTest(unittest.TestCase):
             "收费",
             "鞋底",
             "声音；注释",
+            "幽默；脾气；心情",
         ]:
             self.assertNotIn(bad_fragment, markdown)
 
@@ -706,6 +734,330 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["公園"]["study_domain"], "自然/动物/天气/物品")
         self.assertEqual(by_expression["赤い"]["study_domain"], "性质/状态/形容词/副词")
 
+    def test_high_confidence_words_do_not_stay_in_other_groups(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "お腹", "reading": "おなか", "meaning": "stomach", "tags": "", "guid": "stomach"},
+                {"expression": "入口", "reading": "いりぐち", "meaning": "entrance", "tags": "", "guid": "entrance"},
+                {"expression": "出口", "reading": "でぐち", "meaning": "an exit", "tags": "", "guid": "exit"},
+                {"expression": "台所", "reading": "だいどころ", "meaning": "kitchen", "tags": "", "guid": "kitchen"},
+                {"expression": "庭", "reading": "にわ", "meaning": "garden", "tags": "", "guid": "garden"},
+                {"expression": "廊下", "reading": "ろうか", "meaning": "corridor", "tags": "", "guid": "corridor"},
+                {"expression": "建物", "reading": "たてもの", "meaning": "building", "tags": "", "guid": "building"},
+                {"expression": "戸", "reading": "と", "meaning": "door (Japanese style)", "tags": "", "guid": "door"},
+                {"expression": "机", "reading": "つくえ", "meaning": "desk", "tags": "", "guid": "desk"},
+                {"expression": "椅子", "reading": "いす", "meaning": "chair", "tags": "", "guid": "chair"},
+                {"expression": "窓", "reading": "まど", "meaning": "window", "tags": "", "guid": "window"},
+                {"expression": "箱", "reading": "はこ", "meaning": "box", "tags": "", "guid": "box"},
+                {"expression": "鍵", "reading": "かぎ", "meaning": "a lock; a key", "tags": "", "guid": "key"},
+                {"expression": "門", "reading": "もん", "meaning": "gate", "tags": "", "guid": "gate"},
+                {"expression": "階段", "reading": "かいだん", "meaning": "stairs", "tags": "", "guid": "stairs"},
+                {"expression": "伯母さん; 叔母さん", "reading": "おばさん", "meaning": "aunt", "tags": "", "guid": "aunt"},
+                {"expression": "伯父; 叔父さん", "reading": "おじさん", "meaning": "uncle, middle-aged man", "tags": "", "guid": "uncle"},
+                {"expression": "奥さん", "reading": "おくさん", "meaning": "(someone else's) wife (hon.)", "tags": "", "guid": "wife-polite"},
+                {"expression": "男", "reading": "おとこ", "meaning": "man, male", "tags": "", "guid": "man"},
+                {"expression": "女", "reading": "おんな", "meaning": "woman, female", "tags": "", "guid": "woman"},
+                {"expression": "切符", "reading": "きっぷ", "meaning": "a ticket", "tags": "", "guid": "ticket"},
+                {"expression": "お弁当", "reading": "おべんとう", "meaning": "a boxed lunch", "tags": "", "guid": "bento"},
+                {"expression": "お菓子", "reading": "おかし", "meaning": "confections, sweets, snack", "tags": "", "guid": "snack"},
+                {"expression": "お酒", "reading": "おさけ", "meaning": "sake; alcohol", "tags": "", "guid": "sake"},
+                {"expression": "道", "reading": "みち", "meaning": "road, street; way, directions", "tags": "", "guid": "road"},
+                {"expression": "貼る", "reading": "はる", "meaning": "to post; to paste; to attach", "tags": "", "guid": "paste"},
+                {"expression": "遊ぶ", "reading": "あそぶ", "meaning": "to play; to spend time pleasantly; to hang out", "tags": "", "guid": "play"},
+                {"expression": "降る", "reading": "ふる", "meaning": "to precipitate, to fall (e.g., rain, snow, etc.)", "tags": "", "guid": "fall-rain"},
+                {"expression": "公園", "reading": "こうえん", "meaning": "a park", "tags": "", "guid": "park"},
+                {"expression": "おもちゃ", "reading": "おもちゃ", "meaning": "a toy", "tags": "", "guid": "toy"},
+            ],
+            "N4": [
+                {"expression": "お嬢さん", "reading": "おじょうさん", "meaning": "(someone's) daughter (polite)", "tags": "", "guid": "daughter"},
+                {"expression": "お子さん", "reading": "おこさん", "meaning": "(someone else's) child (polite)", "tags": "", "guid": "child-polite"},
+                {"expression": "アルバイト", "reading": "アルバイト", "meaning": "part-time job", "tags": "", "guid": "part-time"},
+                {"expression": "復習", "reading": "ふくしゅう", "meaning": "review (of lessons), revision", "tags": "", "guid": "review"},
+                {"expression": "連絡", "reading": "れんらく", "meaning": "communication, contact, connection", "tags": "", "guid": "contact"},
+                {"expression": "出発", "reading": "しゅっぱつする", "meaning": "departure", "tags": "", "guid": "departure"},
+                {"expression": "柔道", "reading": "じゅうどう", "meaning": "judo", "tags": "", "guid": "judo"},
+                {"expression": "通り", "reading": "とおり", "meaning": "~ Street, ~ Avenue", "tags": "", "guid": "street"},
+                {"expression": "道具", "reading": "どうぐ", "meaning": "tool", "tags": "", "guid": "tool"},
+                {"expression": "アルコール", "reading": "アルコール", "meaning": "alcohol", "tags": "", "guid": "alcohol"},
+                {"expression": "予約", "reading": "よやく", "meaning": "reservation", "tags": "", "guid": "reservation"},
+                {"expression": "習慣", "reading": "しゅうかん", "meaning": "custom (in reference to culture)", "tags": "", "guid": "custom"},
+                {"expression": "安心", "reading": "あんしん", "meaning": "peace of mind, relief", "tags": "", "guid": "peace"},
+                {"expression": "不安", "reading": "ふあん", "meaning": "anxiety, uneasiness", "tags": "", "guid": "uneasy"},
+                {"expression": "為", "reading": "ため", "meaning": "good, advantage, in order to", "tags": "", "guid": "for"},
+            ],
+            "N3": [
+                {"expression": "スケジュール", "reading": "スケジュール", "meaning": "schedule", "tags": "", "guid": "schedule"},
+                {"expression": "協議", "reading": "きょうぎ", "meaning": "conference, discussion, negotiation", "tags": "", "guid": "discussion"},
+                {"expression": "図書", "reading": "としょ", "meaning": "books", "tags": "", "guid": "books"},
+                {"expression": "実験", "reading": "じっけん", "meaning": "lab work; experiment", "tags": "", "guid": "experiment"},
+                {"expression": "教科書", "reading": "きょうかしょ", "meaning": "textbook", "tags": "", "guid": "textbook"},
+                {"expression": "書類", "reading": "しょるい", "meaning": "documents, official papers", "tags": "", "guid": "documents"},
+                {"expression": "読書", "reading": "どくしょ", "meaning": "reading", "tags": "", "guid": "reading"},
+                {"expression": "通勤", "reading": "つうきん", "meaning": "commuting to work", "tags": "", "guid": "commute"},
+                {"expression": "歩道", "reading": "ほどう", "meaning": "walkway", "tags": "", "guid": "walkway"},
+                {"expression": "道路", "reading": "どうろ", "meaning": "road", "tags": "", "guid": "road2"},
+                {"expression": "鉄道", "reading": "てつどう", "meaning": "railway; railroad", "tags": "", "guid": "railway"},
+                {"expression": "会計", "reading": "かいけい", "meaning": "account, finance", "tags": "", "guid": "checkout"},
+                {"expression": "券", "reading": "けん", "meaning": "ticket, certificate", "tags": "", "guid": "ticket2"},
+                {"expression": "注文", "reading": "ちゅうもん", "meaning": "order, request", "tags": "", "guid": "order"},
+                {"expression": "酒", "reading": "さけ", "meaning": "alcohol, sake", "tags": "", "guid": "sake2"},
+                {"expression": "林", "reading": "はやし", "meaning": "woods, forest", "tags": "", "guid": "woods"},
+                {"expression": "森", "reading": "もり", "meaning": "forest", "tags": "", "guid": "forest"},
+                {"expression": "訪問", "reading": "ほうもん", "meaning": "call, visit", "tags": "", "guid": "visit"},
+                {"expression": "端", "reading": "はし", "meaning": "end (e.g., of street), edge, margin", "tags": "", "guid": "edge"},
+                {"expression": "最高", "reading": "さいこう", "meaning": "highest, supreme, the most", "tags": "", "guid": "highest"},
+                {"expression": "次第", "reading": "しだい", "meaning": "order; circumstances; immediate(ly)", "tags": "", "guid": "order-circumstance"},
+                {"expression": "順", "reading": "じゅん", "meaning": "order, turn", "tags": "", "guid": "sequence"},
+                {"expression": "高速", "reading": "こうそく", "meaning": "high speed, highway", "tags": "", "guid": "highway"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        self.assertEqual(by_expression["お腹"]["semantic_group"], "身体部位")
+        for expression in ["入口", "出口", "台所", "庭", "廊下", "建物", "戸", "机", "椅子", "窓", "箱", "鍵", "門", "階段"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "住所房间")
+        for expression in ["伯母さん; 叔母さん", "伯父; 叔父さん", "奥さん", "お嬢さん", "お子さん"]:
+            self.assertEqual(by_expression[expression]["study_domain"], "生活/身体/家庭/住所")
+            self.assertEqual(by_expression[expression]["semantic_group"], "家族称谓")
+        for expression in ["男", "女"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "称呼人物")
+        self.assertEqual(by_expression["アルバイト"]["semantic_group"], "职业身份")
+        self.assertEqual(by_expression["復習"]["semantic_group"], "课程学习")
+        self.assertEqual(by_expression["連絡"]["study_domain"], "人际/沟通/情绪/态度")
+        self.assertEqual(by_expression["連絡"]["semantic_group"], "说话沟通")
+        self.assertEqual(by_expression["スケジュール"]["semantic_group"], "时间日期")
+        self.assertEqual(by_expression["協議"]["semantic_group"], "会议业务")
+        for expression in ["図書", "実験", "教科書", "読書"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "课程学习")
+        self.assertEqual(by_expression["書類"]["semantic_group"], "会议业务")
+        self.assertEqual(by_expression["通勤"]["semantic_group"], "交通移动")
+        for expression in ["切符", "出発", "通り", "道", "歩道", "道路", "鉄道"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "交通移动")
+        self.assertEqual(by_expression["道具"]["study_domain"], "自然/动物/天气/物品")
+        self.assertEqual(by_expression["道具"]["semantic_group"], "物品工具")
+        for expression in ["お弁当", "お菓子", "お酒", "アルコール", "酒"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "饮食餐厅")
+        self.assertEqual(by_expression["予約"]["semantic_group"], "饮食餐厅")
+        self.assertEqual(by_expression["注文"]["semantic_group"], "饮食餐厅")
+        self.assertEqual(by_expression["会計"]["semantic_group"], "价格金钱")
+        self.assertEqual(by_expression["券"]["semantic_group"], "交通移动")
+        self.assertEqual(by_expression["柔道"]["study_domain"], "自然/动物/天气/物品")
+        for expression in ["林", "森"]:
+            self.assertEqual(by_expression[expression]["semantic_group"], "植物")
+        self.assertEqual(by_expression["貼る"]["meaning_zh"], "贴；粘贴；张贴")
+        self.assertEqual(by_expression["遊ぶ"]["meaning_zh"], "玩；游玩；出去玩")
+        self.assertEqual(by_expression["降る"]["meaning_zh"], "下雨；下雪；降落")
+        self.assertEqual(by_expression["公園"]["meaning_zh"], "公园")
+        self.assertEqual(by_expression["おもちゃ"]["semantic_group"], "物品工具")
+        self.assertEqual(by_expression["習慣"]["meaning_zh"], "习惯；习俗")
+        for expression in ["安心", "不安"]:
+            self.assertEqual(by_expression[expression]["study_domain"], "人际/沟通/情绪/态度")
+            self.assertEqual(by_expression[expression]["semantic_group"], "情绪感受")
+        self.assertEqual(by_expression["為"]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
+        self.assertEqual(by_expression["為"]["semantic_group"], "方法条件")
+        self.assertEqual(by_expression["訪問"]["meaning_zh"], "访问；拜访")
+        self.assertEqual(by_expression["端"]["study_domain"], "方位/数量/助数词")
+        self.assertEqual(by_expression["端"]["semantic_group"], "方位位置")
+        self.assertEqual(by_expression["最高"]["semantic_group"], "评价状态")
+        for expression in ["次第", "順"]:
+            self.assertEqual(by_expression[expression]["study_domain"], "方位/数量/助数词")
+            self.assertEqual(by_expression[expression]["semantic_group"], "范围顺序")
+        self.assertEqual(by_expression["高速"]["semantic_group"], "交通移动")
+
+    def test_source_article_and_missing_translation_overrides(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "電話", "reading": "でんわ", "meaning": "a telephone", "tags": "", "guid": "phone"},
+                {"expression": "部屋", "reading": "へや", "meaning": "a room", "tags": "", "guid": "room"},
+                {"expression": "時計", "reading": "とけい", "meaning": "a watch; a clock", "tags": "", "guid": "clock"},
+                {"expression": "一度", "reading": "いちど", "meaning": "once, one time", "tags": "", "guid": "once"},
+                {"expression": "夢", "reading": "ゆめ", "meaning": "a dream", "tags": "", "guid": "dream"},
+                {"expression": "席", "reading": "せき", "meaning": "a seat", "tags": "", "guid": "seat"},
+            ],
+            "N4": [
+                {"expression": "おめでとう", "reading": "おめでとう", "meaning": "Congratulations!, an auspicious occasion!", "tags": "", "guid": "congrats"},
+                {"expression": "メモ", "reading": "メモ", "meaning": "memorandum, note", "tags": "", "guid": "memo"},
+                {"expression": "底", "reading": "そこ", "meaning": "bottom, sole", "tags": "", "guid": "bottom"},
+                {"expression": "札", "reading": "さつ", "meaning": "bill, note", "tags": "", "guid": "bill"},
+                {"expression": "注", "reading": "ちゅう", "meaning": "annotation, explanatory note", "tags": "", "guid": "note"},
+            ],
+            "N3": [
+                {"expression": "一言", "reading": "ひとこと", "meaning": "one word", "tags": "", "guid": "word"},
+                {"expression": "作", "reading": "さく", "meaning": "a work, a harvest", "tags": "", "guid": "work"},
+                {"expression": "癖", "reading": "くせ", "meaning": "a habit (often a bad habit), peculiarity", "tags": "", "guid": "habit"},
+                {"expression": "イメージ", "reading": "イメージ", "meaning": "one's image", "tags": "", "guid": "image"},
+                {"expression": "一帯", "reading": "いったい", "meaning": "a region, the whole place", "tags": "", "guid": "region"},
+                {"expression": "一種", "reading": "いっしゅ", "meaning": "a species, a kind, a variety", "tags": "", "guid": "kind"},
+                {"expression": "冗談", "reading": "じょうだん", "meaning": "a joke", "tags": "", "guid": "joke"},
+                {"expression": "出合い", "reading": "であい", "meaning": "an encounter", "tags": "", "guid": "encounter"},
+                {"expression": "生涯", "reading": "しょうがい", "meaning": "one's lifetime", "tags": "", "guid": "lifetime"},
+                {"expression": "一体", "reading": "いったい", "meaning": "one object; body; what on earth?; generally", "tags": "", "guid": "whole"},
+                {"expression": "唯一", "reading": "ゆいいつ", "meaning": "only, sole, unique", "tags": "", "guid": "only"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        expected = {
+            "電話": "电话",
+            "部屋": "房间",
+            "時計": "手表；钟表",
+            "一度": "一次；一回",
+            "夢": "梦",
+            "席": "座位",
+            "おめでとう": "恭喜；祝贺",
+            "メモ": "便条；备忘录",
+            "底": "底；底部",
+            "札": "纸币；票据；牌子",
+            "注": "注释；注解",
+            "一言": "一句话；一个词",
+            "作": "作品；收获",
+            "癖": "习惯；毛病；癖好",
+            "イメージ": "形象；印象",
+            "一帯": "一带；整个地区",
+            "一種": "一种；一类",
+            "冗談": "玩笑；笑话",
+            "出合い": "相遇；邂逅",
+            "生涯": "一生；生涯",
+            "一体": "一个整体；到底",
+            "唯一": "唯一",
+        }
+        for expression, meaning_zh in expected.items():
+            self.assertEqual(by_expression[expression]["meaning_zh"], meaning_zh)
+            self.assertNotIn("待补中文", by_expression[expression]["meaning_zh"])
+
+    def test_homographs_can_be_classified_by_reading(self):
+        rows_by_level = {
+            "N5": [
+                {
+                    "expression": "方",
+                    "reading": "かた",
+                    "meaning": "-- honorific form for 人 (ひと) --; way of doing",
+                    "tags": "",
+                    "guid": "person-way",
+                },
+            ],
+            "N3": [
+                {
+                    "expression": "方",
+                    "reading": "ほう",
+                    "meaning": "side",
+                    "tags": "",
+                    "guid": "direction-side",
+                },
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_key = {(entry["expression"], entry["reading"]): entry for entry in entries}
+
+        self.assertEqual(by_key[("方", "かた")]["study_domain"], "人际/沟通/情绪/态度")
+        self.assertEqual(by_key[("方", "かた")]["semantic_group"], "称呼人物")
+        self.assertEqual(by_key[("方", "ほう")]["meaning_zh"], "方向；方面；一方")
+        self.assertEqual(by_key[("方", "ほう")]["study_domain"], "方位/数量/助数词")
+        self.assertEqual(by_key[("方", "ほう")]["semantic_group"], "方位位置")
+
+    def test_direction_side_words_use_spatial_meanings(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "横", "reading": "よこ", "meaning": "beside; side; width", "tags": "", "guid": "beside"},
+                {"expression": "～側", "reading": "～がわ", "meaning": "~ side", "tags": "", "guid": "side-suffix"},
+            ],
+            "N3": [
+                {"expression": "脇", "reading": "わき", "meaning": "side", "tags": "", "guid": "side"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        self.assertEqual(by_expression["横"]["meaning_zh"], "旁边；横向；宽度")
+        self.assertEqual(by_expression["～側"]["meaning_zh"], "～侧；～一边")
+        self.assertEqual(by_expression["脇"]["meaning_zh"], "腋下；旁边")
+        for expression in ["横", "～側", "脇"]:
+            self.assertEqual(by_expression[expression]["study_domain"], "方位/数量/助数词")
+            self.assertEqual(by_expression[expression]["semantic_group"], "方位位置")
+
+    def test_human_life_words_are_not_classified_as_people(self):
+        rows_by_level = {
+            "N3": [
+                {
+                    "expression": "人生",
+                    "reading": "じんせい",
+                    "meaning": "(human) life (e.g., conception to death)",
+                    "tags": "",
+                    "guid": "human-life",
+                },
+                {"expression": "人口", "reading": "じんこう", "meaning": "population", "tags": "", "guid": "population"},
+                {"expression": "人形", "reading": "にんぎょう", "meaning": "doll; figure", "tags": "", "guid": "doll"},
+                {"expression": "人工", "reading": "じんこう", "meaning": "artificial; man-made; human work", "tags": "", "guid": "artificial"},
+                {"expression": "人気", "reading": "にんき", "meaning": "popularity", "tags": "", "guid": "popularity"},
+                {"expression": "人種", "reading": "じんしゅ", "meaning": "race (of people)", "tags": "", "guid": "race"},
+                {"expression": "人類", "reading": "じんるい", "meaning": "mankind; humanity", "tags": "", "guid": "humanity"},
+                {"expression": "質", "reading": "しつ", "meaning": "quality, nature (of person)", "tags": "", "guid": "quality"},
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        self.assertEqual(by_expression["人生"]["meaning_zh"], "人生；人的一生")
+        self.assertEqual(by_expression["人生"]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
+        self.assertEqual(by_expression["人生"]["semantic_group"], "抽象状态")
+        self.assertEqual(by_expression["人形"]["study_domain"], "自然/动物/天气/物品")
+        self.assertEqual(by_expression["人形"]["semantic_group"], "物品工具")
+        for expression in ["人口", "人工", "人気", "人種", "人類", "質"]:
+            self.assertEqual(by_expression[expression]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
+            self.assertNotEqual(by_expression[expression]["semantic_group"], "称呼人物")
+
+    def test_audit_study_entries_groups_translation_classification_and_structure_issues(self):
+        entries = [
+            self.minimal_entry("テーブル", "テーブル", "table", "表", "生活/身体/家庭/住所", "住所房间"),
+            self.minimal_entry("人形", "にんぎょう", "doll; figure", "人偶；玩偶", "人际/沟通/情绪/态度", "称呼人物"),
+            self.minimal_entry("～個", "～こ", "counter for small items", "个；小物品量词", "阅读抽象词/因果/变化/评价/比较", "其他抽象"),
+            self.minimal_entry("謎語", "なぞご", "sample", "示例", "阅读抽象词/因果/变化/评价/比较", "未配置小类"),
+        ]
+
+        issues = audit_study_entries(entries)
+
+        self.assertTrue(any("テーブル" in issue for issue in issues["translation"]))
+        self.assertTrue(any("人形" in issue for issue in issues["classification"]))
+        self.assertTrue(any("～個" in issue for issue in issues["classification"]))
+        self.assertTrue(any("未配置小类" in issue for issue in issues["markdown_structure"]))
+        self.assertEqual(issues["lexical_family"], [])
+
+    def test_audit_study_entries_passes_generated_fixture_entries(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "テーブル", "reading": "テーブル", "meaning": "table", "tags": "", "guid": "table"},
+                {"expression": "方", "reading": "かた", "meaning": "-- honorific form for 人 (ひと) --; way of doing", "tags": "", "guid": "person-way"},
+                {"expression": "方", "reading": "ほう", "meaning": "side", "tags": "", "guid": "direction-side"},
+                {"expression": "お腹", "reading": "おなか", "meaning": "stomach", "tags": "", "guid": "belly"},
+                {"expression": "～個", "reading": "～こ", "meaning": "counter for small items", "tags": "", "guid": "counter"},
+            ],
+            "N3": [
+                {"expression": "人生", "reading": "じんせい", "meaning": "(human) life (e.g., conception to death)", "tags": "", "guid": "life"},
+                {"expression": "人形", "reading": "にんぎょう", "meaning": "doll; figure", "tags": "", "guid": "doll"},
+                {"expression": "人口", "reading": "じんこう", "meaning": "population", "tags": "", "guid": "population"},
+            ],
+        }
+        entries = build_entries(rows_by_level)
+
+        issues = audit_study_entries(entries)
+
+        self.assertFalse(any(issues.values()), issues)
+
+    def test_check_fails_when_global_audit_finds_quality_issues(self):
+        entries = [
+            self.minimal_entry("テーブル", "テーブル", "table", "表", "生活/身体/家庭/住所", "住所房间"),
+        ]
+
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(check(entries), 1)
+
     def test_display_zh_replaces_unknown_english_with_review_marker(self):
         entry = {"meaning_zh": "待校对:to eat"}
 
@@ -785,6 +1137,47 @@ class BuildVocabTest(unittest.TestCase):
         self.assertLess(markdown.index("#### 关键区别"), markdown.index("#### 记忆方法"))
         self.assertLess(markdown.index("#### 记忆方法"), markdown.index("#### 常见考点"))
         self.assertLess(markdown.index("#### 常见考点"), markdown.index("| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |"))
+
+    def test_study_page_clusters_same_root_words_inside_semantic_group(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "あなた", "reading": "あなた", "meaning": "you", "tags": "", "guid": "you"},
+                {"expression": "名前", "reading": "なまえ", "meaning": "name", "tags": "", "guid": "name"},
+                {"expression": "女", "reading": "おんな", "meaning": "woman", "tags": "", "guid": "woman"},
+                {"expression": "外国人", "reading": "がいこくじん", "meaning": "foreigner", "tags": "", "guid": "foreigner"},
+                {"expression": "～さん", "reading": "～さん", "meaning": "Mr.; Mrs.; Miss; Ms.; -san", "tags": "", "guid": "san"},
+            ],
+            "N4": [
+                {"expression": "皆", "reading": "みな", "meaning": "everyone; all", "tags": "", "guid": "everyone"},
+                {"expression": "～君", "reading": "～くん", "meaning": "kun suffix", "tags": "", "guid": "kun"},
+                {"expression": "～様", "reading": "～さま", "meaning": "honorific suffix", "tags": "", "guid": "sama"},
+                {"expression": "～ちゃん", "reading": "～ちゃん", "meaning": "familiar suffix", "tags": "", "guid": "chan"},
+            ],
+            "N3": [
+                {"expression": "成人", "reading": "せいじん", "meaning": "adult", "tags": "", "guid": "adult"},
+                {"expression": "友人", "reading": "ゆうじん", "meaning": "friend", "tags": "", "guid": "friend"},
+                {"expression": "詩人", "reading": "しじん", "meaning": "poet", "tags": "", "guid": "poet"},
+            ],
+        }
+        entries = build_entries(rows_by_level)
+
+        markdown = render_study_page("人际、沟通、情绪、态度", "按人物称呼背。", entries)
+        section = markdown.split("### 称呼人物", 1)[1].split("\n### ", 1)[0]
+        ordered_lines = [line for line in section.splitlines() if line.startswith("| ") and not line.startswith("| 日文") and not line.startswith("|---")]
+        ordered_expressions = [line.split("|")[1].strip() for line in ordered_lines]
+        human_root_positions = [index for index, expression in enumerate(ordered_expressions) if "人" in expression]
+
+        self.assertEqual(human_root_positions, list(range(min(human_root_positions), max(human_root_positions) + 1)))
+        for expression in ["あなた", "名前", "女"]:
+            index = ordered_expressions.index(expression)
+            self.assertFalse(min(human_root_positions) < index < max(human_root_positions))
+        honorific_suffix_positions = [
+            ordered_expressions.index(expression) for expression in ["～さん", "～君", "～様", "～ちゃん"]
+        ]
+        self.assertEqual(
+            sorted(honorific_suffix_positions),
+            list(range(min(honorific_suffix_positions), max(honorific_suffix_positions) + 1)),
+        )
 
     def test_every_semantic_group_has_learning_notes(self):
         all_groups = {group for groups in build_vocab.SEMANTIC_GROUP_ORDER.values() for group in groups}

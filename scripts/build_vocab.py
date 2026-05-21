@@ -609,7 +609,7 @@ SEMANTIC_GROUP_ORDER = {
     "动作动词": ("移动到达", "出入放置", "穿戴生活", "说话交流", "感知认知", "给予取得", "制作工作", "变化开始结束", "情绪反应", "其他动作"),
     "性质/状态/形容词/副词": ("い形容词", "な形容词", "程度副词", "频率时间副词", "方式状态副词", "评价状态", "其他性质状态"),
     "阅读抽象词/因果/变化/评价/比较": ("原因结果", "变化增减", "比较差异", "判断评价", "方法条件", "社会文化", "组织制度", "数量范围", "抽象状态", "其他抽象"),
-    "自然/动物/天气/物品": ("动物", "天气自然", "植物", "物品工具", "其他自然物品"),
+    "自然/动物/天气/物品": ("动物", "天气自然", "植物", "地点设施", "活动运动", "物品工具", "其他自然物品"),
     "方位/数量/助数词": ("方位位置", "数字数量", "助数词", "范围顺序", "其他方位数量"),
 }
 SEMANTIC_GROUP_RANK = {
@@ -653,9 +653,9 @@ SEMANTIC_GROUP_STUDY_NOTES = {
         "常考日常请求、生活习惯和状态评价；遇到多义词先抓最常见生活义。",
     ),
     "称呼人物": (
-        "`人/方/子/客` 都能指人，但礼貌程度不同；`方` 比 `人` 更客气。",
-        "按礼貌度排：`人` 普通，`方` 礼貌，`お客さん` 服务场景。",
-        "听力常考询问人物身份；阅读常考泛指人群和对象。",
+        "`人/方/子/客` 都能指人，但礼貌程度不同；`方` 比 `人` 更客气。带 `人` 的词要成组看：国籍/身份的 `外国人`、职业身份的 `詩人`、关系对象的 `友人` 都不是孤立词。",
+        "先按礼貌度排：`人` 普通，`方` 礼貌，`お客さん` 服务场景；再把同词根放一起背，例如 `〜人/〜じん/〜にん`。",
+        "听力常考询问人物身份；阅读常考泛指人群和对象。`〜人` 要看前半部分判断是国籍、职业、关系还是人数。",
     ),
     "关系交往": (
         "关系词看双方关系，交往动作看是否有邀请、见面、帮忙、联系。",
@@ -922,6 +922,16 @@ SEMANTIC_GROUP_STUDY_NOTES = {
         "按季节图背：花、树、草、叶。",
         "阅读和听力常出现在旅游、季节、景色描述。",
     ),
+    "地点设施": (
+        "这一组是具体地点或公共设施，不是自然物本身；`公園/銀行/ホテル/大使館` 都按“去哪里”来用。",
+        "按地图背：居住区、公共设施、休闲地点、办事地点。",
+        "听力常考集合地点、路线说明和办事地点。",
+    ),
+    "活动运动": (
+        "`スポーツ/柔道` 是活动或运动项目，重点记和 `する/やる` 的搭配。",
+        "按“运动项目 + 做/参加/观看”来记。",
+        "听力常考兴趣、社团、周末活动；阅读常考活动安排。",
+    ),
     "物品工具": (
         "物品工具看用途，不看字面；`かばん/皿/機械` 都是具体可见物。",
         "给每个词补“用来做什么”。",
@@ -1088,6 +1098,7 @@ BUILTIN_ZH_OVERRIDES = {
     "現状": "现状",
     "症状": "症状",
     "調子": "状态；情况；语调",
+    "機嫌": "心情；情绪；脾气",
     "景気": "经济状况；景气",
     "格": "等级；资格；格",
     "刑事": "刑事；刑警",
@@ -1118,6 +1129,20 @@ BUILTIN_ZH_OVERRIDES = {
     "お弁当": "便当",
     "お皿": "盘子",
     "お腹": "肚子",
+    "入口": "入口",
+    "出口": "出口",
+    "台所": "厨房",
+    "庭": "庭院；花园",
+    "廊下": "走廊",
+    "建物": "建筑物",
+    "戸": "门；门扇",
+    "机": "书桌；桌子",
+    "椅子": "椅子",
+    "窓": "窗户",
+    "箱": "箱子；盒子",
+    "鍵": "钥匙；锁",
+    "門": "大门；门",
+    "階段": "楼梯",
     "かばん": "包",
     "テーブル": "桌子；餐桌",
     "電気": "电；电灯；电力",
@@ -1126,6 +1151,15 @@ BUILTIN_ZH_OVERRIDES = {
     "床": "地板",
     "灯": "灯；灯火；光亮",
     "おまわりさん": "警察",
+    "口": "嘴；口",
+    "伯母さん": "伯母；姨母；姑母",
+    "伯父": "伯父；叔父；姨父",
+    "奥さん": "夫人；太太；别人的妻子",
+    "お嬢さん": "令爱；小姐",
+    "お子さん": "孩子；别人家的孩子",
+    "男": "男人；男性",
+    "女": "女人；女性",
+    "警官": "警察；警官",
     "親": "父母；双亲",
     "農家": "农户；农家",
     "家内": "妻子；内人",
@@ -1220,6 +1254,16 @@ BUILTIN_ZH_OVERRIDES = {
     "ポスト": "邮箱；邮筒；职位",
     "作文": "作文；文章",
     "雑誌": "杂志",
+    "辞書": "词典；字典",
+    "アルバイト": "兼职；打工",
+    "復習": "复习",
+    "連絡": "联系；联络",
+    "図書": "图书；书籍",
+    "実験": "实验",
+    "教科書": "教科书",
+    "書類": "文件；资料",
+    "読書": "读书；阅读",
+    "協議": "协商；讨论",
     "文章": "文章；句子；文本",
     "忘れ物": "遗忘物；忘带的东西",
     "利用": "利用；使用",
@@ -1288,6 +1332,27 @@ BUILTIN_ZH_OVERRIDES = {
     "内容": "内容；详情",
     "題": "题目；标题；主题",
     "鳴く": "鸣叫；动物叫",
+    "お弁当": "便当",
+    "お菓子": "点心；零食",
+    "お酒": "酒；清酒",
+    "切符": "票；车票",
+    "道": "路；道路；方法",
+    "出発": "出发",
+    "柔道": "柔道",
+    "通り": "街道；道路；通行",
+    "道具": "工具；道具",
+    "アルコール": "酒精；酒",
+    "予約": "预约；预订",
+    "通勤": "通勤；上下班",
+    "歩道": "人行道",
+    "道路": "道路",
+    "鉄道": "铁路",
+    "会計": "会计；结账",
+    "券": "票券；券",
+    "注文": "点单；订购；要求",
+    "酒": "酒；清酒",
+    "林": "树林",
+    "森": "森林",
     "責める": "责备；责难",
     "傷める": "弄伤；损伤；损坏",
     "明かり": "光亮；灯光",
@@ -1309,6 +1374,28 @@ BUILTIN_ZH_OVERRIDES = {
     "洗濯": "洗衣；洗涤",
     "結婚": "结婚；婚姻",
     "結構": "很好；足够；不用了",
+    "かける": "打电话；坐下",
+    "貼る": "贴；粘贴；张贴",
+    "遊ぶ": "玩；游玩；出去玩",
+    "降る": "下雨；下雪；降落",
+    "公園": "公园",
+    "おもちゃ": "玩具",
+    "習慣": "习惯；习俗",
+    "安心": "安心；放心",
+    "不安": "不安；担心",
+    "為": "为了；因为；缘故",
+    "訪問": "访问；拜访",
+    "端": "边缘；尽头",
+    "最高": "最高；最好",
+    "次第": "顺序；情况；一……就……",
+    "順": "顺序；轮到",
+    "高速": "高速；高速公路",
+    "おいでになる": "在；去；来（尊敬语）",
+    "願い": "愿望；请求",
+    "志望": "志愿；志向；愿望",
+    "望み": "希望；愿望",
+    "休息": "休息；休养；放松",
+    "救助": "救助；救援；援助",
     "～さん": "先生；女士；称呼后缀",
     "～君": "君；对晚辈/同辈男性的称呼后缀",
     "～様": "先生；女士；尊称后缀",
@@ -1323,9 +1410,60 @@ BUILTIN_ZH_OVERRIDES = {
     "色々": "各种各样",
     "封筒": "信封",
     "朝御飯": "早饭；早餐",
+    "電話": "电话",
+    "部屋": "房间",
+    "時計": "手表；钟表",
+    "一度": "一次；一回",
+    "夢": "梦",
+    "席": "座位",
+    "一言": "一句话；一个词",
+    "作": "作品；收获",
+    "癖": "习惯；毛病；癖好",
+    "おめでとう": "恭喜；祝贺",
+    "イメージ": "形象；印象",
+    "一帯": "一带；整个地区",
+    "一種": "一种；一类",
+    "冗談": "玩笑；笑话",
+    "出合い": "相遇；邂逅",
+    "生涯": "一生；生涯",
+    "メモ": "便条；备忘录",
+    "唯一": "唯一",
+    "底": "底；底部",
+    "札": "纸币；票据；牌子",
+    "注": "注释；注解",
+    "依頼": "委托；请求",
+    "信頼": "信赖；信任",
+    "判断": "判断；决定",
+    "横断": "横穿；横断",
+    "要求": "要求；需求",
+    "請求": "请求；索赔；账单要求",
+    "一生懸命": "非常努力；拼命",
+    "拝見": "拜见；看（谦逊语）",
+    "上司": "上司；上级",
+    "位": "等级；大约",
+    "作品": "作品",
+    "作業": "作业；工作；操作",
+    "働き": "作用；工作",
+    "優": "优秀；优等",
+    "労働": "劳动；工作",
+    "勤め": "工作；任职",
+    "書物": "书籍",
+    "段": "阶段；台阶；等级",
+    "読み": "读法；阅读",
+    "街": "街道；城镇",
+    "道徳": "道德",
+    "安定": "稳定；安定",
+    "横": "旁边；横向；宽度",
+    "～側": "～侧；～一边",
+    "脇": "腋下；旁边",
+    "人生": "人生；人的一生",
     "～歳": "……岁",
     "～週間": "……周；……星期",
     "～語": "……语；语言",
+}
+BUILTIN_ZH_KEY_OVERRIDES = {
+    ("方", "かた"): "人（敬称）；做法；方法",
+    ("方", "ほう"): "方向；方面；一方",
 }
 FAMILY_EXPRESSIONS = {
     "おじいさん",
@@ -1355,6 +1493,11 @@ FAMILY_EXPRESSIONS = {
     "親",
     "子供",
     "家内",
+    "伯母さん",
+    "伯父",
+    "奥さん",
+    "お嬢さん",
+    "お子さん",
 }
 COUNTER_EXPRESSIONS = {
     "～個",
@@ -1387,6 +1530,7 @@ DIRECTION_EXPRESSIONS = {
     "向こう",
     "隣",
     "側",
+    "脇",
     "そば",
     "辺り",
     "周り",
@@ -1427,6 +1571,7 @@ ANIMAL_NATURE_EXPRESSIONS = {
     "雲",
 }
 PROFESSION_EXPRESSIONS = {
+    "アルバイト",
     "医者",
     "歯医者",
     "医師",
@@ -1439,6 +1584,8 @@ PROFESSION_EXPRESSIONS = {
     "作家",
     "職",
     "職業",
+    "おまわりさん",
+    "警官",
     "助手",
     "店員",
     "課長",
@@ -1447,6 +1594,7 @@ PROFESSION_EXPRESSIONS = {
     "主婦",
     "画家",
     "農家",
+    "上司",
 }
 BODY_PART_EXPRESSIONS = {
     "体",
@@ -1466,6 +1614,8 @@ BODY_PART_EXPRESSIONS = {
     "耳",
     "鼻",
     "背",
+    "お腹",
+    "口",
     "声",
     "身",
     "身長",
@@ -1473,6 +1623,10 @@ BODY_PART_EXPRESSIONS = {
     "体重",
 }
 QUALITY_STATE_EXPRESSIONS = {
+    "最高",
+    "安定",
+    "一生懸命",
+    "優",
     "上手",
     "下手",
     "苦手",
@@ -1523,6 +1677,14 @@ MEDICAL_EXPRESSIONS = {
     "風邪",
 }
 ABSTRACT_EXPRESSIONS = {
+    "人生",
+    "人口",
+    "人工",
+    "人気",
+    "人種",
+    "人間",
+    "人類",
+    "質",
     "一体",
     "一方",
     "不足",
@@ -1545,6 +1707,7 @@ ABSTRACT_EXPRESSIONS = {
     "命令",
 }
 NATURE_THING_EXPRESSIONS = {
+    "人形",
     "気体",
     "針",
     "地",
@@ -1596,6 +1759,13 @@ HOME_LIFE_EXPRESSIONS = {
 }
 FOOD_DINING_EXPRESSIONS = {
     "八百屋",
+    "お弁当",
+    "お菓子",
+    "お酒",
+    "アルコール",
+    "酒",
+    "予約",
+    "注文",
     "カップ",
     "カレー",
     "コップ",
@@ -1640,13 +1810,27 @@ TRANSPORT_EXPRESSIONS = {
     "交差点",
     "飛行機",
     "橋",
+    "切符",
+    "道",
+    "出発",
+    "通り",
+    "通勤",
+    "歩道",
+    "道路",
+    "鉄道",
+    "券",
+    "高速",
+    "横断",
 }
 SHOPPING_EXPRESSIONS = {
     "八百屋",
     "プレゼント",
     "商売",
+    "会計",
 }
 TIME_EXPRESSIONS = {
+    "スケジュール",
+    "ダイヤ",
     "いつ",
     "今",
     "今晩",
@@ -1712,6 +1896,7 @@ NUMBER_EXPRESSIONS = {
 }
 DIRECTION_QUESTION_EXPRESSIONS = {
     "どこ",
+    "どちら",
     "どっち",
     "どの",
     "どれ",
@@ -1752,6 +1937,7 @@ OBJECT_TOOL_EXPRESSIONS = {
     "写真",
     "地図",
     "時計",
+    "おもちゃ",
     "映画",
     "映画館",
     "物",
@@ -1771,12 +1957,14 @@ OBJECT_TOOL_EXPRESSIONS = {
     "球",
     "音楽",
     "歌",
+    "道具",
 }
 PLACE_NATURE_EXPRESSIONS = {
     "公園",
     "池",
     "村",
     "町",
+    "街",
     "大使館",
     "銀行",
     "プール",
@@ -1784,6 +1972,7 @@ PLACE_NATURE_EXPRESSIONS = {
     "スポーツ",
     "ペット",
     "たばこ",
+    "柔道",
 }
 PEOPLE_RELATION_EXPRESSIONS = {
     "あなた",
@@ -1817,6 +2006,7 @@ PEOPLE_RELATION_EXPRESSIONS = {
     "～さん",
     "～君",
     "～様",
+    "～ちゃん",
     "女史",
 }
 COMMUNICATION_EXPRESSIONS = {
@@ -1836,9 +2026,14 @@ COMMUNICATION_EXPRESSIONS = {
     "どうも",
     "はい",
     "インタビュー",
+    "連絡",
+    "依頼",
+    "要求",
+    "請求",
 }
 SCHOOL_OBJECT_EXPRESSIONS = {
     "作文",
+    "辞書",
     "字引",
     "平仮名",
     "教室",
@@ -1851,8 +2046,15 @@ SCHOOL_OBJECT_EXPRESSIONS = {
     "鉛筆",
     "雑誌",
     "ノート",
+    "図書",
+    "実験",
+    "教科書",
+    "読書",
     "音楽",
     "歌",
+    "復習",
+    "書物",
+    "読み",
     "～語",
 }
 HOME_ACTION_EXPRESSIONS = {
@@ -1877,8 +2079,13 @@ BUSINESS_SERVICE_EXPRESSIONS = {
     "名刺",
     "営業",
     "企業",
+    "協議",
+    "書類",
+    "記録",
+    "訪問",
 }
 COGNITION_ACTION_EXPRESSIONS = {
+    "拝見",
     "思い出す",
     "覚える",
     "忘れる",
@@ -2004,7 +2211,9 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
         return True
     if "sole" in en and "鞋底" in zh:
         return True
-    if "note" in en and "注释" in zh:
+    if "sound" in en and "note" in en and "注释" in zh:
+        return True
+    if "humor" in en and ("temper" in en or "mood" in en) and "幽默" in zh:
         return True
     if "present" in en and "gift" in en and "现在" in zh:
         return True
@@ -2052,6 +2261,9 @@ def translate_entry(
 ) -> str:
     surface = first_expression(expression)
     keyed = zh_key(expression, reading)
+    expression_key = (clean_text(expression), clean_text(reading))
+    if expression_key in BUILTIN_ZH_KEY_OVERRIDES:
+        return BUILTIN_ZH_KEY_OVERRIDES[expression_key]
     if surface in BUILTIN_ZH_OVERRIDES:
         return BUILTIN_ZH_OVERRIDES[surface]
     if zh_overrides and keyed in zh_overrides:
@@ -2180,19 +2392,40 @@ def classify_subcategory(scene: str, expression: str, meaning: str) -> str:
     return "核心词"
 
 
-def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -> str:
+def classify_study_domain(expression: str, reading: str, meaning: str, pos: str, scene: str) -> str:
     lower = meaning.lower()
     surface = first_expression(expression)
+    head = reading_head(reading)
+    if surface == "方" and head == "ほう":
+        return "方位/数量/助数词"
+    if surface == "方" and head == "かた":
+        return "人际/沟通/情绪/态度"
     if surface in QUALITY_STATE_EXPRESSIONS:
         return "性质/状态/形容词/副词"
+    if surface in {"安心", "不安", "願い", "志望", "望み", "信頼", "判断"}:
+        return "人际/沟通/情绪/态度"
+    if surface in {"端", "次第", "順", "位", "段"}:
+        return "方位/数量/助数词"
+    if surface in {"道徳"}:
+        return "阅读抽象词/因果/变化/评价/比较"
     if surface in POSTAL_SERVICE_EXPRESSIONS:
         return "学校/考试/公司/职场/服务"
     if surface in MEDICAL_EXPRESSIONS:
         return "生活/身体/家庭/住所"
+    if surface in FAMILY_EXPRESSIONS:
+        return "生活/身体/家庭/住所"
+    if surface in BODY_PART_EXPRESSIONS:
+        return "生活/身体/家庭/住所"
+    if surface in PROFESSION_EXPRESSIONS and surface not in {"医者", "歯医者", "医師", "博士"}:
+        return "学校/考试/公司/职场/服务"
     if surface in HOME_LIFE_EXPRESSIONS:
         return "生活/身体/家庭/住所"
     if surface in HOME_ACTION_EXPRESSIONS:
         return "生活/身体/家庭/住所"
+    if surface in COGNITION_ACTION_EXPRESSIONS:
+        return "动作动词"
+    if surface in {"おいでになる"}:
+        return "动作动词"
     if surface in ACTION_EXPRESSION_NOUNS:
         return "动作动词"
     if surface in FOOD_DINING_EXPRESSIONS or surface in CLOTHING_EXPRESSIONS or surface in TRANSPORT_EXPRESSIONS or surface in TIME_EXPRESSIONS or surface in PRICE_EXPRESSIONS or surface in SHOPPING_EXPRESSIONS:
@@ -2213,6 +2446,8 @@ def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -
         return "自然/动物/天气/物品"
     if surface in ABSTRACT_EXPRESSIONS:
         return "阅读抽象词/因果/变化/评价/比较"
+    if surface in {"習慣", "為"}:
+        return "阅读抽象词/因果/变化/评价/比较"
     if pos == "动词":
         return "动作动词"
     if pos in {"形容词", "副词"}:
@@ -2231,16 +2466,14 @@ def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -
         return "方位/数量/助数词"
     if surface in DIRECTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below"]):
         return "方位/数量/助数词"
-    if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "cousin", "parent"]):
+    if text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "cousin", "parent"]):
         return "生活/身体/家庭/住所"
-    if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "foot", "leg", "arm", "back of body", "tooth"]):
+    if text_has_any(expression, meaning, ["body", "head", "foot", "leg", "arm", "back of body", "tooth"]):
         return "生活/身体/家庭/住所"
     if surface in ANIMAL_NATURE_EXPRESSIONS or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat", "weather", "rain", "snow", "wind", "tree", "flower"]):
         return "自然/动物/天气/物品"
     if surface in {"国家", "国民", "国境", "制度", "組織", "団体", "政府", "具体", "手段"} or text_has_any(expression, meaning, ["state", "country", "nation", "citizen", "system", "organization"]):
         return "阅读抽象词/因果/变化/评价/比较"
-    if surface in PROFESSION_EXPRESSIONS and surface not in {"医者", "歯医者", "医師", "博士"}:
-        return "学校/考试/公司/职场/服务"
     if scene in {"医院/身体/生活"}:
         if text_has_any(
             expression,
@@ -2279,7 +2512,32 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "家务日用品"
         if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "foot", "leg", "arm", "back of body", "tooth"]):
             return "身体部位"
-        if surface in {"アパート", "エレベーター", "ストーブ", "テーブル", "ドア", "ベッド", "大家", "住宅", "住", "床"}:
+        if surface in {
+            "アパート",
+            "エレベーター",
+            "ストーブ",
+            "テーブル",
+            "ドア",
+            "ベッド",
+            "入口",
+            "出口",
+            "台所",
+            "庭",
+            "廊下",
+            "建物",
+            "戸",
+            "机",
+            "椅子",
+            "窓",
+            "箱",
+            "鍵",
+            "門",
+            "階段",
+            "大家",
+            "住宅",
+            "住",
+            "床",
+        }:
             return "住所房间"
         if text_has_any(expression, meaning, ["home", "house", "room", "address", "rent", "宅", "部屋", "住所", "住宅", "居間", "家賃"]):
             return "住所房间"
@@ -2287,9 +2545,11 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     if study_domain == "人际/沟通/情绪/态度":
         if surface in COMMUNICATION_EXPRESSIONS:
             return "说话沟通"
-        if surface in {"相手", "親戚", "パーティー", "結婚"}:
+        if surface in {"相手", "親戚", "パーティー", "結婚", "信頼"}:
             return "关系交往"
-        if surface in {"あなた", "どなた", "姓", "氏", "姓名", "名前", "みんな", "皆さん", "皆", "～さん", "～君", "～様", "女史"}:
+        if surface in {"判断"}:
+            return "记忆思考"
+        if surface in {"あなた", "私", "わたくし", "誰", "誰か", "どなた", "男", "女", "姓", "氏", "姓名", "名前", "みんな", "皆さん", "皆", "～さん", "～君", "～様", "～ちゃん", "女史"}:
             return "称呼人物"
         if text_has_any(expression, meaning, ["person", "people", "child", "guest", "人", "方", "子"]):
             return "称呼人物"
@@ -2298,6 +2558,8 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
         if text_has_any(expression, meaning, ["say", "talk", "speak", "tell", "ask", "言", "話", "聞", "質問"]):
             return "说话沟通"
         if text_has_any(expression, meaning, ["happy", "sad", "angry", "worry", "feel", "嬉", "悲", "怒", "心配", "気持"]):
+            return "情绪感受"
+        if surface in {"安心", "不安", "願い", "志望", "望み"}:
             return "情绪感受"
         if text_has_any(expression, meaning, ["like", "hate", "opinion", "attitude", "好", "嫌", "意見"]):
             return "态度评价"
@@ -2331,7 +2593,7 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "时间日期"
         if surface in NUMBER_EXPRESSIONS or text_has_any(expression, meaning, ["number", "count", "how many", "gram", "kilogram", "meter", "kilometer", "番", "数", "一", "二", "三"]):
             return "数字数量"
-        if surface in PRICE_EXPRESSIONS or text_has_any(expression, meaning, ["price", "money", "yen", "pay", "how much", "円", "値段", "金", "払"]):
+        if surface in {"会計"} or surface in PRICE_EXPRESSIONS or text_has_any(expression, meaning, ["price", "money", "yen", "pay", "account", "finance", "checkout", "how much", "円", "値段", "金", "払"]):
             return "价格金钱"
         if surface in TRANSPORT_EXPRESSIONS or text_has_any(expression, meaning, ["train", "station", "bus", "car", "taxi", "traffic", "travel", "intersection", "駅", "電車", "車", "交通", "旅行", "乗"]):
             return "交通移动"
@@ -2343,6 +2605,8 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "衣物穿戴"
         return "其他消费交通"
     if study_domain == "动作动词":
+        if surface in {"おいでになる"}:
+            return "移动到达"
         if surface in ACTION_EXPRESSION_NOUNS:
             return "其他动作"
         if surface in COGNITION_ACTION_EXPRESSIONS:
@@ -2383,6 +2647,18 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "评价状态"
         return "其他性质状态"
     if study_domain == "阅读抽象词/因果/变化/评价/比较":
+        if surface in {"人生", "生涯", "一生", "生命", "命"}:
+            return "抽象状态"
+        if surface in {"人口"}:
+            return "数量范围"
+        if surface in {"人種", "人間", "人類"}:
+            return "社会文化"
+        if surface in {"人工", "人気", "質"}:
+            return "判断评价"
+        if surface in {"為"}:
+            return "方法条件"
+        if surface in {"習慣", "道徳"}:
+            return "社会文化"
         if text_has_any(expression, meaning, ["reason", "cause", "result", "effect", "理由", "原因", "結果", "影響"]):
             return "原因结果"
         if text_has_any(expression, meaning, ["change", "increase", "decrease", "変", "増", "減"]):
@@ -2403,22 +2679,36 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "抽象状态"
         return "其他抽象"
     if study_domain == "自然/动物/天气/物品":
-        if surface in {"鼠", "鳥", "犬", "猫", "牛", "馬", "魚", "虫"} or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat"]):
+        if surface in {"鼠", "鳥", "犬", "猫", "牛", "馬", "魚", "虫", "ペット"} or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat"]):
             return "动物"
-        if surface in {"地", "土", "土地", "陸", "沖", "海", "山", "川", "空", "原"}:
+        if surface in {"地", "土", "土地", "陸", "沖", "海", "山", "川", "空", "原", "池"}:
             return "天气自然"
         if text_has_any(expression, meaning, ["weather", "rain", "snow", "wind", "sky", "雨", "雪", "風", "空", "雲"]):
             return "天气自然"
-        if text_has_any(expression, meaning, ["tree", "flower", "grass", "木", "花", "草"]):
+        if surface in {"林", "森", "木", "花", "草"} or text_has_any(expression, meaning, ["tree", "flower", "grass", "woods", "forest", "木", "花", "草"]):
             return "植物"
+        if surface in {"公園", "大使館", "銀行", "プール", "ホテル", "村", "町", "街"}:
+            return "地点设施"
+        if surface in {"スポーツ", "柔道"}:
+            return "活动运动"
+        if surface in {"たばこ"}:
+            return "物品工具"
         if surface in PLACE_NATURE_EXPRESSIONS:
             return "其他自然物品"
-        if surface in {"お皿", "かばん", "針", "気体"} or surface in OBJECT_TOOL_EXPRESSIONS or text_has_any(expression, meaning, ["tool", "machine", "thing", "object", "bag", "plate", "dish", "gas", "needle", "camera", "radio", "television", "pen", "calendar", "道具", "機械", "物"]):
+        if surface in {"人形", "お皿", "かばん", "針", "気体"} or surface in OBJECT_TOOL_EXPRESSIONS or text_has_any(expression, meaning, ["tool", "machine", "thing", "object", "bag", "plate", "dish", "gas", "needle", "camera", "radio", "television", "pen", "calendar", "道具", "機械", "物"]):
             return "物品工具"
         return "其他自然物品"
     if study_domain == "方位/数量/助数词":
         if surface in COUNTER_EXPRESSIONS or keyword_in_chunk("counter", lower):
             return "助数词"
+        if surface == "方" and reading_head(reading) == "ほう":
+            return "方位位置"
+        if surface in {"次第", "順"}:
+            return "范围顺序"
+        if surface in {"位", "段"}:
+            return "范围顺序"
+        if surface in {"端"}:
+            return "方位位置"
         if surface in DIRECTION_EXPRESSIONS or surface in DIRECTION_QUESTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below", "where", "which way", "straight"]):
             return "方位位置"
         if surface in NUMBER_EXPRESSIONS or text_has_any(expression, meaning, ["number", "amount", "many", "few", "count", "how many", "数", "量"]):
@@ -2452,7 +2742,7 @@ def normalize_row(
     scene = classify_scene(expression, meaning_en)
     pos = guess_pos(expression, reading, meaning_en)
     inflection_type = classify_inflection_type(expression, reading, meaning_en, pos)
-    study_domain = classify_study_domain(expression, meaning_en, pos, scene)
+    study_domain = classify_study_domain(expression, reading, meaning_en, pos, scene)
     return {
         "level": level,
         "seen_in_levels": level,
@@ -2629,6 +2919,202 @@ def display_type(entry: Mapping[str, str]) -> str:
     return clean_text(entry.get("inflection_type", "")) or "-"
 
 
+HIGH_SIGNAL_FAMILY_KANJI = (
+    "人",
+    "名",
+    "男",
+    "女",
+    "子",
+    "親",
+    "父",
+    "母",
+    "兄",
+    "姉",
+    "弟",
+    "妹",
+    "体",
+    "身",
+    "手",
+    "足",
+    "目",
+    "口",
+    "病",
+    "医",
+    "薬",
+    "家",
+    "部",
+    "室",
+    "所",
+    "場",
+    "校",
+    "学",
+    "生",
+    "先",
+    "社",
+    "会",
+    "員",
+    "店",
+    "駅",
+    "道",
+    "線",
+    "車",
+    "券",
+    "料",
+    "金",
+    "円",
+    "時",
+    "日",
+    "月",
+    "年",
+    "回",
+    "番",
+    "個",
+    "冊",
+    "枚",
+    "本",
+    "台",
+    "杯",
+    "匹",
+    "階",
+    "食",
+    "飲",
+    "酒",
+    "肉",
+    "魚",
+    "書",
+    "文",
+    "語",
+    "雨",
+    "雪",
+    "風",
+    "山",
+    "川",
+    "草",
+    "花",
+    "動",
+    "物",
+    "方",
+    "法",
+    "理",
+    "原",
+    "結",
+    "変",
+    "差",
+    "比",
+    "意",
+    "感",
+    "気",
+    "出",
+    "入",
+    "上",
+    "下",
+    "立",
+    "開",
+    "閉",
+    "始",
+    "終",
+    "切",
+    "取",
+    "持",
+    "見",
+    "聞",
+    "言",
+    "話",
+    "読",
+    "作",
+)
+
+
+COMMON_FAMILY_SUFFIXES = (
+    "さん",
+    "君",
+    "様",
+    "ちゃん",
+    "人",
+    "者",
+    "員",
+    "手",
+    "家",
+    "屋",
+    "店",
+    "館",
+    "所",
+    "場",
+    "駅",
+    "道",
+    "線",
+    "車",
+    "券",
+    "代",
+    "料",
+    "金",
+    "費",
+    "円",
+    "時",
+    "日",
+    "月",
+    "年",
+    "回",
+    "度",
+    "番",
+    "階",
+    "個",
+    "冊",
+    "枚",
+    "本",
+    "台",
+    "杯",
+    "匹",
+    "軒",
+    "敗",
+    "語",
+    "書",
+    "文",
+    "物",
+    "品",
+)
+
+
+def kanji_chars(value: str) -> List[str]:
+    return re.findall(r"[\u3400-\u9fff]", value)
+
+
+def lexical_family_label(entry: Mapping[str, str]) -> str:
+    """Return a coarse root/suffix label used only to keep related study rows together."""
+    surface = first_expression(entry.get("expression", ""))
+    reading = reading_head(entry.get("reading", ""))
+    if not surface:
+        return ""
+
+    if surface in {"～さん", "～君", "～様", "～ちゃん"}:
+        return "set:honorific_suffix"
+    if surface in {"名前", "姓名", "姓", "氏"}:
+        return "set:name"
+
+    if surface.startswith("～"):
+        chars = kanji_chars(surface)
+        if chars:
+            return f"root:{chars[-1]}"
+        return f"bound:{surface.lstrip('～') or reading}"
+
+    if "人" in surface or reading.endswith(("じん", "にん", "ひと", "びと")):
+        return "root:人"
+
+    for root in HIGH_SIGNAL_FAMILY_KANJI:
+        if root in surface:
+            return f"root:{root}"
+
+    for suffix in COMMON_FAMILY_SUFFIXES:
+        if surface.endswith(suffix):
+            return f"suffix:{suffix}"
+
+    chars = kanji_chars(surface)
+    if chars:
+        return f"root:{chars[0]}"
+
+    return ""
+
+
 def table_rows(entries: List[dict], include_pos_type: bool = True) -> str:
     if include_pos_type:
         lines = ["| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |", "|---|---|---|---|---|---|---|"]
@@ -2703,16 +3189,183 @@ def page_tail(entries: List[dict], start: int = 3) -> str:
 
 
 def sort_entries(entries: List[dict]) -> List[dict]:
-    return sorted(
-        entries,
-        key=lambda item: (
+    def base_key(item: Mapping[str, str]) -> tuple:
+        return (int(item["priority"]), LEVEL_RANK[item["level"]], item["expression"], item["reading"])
+
+    family_counts: Counter[tuple[str, str, str]] = Counter()
+    family_order: Dict[tuple[str, str, str], tuple] = {}
+    for item in entries:
+        family = lexical_family_label(item)
+        if not family:
+            continue
+        scope = (item["study_domain"], item.get("semantic_group", ""), family)
+        family_counts[scope] += 1
+        candidate = base_key(item)
+        current = family_order.get(scope)
+        if current is None or candidate < current:
+            family_order[scope] = candidate
+
+    def key(item: Mapping[str, str]) -> tuple:
+        family = lexical_family_label(item)
+        scope = (item["study_domain"], item.get("semantic_group", ""), family)
+        active_family = bool(family and family_counts[scope] > 1)
+        return (
             DOMAIN_ORDER.index(item["study_domain"]) if item["study_domain"] in DOMAIN_ORDER else 99,
             SEMANTIC_GROUP_RANK.get(item["study_domain"], {}).get(item.get("semantic_group", ""), 99),
-            int(item["priority"]),
-            LEVEL_RANK[item["level"]],
-            item["expression"],
-        ),
+            family_order[scope] if active_family else base_key(item),
+            0 if active_family else 1,
+            family if active_family else "",
+            base_key(item),
+        )
+
+    return sorted(
+        entries,
+        key=key,
     )
+
+
+AUDIT_CATEGORIES = ("translation", "classification", "lexical_family", "markdown_structure")
+BAD_TRANSLATION_FRAGMENTS = (
+    "柜台",
+    "鼠标",
+    "运行",
+    "回来",
+    "丢失的文章",
+    "使用）",
+    "表；托盘",
+    "女人、",
+    "女の人",
+    "人）",
+    "--",
+)
+HUMAN_ABSTRACT_EXPRESSIONS = {"人生", "人口", "人工", "人気", "人種", "人間", "人類", "質"}
+
+
+def new_audit_issues() -> Dict[str, List[str]]:
+    return {category: [] for category in AUDIT_CATEGORIES}
+
+
+def entry_id(entry: Mapping[str, str]) -> str:
+    return f"{entry.get('expression', '')}/{entry.get('reading', '')}"
+
+
+def merge_audit_issues(target: Dict[str, List[str]], source: Mapping[str, List[str]]) -> None:
+    for category in AUDIT_CATEGORIES:
+        target[category].extend(source.get(category, []))
+
+
+def audit_translation(entry: Mapping[str, str], issues: Dict[str, List[str]]) -> None:
+    meaning_en = clean_text(entry.get("meaning_en", ""))
+    meaning_zh = clean_text(entry.get("meaning_zh", ""))
+    shown = display_zh(entry)
+    if re.search(r"[A-Za-z]{3,}", meaning_zh) or re.search(r"[A-Za-z]{3,}", shown):
+        issues["translation"].append(f"{entry_id(entry)} has English residue in Chinese meaning")
+    if "待校对:" in meaning_zh or "待校对:" in shown:
+        issues["translation"].append(f"{entry_id(entry)} leaks 待校对 marker")
+    if is_suspicious_zh(meaning_en, meaning_zh):
+        issues["translation"].append(f"{entry_id(entry)} has suspicious Chinese meaning: {meaning_zh}")
+    for fragment in BAD_TRANSLATION_FRAGMENTS:
+        if fragment and fragment in meaning_zh:
+            issues["translation"].append(f"{entry_id(entry)} contains bad translation fragment: {fragment}")
+            break
+    if re.search(r"[ぁ-んァ-ン]", meaning_zh):
+        issues["translation"].append(f"{entry_id(entry)} contains Japanese explanation residue: {meaning_zh}")
+
+
+def audit_classification(entry: Mapping[str, str], issues: Dict[str, List[str]]) -> None:
+    surface = first_expression(entry.get("expression", ""))
+    reading = reading_head(entry.get("reading", ""))
+    domain = entry.get("study_domain", "")
+    group = entry.get("semantic_group", "")
+    if surface in HUMAN_ABSTRACT_EXPRESSIONS and group == "称呼人物":
+        issues["classification"].append(f"{entry_id(entry)} is abstract/person-root vocabulary, not 称呼人物")
+    if surface == "人形" and (domain != "自然/动物/天气/物品" or group != "物品工具"):
+        issues["classification"].append(f"{entry_id(entry)} should be 自然/动物/天气/物品 / 物品工具")
+    if surface in FAMILY_EXPRESSIONS and (domain != "生活/身体/家庭/住所" or group != "家族称谓"):
+        issues["classification"].append(f"{entry_id(entry)} should be 生活/身体/家庭/住所 / 家族称谓")
+    if surface in BODY_PART_EXPRESSIONS and (domain != "生活/身体/家庭/住所" or group not in {"身体部位", "医疗健康"}):
+        issues["classification"].append(f"{entry_id(entry)} should be 生活/身体/家庭/住所 / 身体部位")
+    if surface in COUNTER_EXPRESSIONS and (domain != "方位/数量/助数词" or group != "助数词"):
+        issues["classification"].append(f"{entry_id(entry)} should be 方位/数量/助数词 / 助数词")
+    if surface == "方" and reading == "かた" and (domain != "人际/沟通/情绪/态度" or group != "称呼人物"):
+        issues["classification"].append(f"{entry_id(entry)} should be 人际/沟通/情绪/态度 / 称呼人物")
+    if surface == "方" and reading == "ほう" and (domain != "方位/数量/助数词" or group != "方位位置"):
+        issues["classification"].append(f"{entry_id(entry)} should be 方位/数量/助数词 / 方位位置")
+
+
+def audit_lexical_families(entries: List[dict], issues: Dict[str, List[str]]) -> None:
+    for domain in DOMAIN_ORDER:
+        domain_entries = [entry for entry in entries if entry.get("study_domain") == domain]
+        groups = {entry.get("semantic_group", "") for entry in domain_entries}
+        for group in groups:
+            grouped = [entry for entry in domain_entries if entry.get("semantic_group") == group]
+            ordered = sort_entries(grouped)
+            labels = [lexical_family_label(entry) for entry in ordered]
+            family_counts = Counter(label for label in labels if label)
+            for family, count in family_counts.items():
+                if count < 2:
+                    continue
+                positions = [index for index, label in enumerate(labels) if label == family]
+                expected = list(range(min(positions), max(positions) + 1))
+                if positions != expected:
+                    issues["lexical_family"].append(f"{domain} / {group} breaks family block {family}")
+
+
+def audit_entry_structure(entry: Mapping[str, str], issues: Dict[str, List[str]]) -> None:
+    domain = entry.get("study_domain", "")
+    group = entry.get("semantic_group", "")
+    if group not in SEMANTIC_GROUP_STUDY_NOTES:
+        issues["markdown_structure"].append(f"{entry_id(entry)} uses semantic group without study notes: {group}")
+    if group not in SEMANTIC_GROUP_ORDER.get(domain, ()):
+        issues["markdown_structure"].append(f"{entry_id(entry)} uses semantic group outside domain order: {domain} / {group}")
+
+
+def audit_generated_markdown_files() -> Dict[str, List[str]]:
+    issues = new_audit_issues()
+    paths = list(VOCAB_DIR.glob("**/*.md")) + [ROOT / "06-vocab-kanji.md", DATA_DIR / "README.md"]
+    for path in paths:
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "| 英文 |" in text:
+            issues["translation"].append(f"{path} contains English column")
+        if re.search(r"待校对:[A-Za-z]", text):
+            issues["translation"].append(f"{path} leaks 待校对 English marker")
+        table_lines = [
+            line
+            for line in text.splitlines()
+            if line.startswith("| ") and not line.startswith("|---") and not line.startswith("| 字段 ")
+        ]
+        table_text = "\n".join(table_lines)
+        for fragment in BAD_TRANSLATION_FRAGMENTS:
+            if fragment == "--":
+                continue
+            if fragment and fragment in table_text:
+                issues["translation"].append(f"{path} contains bad translation fragment: {fragment}")
+                break
+        if re.search(r"\| [^|\n]*--[^|\n]* \|", table_text):
+            issues["translation"].append(f"{path} contains bad translation marker in table cell")
+    study_files = [path for path in (VOCAB_DIR / "study").glob("*.md") if path.name != "README.md"]
+    for path in study_files:
+        text = path.read_text(encoding="utf-8")
+        for match in re.finditer(r"^### (.+)$", text, flags=re.MULTILINE):
+            section = text[match.end() : text.find("\n### ", match.end()) if text.find("\n### ", match.end()) != -1 else len(text)]
+            table_index = section.find("| 日文 |")
+            lead = section if table_index == -1 else section[:table_index]
+            for heading in ("#### 关键区别", "#### 记忆方法", "#### 常见考点"):
+                if heading not in lead:
+                    issues["markdown_structure"].append(f"{path} section {match.group(1)} missing {heading}")
+    return issues
+
+
+def audit_study_entries(entries: List[dict]) -> Dict[str, List[str]]:
+    issues = new_audit_issues()
+    for entry in entries:
+        audit_translation(entry, issues)
+        audit_classification(entry, issues)
+        audit_entry_structure(entry, issues)
+    audit_lexical_families(entries, issues)
+    return issues
 
 
 def level_first_sort(entries: List[dict]) -> List[dict]:
@@ -2842,6 +3495,8 @@ def render_vocab_index(entries: List[dict]) -> str:
         "",
         "主背诵路径已经融合为一个词库：先按主题背，等级只保留在表格里作为难度参考。",
         "",
+        "Study 页是学习路径，不是词典导出。发现一个错词时，应该回到生成脚本和覆盖表做同类全局扫描，不能只手改那一行 Markdown。",
+        "",
         "## 主背诵",
         "",
         "| 页面 | 用途 |",
@@ -2883,6 +3538,8 @@ def render_study_index(entries: List[dict]) -> str:
         "# 主题词表",
         "",
         "这里是主背诵路径。N3/N4/N5 已融合为一个词库，等级只作为表格里的难度参考。",
+        "",
+        "每页按主题、小类和同词根/同后缀词族组织；例子只代表问题类型，修复时必须扫描全量词库。",
         "",
         "| 主题 | 数量 | 页面 |",
         "|---|---:|---|",
@@ -3117,6 +3774,7 @@ def write_data_readme(entries: List[dict]) -> None:
         "- `../../vocab/by-pos/`：按词性和活用类型分组的查表页。",
         "- `../../vocab/review/`：专项复盘页。",
         "- Markdown 学习页只展示中文释义；英文源释义只留在 CSV 内部用于校对。",
+        "- `python3 scripts/build_vocab.py --check` 会运行全局质量审计：释义污染、误分类、词族排序和 study 小节结构都会失败。",
         "",
         "## 统计",
         "",
@@ -3177,6 +3835,7 @@ def write_index(entries: List[dict]) -> None:
         "- 合并结果：`data/vocab/jlpt-n3-n4-n5.csv`。",
         "- 学习页只显示中文释义；可疑释义会显示为 `待补中文`。",
         "- CSV 内部保留英文源释义，`needs_review=yes` 表示需要后续校对。",
+        "- 任何错词例子都视为同类问题样本：修生成规则、覆盖表和测试，不手改单个 Markdown。",
         "",
         "## 2. 入口",
         "",
@@ -3242,6 +3901,18 @@ def check(entries: List[dict]) -> int:
                 problems.append(f"row {index} missing {field}")
     if problems:
         print("\n".join(problems[:20]), file=sys.stderr)
+        return 1
+    audit_issues = audit_study_entries(entries)
+    merge_audit_issues(audit_issues, audit_generated_markdown_files())
+    if any(audit_issues.values()):
+        print("study quality audit failed:", file=sys.stderr)
+        for category in AUDIT_CATEGORIES:
+            category_issues = audit_issues[category]
+            if not category_issues:
+                continue
+            print(f"  {category}: {len(category_issues)}", file=sys.stderr)
+            for issue in category_issues[:10]:
+                print(f"    - {issue}", file=sys.stderr)
         return 1
     level_counts = Counter(entry["level"] for entry in entries)
     scene_counts = Counter(entry["scene"] for entry in entries)
