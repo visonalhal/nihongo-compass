@@ -412,6 +412,68 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["思い出す"]["meaning_zh"], "想起；回忆起")
         self.assertEqual(by_expression["刺さる"]["meaning_zh"], "刺入；扎进；卡住")
 
+    def test_basic_n5_concrete_words_do_not_fall_into_reading_abstract(self):
+        rows_by_level = {
+            "N5": [
+                {"expression": "トイレ", "reading": "トイレ", "meaning": "bathroom; toilet", "tags": "", "guid": "toilet"},
+                {"expression": "ベッド", "reading": "ベッド", "meaning": "bed", "tags": "", "guid": "bed"},
+                {"expression": "カメラ", "reading": "カメラ", "meaning": "camera", "tags": "", "guid": "camera"},
+                {"expression": "ノート", "reading": "ノート", "meaning": "notebook", "tags": "", "guid": "notebook"},
+                {"expression": "コーヒー", "reading": "コーヒー", "meaning": "coffee", "tags": "", "guid": "coffee"},
+                {"expression": "シャツ", "reading": "シャツ", "meaning": "shirt", "tags": "", "guid": "shirt"},
+                {"expression": "タクシー", "reading": "タクシー", "meaning": "taxi", "tags": "", "guid": "taxi"},
+                {"expression": "交差点", "reading": "こうさてん", "meaning": "intersection", "tags": "", "guid": "intersection"},
+                {"expression": "一", "reading": "いち", "meaning": "one", "tags": "", "guid": "one"},
+                {"expression": "いくら", "reading": "いくら", "meaning": "how much, how many", "tags": "", "guid": "how-much"},
+                {"expression": "いつ", "reading": "いつ", "meaning": "when", "tags": "", "guid": "when"},
+                {"expression": "どこ", "reading": "どこ", "meaning": "where, what place", "tags": "", "guid": "where"},
+                {"expression": "あなた", "reading": "あなた", "meaning": "you", "tags": "", "guid": "you"},
+                {"expression": "はい", "reading": "はい", "meaning": "yes", "tags": "", "guid": "yes"},
+                {"expression": "とても", "reading": "とても", "meaning": "very (much), greatly, exceedingly", "tags": "", "guid": "very"},
+                {"expression": "目", "reading": "め", "meaning": "eye(s)", "tags": "", "guid": "eye"},
+                {"expression": "風邪", "reading": "かぜ", "meaning": "cold, flu", "tags": "", "guid": "cold"},
+                {"expression": "朝", "reading": "あさ", "meaning": "morning", "tags": "", "guid": "morning"},
+                {"expression": "本", "reading": "ほん", "meaning": "book", "tags": "", "guid": "book"},
+                {"expression": "教室", "reading": "きょうしつ", "meaning": "classroom", "tags": "", "guid": "classroom"},
+                {"expression": "冷蔵庫", "reading": "れいぞうこ", "meaning": "refrigerator", "tags": "", "guid": "fridge"},
+                {"expression": "卵", "reading": "たまご", "meaning": "egg", "tags": "", "guid": "egg"},
+                {"expression": "靴", "reading": "くつ", "meaning": "shoes, footwear", "tags": "", "guid": "shoes"},
+                {"expression": "飛行機", "reading": "ひこうき", "meaning": "airplane", "tags": "", "guid": "airplane"},
+                {"expression": "公園", "reading": "こうえん", "meaning": "a park", "tags": "", "guid": "park"},
+                {"expression": "赤い", "reading": "あかい", "meaning": "red", "tags": "", "guid": "red-adj"},
+            ]
+        }
+
+        entries = build_entries(rows_by_level)
+        by_expression = {entry["expression"]: entry for entry in entries}
+
+        self.assertEqual(by_expression["トイレ"]["study_domain"], "生活/身体/家庭/住所")
+        self.assertEqual(by_expression["ベッド"]["semantic_group"], "住所房间")
+        self.assertEqual(by_expression["カメラ"]["study_domain"], "自然/动物/天气/物品")
+        self.assertEqual(by_expression["ノート"]["study_domain"], "学校/考试/公司/职场/服务")
+        self.assertEqual(by_expression["コーヒー"]["semantic_group"], "饮食餐厅")
+        self.assertEqual(by_expression["シャツ"]["semantic_group"], "衣物穿戴")
+        self.assertEqual(by_expression["タクシー"]["semantic_group"], "交通移动")
+        self.assertEqual(by_expression["交差点"]["semantic_group"], "交通移动")
+        self.assertEqual(by_expression["一"]["study_domain"], "方位/数量/助数词")
+        self.assertEqual(by_expression["いくら"]["study_domain"], "时间/数字/交通/购物/餐饮")
+        self.assertEqual(by_expression["いつ"]["semantic_group"], "时间日期")
+        self.assertEqual(by_expression["どこ"]["semantic_group"], "方位位置")
+        self.assertEqual(by_expression["あなた"]["semantic_group"], "称呼人物")
+        self.assertEqual(by_expression["はい"]["semantic_group"], "说话沟通")
+        self.assertEqual(by_expression["とても"]["study_domain"], "性质/状态/形容词/副词")
+        self.assertEqual(by_expression["目"]["semantic_group"], "身体部位")
+        self.assertEqual(by_expression["風邪"]["semantic_group"], "医疗健康")
+        self.assertEqual(by_expression["朝"]["semantic_group"], "时间日期")
+        self.assertEqual(by_expression["本"]["semantic_group"], "课程学习")
+        self.assertEqual(by_expression["教室"]["semantic_group"], "学校场所")
+        self.assertEqual(by_expression["冷蔵庫"]["semantic_group"], "家务日用品")
+        self.assertEqual(by_expression["卵"]["semantic_group"], "饮食餐厅")
+        self.assertEqual(by_expression["靴"]["semantic_group"], "衣物穿戴")
+        self.assertEqual(by_expression["飛行機"]["semantic_group"], "交通移动")
+        self.assertEqual(by_expression["公園"]["study_domain"], "自然/动物/天气/物品")
+        self.assertEqual(by_expression["赤い"]["study_domain"], "性质/状态/形容词/副词")
+
     def test_display_zh_replaces_unknown_english_with_review_marker(self):
         entry = {"meaning_zh": "待校对:to eat"}
 
