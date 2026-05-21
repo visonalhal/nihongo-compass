@@ -1037,6 +1037,33 @@ I_ADJECTIVES = {
     "冷たい",
     "明るい",
     "うるさい",
+    "つまらない",
+    "危ない",
+    "厚い",
+    "可愛い",
+    "多い",
+    "太い",
+    "小さな",
+    "少ない",
+    "広い",
+    "弱い",
+    "強い",
+    "暖かい",
+    "暗い",
+    "汚い",
+    "温い",
+    "狭い",
+    "甘い",
+    "痛い",
+    "白い",
+    "細い",
+    "若い",
+    "薄い",
+    "辛い",
+    "赤い",
+    "青い",
+    "面白い",
+    "黒い",
 }
 I_ADJECTIVE_FALSE_POSITIVES = {"お手洗い", "はい", "下さい", "嫌い", "きれい", "綺麗"}
 BUILTIN_ZH_OVERRIDES = {
@@ -1070,6 +1097,7 @@ BUILTIN_ZH_OVERRIDES = {
     "後ろ": "后面；后方",
     "裏": "背面；反面；里面",
     "鼠": "老鼠",
+    "有る": "有；存在",
     "細かい": "细小；详细",
     "記録": "记录",
     "国家": "国家",
@@ -1135,6 +1163,133 @@ BUILTIN_ZH_OVERRIDES = {
     "～回": "回；次",
     "～本": "根；条；瓶；细长物量词",
     "～番": "第……；第几号",
+    "一家": "一家；全家",
+    "上手": "擅长；熟练",
+    "切手": "邮票",
+    "手紙": "信；书信",
+    "退院": "出院",
+    "虫歯": "蛀牙；龋齿",
+    "表面": "表面；外表",
+    "面": "面；表面；方面",
+    "一体": "一个整体；到底",
+    "一方": "一方；另一方面",
+    "不足": "不足；短缺",
+    "全体": "整体；全体",
+    "未来": "未来",
+    "正体": "真面目；本来面目",
+    "生命": "生命",
+    "命": "生命；性命",
+    "体育": "体育",
+    "気体": "气体",
+    "住宅": "住宅；住房",
+    "住民": "居民",
+    "住": "居住；住所",
+    "中古": "二手；中古",
+    "博士": "博士；博士学位",
+    "姓": "姓；姓氏",
+    "氏": "氏；姓氏；氏族",
+    "姓名": "姓名；全名",
+    "家事": "家务",
+    "画家": "画家",
+    "相手": "对方；对象；伙伴",
+    "針": "针；指针",
+    "頭痛": "头痛",
+    "面接": "面试",
+    "思い出す": "想起；回忆起",
+    "刺さる": "刺入；扎进；卡住",
+    "一生懸命": "非常努力；拼命",
+    "命令": "命令；指令；法令",
+    "命じる": "命令；任命",
+    "指揮": "指挥；指挥权",
+    "タオル": "毛巾",
+    "大家": "房东",
+    "みんな": "大家；所有人",
+    "皆さん": "大家；各位",
+    "皆": "大家；所有人",
+    "インタビュー": "采访；访谈",
+    "コップ": "玻璃杯；杯子",
+    "フィルム": "胶卷；胶片",
+    "マッチ": "火柴；比赛",
+    "レコード": "唱片；记录",
+    "ポスト": "邮箱；邮筒；职位",
+    "作文": "作文；文章",
+    "雑誌": "杂志",
+    "文章": "文章；句子；文本",
+    "忘れ物": "遗忘物；忘带的东西",
+    "利用": "利用；使用",
+    "使用": "使用；应用",
+    "発行": "发行；发布；刊行",
+    "刊行": "刊行；出版",
+    "論文": "论文；学术论文",
+    "権利": "权利",
+    "魅力": "魅力；吸引力",
+    "悪口": "坏话；恶语；骂人话",
+    "検討": "讨论；研究；审议",
+    "教授": "教授；教学",
+    "地": "地；地面；土地",
+    "土": "土；土壤",
+    "土地": "土地；地皮",
+    "害": "害处；危害",
+    "容易": "容易；简单",
+    "発表": "发表；发布；公布",
+    "空き": "空位；空闲；空隙",
+    "精巧": "精巧；精致",
+    "罪": "罪；罪过",
+    "沖": "海上；海面；远海",
+    "判": "版；开本；判定",
+    "損害": "损害；损失",
+    "被害": "受害；损害",
+    "ちょうだい": "请给我；请……",
+    "品": "物品；商品",
+    "私用": "私事；私用",
+    "研究室": "研究室；实验室；教授办公室",
+    "活用": "活用；变形；有效利用",
+    "陸": "陆地；陆上",
+    "脂": "油脂；脂",
+    "訴える": "诉说；控诉；呼吁；起诉",
+    "所為": "原因；缘故；过错",
+    "欠点": "缺点；弱点",
+    "欠陥": "缺陷；缺点",
+    "粗": "缺点；毛病",
+    "球": "球；球体",
+    "職": "职业；职位",
+    "責める": "责备；责难",
+    "傷める": "弄伤；损伤；损坏",
+    "明かり": "光亮；灯光",
+    "易しい": "简单；容易",
+    "優しい": "温柔；善良",
+    "危ない": "危险；危险的",
+    "軽い": "轻；轻微；轻松",
+    "太い": "粗；粗的",
+    "辛い": "辣；咸",
+    "りっぱ": "出色；优秀",
+    "見事": "精彩；漂亮",
+    "先": "前方；先前；将来",
+    "八百屋": "蔬菜水果店",
+    "居る": "有；在",
+    "在る": "有；存在",
+    "本当": "真的；真实",
+    "歌": "歌；歌曲",
+    "洗濯": "洗衣；洗涤",
+    "結婚": "结婚；婚姻",
+    "結構": "很好；足够；不用了",
+    "～さん": "先生；女士；称呼后缀",
+    "～君": "君；对晚辈/同辈男性的称呼后缀",
+    "～様": "先生；女士；尊称后缀",
+    "女史": "女士；女史",
+    "提案": "提案；建议",
+    "～ございます": "有；在；是",
+    "大きな": "大的",
+    "大変": "非常；严重；辛苦",
+    "余り": "不太；剩余",
+    "丁度": "正好；刚好",
+    "段々": "渐渐；逐渐",
+    "色々": "各种各样",
+    "封筒": "信封",
+    "朝御飯": "早饭；早餐",
+    "～歳": "……岁",
+    "～週間": "……周；……星期",
+    "～語": "……语；语言",
 }
 FAMILY_EXPRESSIONS = {
     "おじいさん",
@@ -1163,6 +1318,7 @@ FAMILY_EXPRESSIONS = {
     "両親",
     "親",
     "子供",
+    "家内",
 }
 COUNTER_EXPRESSIONS = {
     "～個",
@@ -1245,12 +1401,15 @@ PROFESSION_EXPRESSIONS = {
     "運転手",
     "歌手",
     "作家",
+    "職",
     "助手",
     "店員",
     "課長",
     "部長",
     "社長",
     "主婦",
+    "画家",
+    "農家",
 }
 BODY_PART_EXPRESSIONS = {
     "体",
@@ -1266,10 +1425,416 @@ BODY_PART_EXPRESSIONS = {
     "歯",
     "全身",
     "髪の毛",
+    "目",
+    "耳",
+    "鼻",
+    "背",
+    "声",
     "身",
     "身長",
     "体温",
     "体重",
+}
+QUALITY_STATE_EXPRESSIONS = {
+    "上手",
+    "下手",
+    "苦手",
+    "派手",
+    "満足",
+    "大丈夫",
+    "とても",
+    "ちょっと",
+    "もっと",
+    "まだ",
+    "もう",
+    "ゆっくりと",
+    "にぎやか",
+    "りっぱ",
+    "丈夫",
+    "本当",
+    "結構",
+    "大きな",
+    "大変",
+    "余り",
+    "丁度",
+    "段々",
+    "色々",
+}
+POSTAL_SERVICE_EXPRESSIONS = {
+    "切手",
+    "手紙",
+    "郵便",
+    "郵便局",
+    "葉書",
+    "封筒",
+}
+MEDICAL_EXPRESSIONS = {
+    "病院",
+    "医者",
+    "歯医者",
+    "医師",
+    "薬",
+    "病気",
+    "健康",
+    "手術",
+    "退院",
+    "入院",
+    "虫歯",
+    "頭痛",
+    "症状",
+    "回復",
+    "風邪",
+}
+ABSTRACT_EXPRESSIONS = {
+    "一体",
+    "一方",
+    "不足",
+    "全体",
+    "未来",
+    "正体",
+    "生命",
+    "具体",
+    "手段",
+    "方法",
+    "状態",
+    "現状",
+    "国家",
+    "国民",
+    "国境",
+    "制度",
+    "組織",
+    "団体",
+    "政府",
+    "命令",
+}
+NATURE_THING_EXPRESSIONS = {
+    "気体",
+    "針",
+    "地",
+    "土",
+    "土地",
+    "陸",
+    "沖",
+}
+HOME_LIFE_EXPRESSIONS = {
+    "アパート",
+    "エレベーター",
+    "シャワー",
+    "ストーブ",
+    "テーブル",
+    "トイレ",
+    "ドア",
+    "ベッド",
+    "入口",
+    "出口",
+    "冷蔵庫",
+    "台所",
+    "庭",
+    "廊下",
+    "建物",
+    "戸",
+    "窓",
+    "箱",
+    "机",
+    "椅子",
+    "灰皿",
+    "石鹸",
+    "鍵",
+    "門",
+    "階段",
+    "電気",
+    "お手洗い",
+    "お風呂",
+    "掃除",
+    "タオル",
+    "家事",
+    "家具",
+    "住宅",
+    "住",
+    "大家",
+}
+FOOD_DINING_EXPRESSIONS = {
+    "八百屋",
+    "カップ",
+    "カレー",
+    "コップ",
+    "コーヒー",
+    "スプーン",
+    "バター",
+    "フォーク",
+    "卵",
+    "塩",
+    "果物",
+    "水",
+    "牛乳",
+    "牛肉",
+    "肉",
+    "砂糖",
+    "箸",
+    "茶碗",
+    "醤油",
+    "野菜",
+    "豚肉",
+    "飴",
+    "鶏肉",
+    "朝御飯",
+}
+CLOTHING_EXPRESSIONS = {
+    "コート",
+    "シャツ",
+    "スカート",
+    "ズボン",
+    "セーター",
+    "ネクタイ",
+    "上着",
+    "ハンカチ",
+    "帽子",
+    "背広",
+    "靴",
+    "靴下",
+}
+TRANSPORT_EXPRESSIONS = {
+    "タクシー",
+    "交差点",
+    "飛行機",
+    "橋",
+}
+SHOPPING_EXPRESSIONS = {
+    "八百屋",
+}
+TIME_EXPRESSIONS = {
+    "いつ",
+    "今",
+    "今晩",
+    "今朝",
+    "冬",
+    "午前",
+    "午後",
+    "夏",
+    "夏休み",
+    "夜",
+    "春",
+    "昨夜",
+    "昼",
+    "時々",
+    "晩",
+    "朝",
+    "毎晩",
+    "毎朝",
+    "秋",
+}
+PRICE_EXPRESSIONS = {
+    "いくら",
+}
+NUMBER_EXPRESSIONS = {
+    "いくつ",
+    "一",
+    "一つ",
+    "二",
+    "二つ",
+    "三",
+    "三つ",
+    "四",
+    "四つ",
+    "五",
+    "五つ",
+    "六",
+    "六つ",
+    "七",
+    "七つ",
+    "八",
+    "八つ",
+    "九",
+    "九つ",
+    "十",
+    "十つ",
+    "万",
+    "ゼロ",
+    "グラム",
+    "キロ",
+    "メートル",
+    "二十歳",
+    "千",
+    "百",
+    "零",
+    "半",
+    "全部",
+    "少し",
+    "沢山",
+    "～くらい",
+    "たて",
+    "～歳",
+    "～週間",
+}
+DIRECTION_QUESTION_EXPRESSIONS = {
+    "どこ",
+    "どっち",
+    "どの",
+    "どれ",
+    "まっすぐ",
+    "北",
+    "南",
+    "東",
+    "西",
+    "横",
+    "角",
+    "辺",
+    "近く",
+    "先",
+    "～側",
+    "～前",
+}
+OBJECT_TOOL_EXPRESSIONS = {
+    "カメラ",
+    "カレンダー",
+    "ギター",
+    "テレビ",
+    "テープ",
+    "テープレコーダー",
+    "ナイフ",
+    "ニュース",
+    "フィルム",
+    "ペン",
+    "ページ",
+    "ボタン",
+    "ボールペン",
+    "ポケット",
+    "ポスト",
+    "マッチ",
+    "ラジオ",
+    "ラジオカセ",
+    "レコード",
+    "傘",
+    "写真",
+    "地図",
+    "時計",
+    "映画",
+    "映画館",
+    "物",
+    "絵",
+    "荷物",
+    "財布",
+    "眼鏡",
+    "紙",
+    "色",
+    "赤",
+    "青",
+    "白",
+    "黒",
+    "緑",
+    "茶色",
+    "黄色",
+    "球",
+    "音楽",
+    "歌",
+}
+PLACE_NATURE_EXPRESSIONS = {
+    "公園",
+    "池",
+    "村",
+    "町",
+    "大使館",
+    "銀行",
+    "プール",
+    "ホテル",
+    "スポーツ",
+    "ペット",
+    "たばこ",
+}
+PEOPLE_RELATION_EXPRESSIONS = {
+    "あなた",
+    "私",
+    "わたくし",
+    "誰",
+    "誰か",
+    "どなた",
+    "伯母さん",
+    "叔母さん",
+    "伯父",
+    "叔父さん",
+    "奥さん",
+    "女",
+    "女の子",
+    "男",
+    "男の子",
+    "警官",
+    "方",
+    "相手",
+    "親戚",
+    "姓",
+    "氏",
+    "姓名",
+    "名前",
+    "みんな",
+    "皆さん",
+    "皆",
+    "パーティー",
+    "結婚",
+    "～さん",
+    "～君",
+    "～様",
+    "女史",
+}
+COMMUNICATION_EXPRESSIONS = {
+    "ああ",
+    "いいえ",
+    "ええ",
+    "お～",
+    "さあ",
+    "じゃ",
+    "しかし",
+    "そう",
+    "それから",
+    "それでは",
+    "では",
+    "でも",
+    "どうぞ",
+    "どうも",
+    "はい",
+    "インタビュー",
+}
+SCHOOL_OBJECT_EXPRESSIONS = {
+    "作文",
+    "字引",
+    "平仮名",
+    "教室",
+    "文章",
+    "本",
+    "本棚",
+    "漢字",
+    "片仮名",
+    "英語",
+    "鉛筆",
+    "雑誌",
+    "ノート",
+    "音楽",
+    "歌",
+    "～語",
+}
+HOME_ACTION_EXPRESSIONS = {
+    "洗濯",
+}
+ACTION_EXPRESSION_NOUNS = {
+    "居る",
+    "始まる",
+    "散歩",
+}
+SCHOOL_LEARNING_EXPRESSIONS = {
+    "体育",
+    "博士",
+}
+BUSINESS_SERVICE_EXPRESSIONS = {
+    "面接",
+    "指揮",
+}
+COGNITION_ACTION_EXPRESSIONS = {
+    "思い出す",
+    "覚える",
+    "忘れる",
+    "考える",
+    "思う",
+    "知る",
+    "分かる",
 }
 
 
@@ -1363,6 +1928,34 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
     if "concrete" in en and "混凝土" in zh:
         return True
     if "diet" in en and "饮食" in zh:
+        return True
+    if "issue" in en and "publication" in en and "问题" in zh:
+        return True
+    if "paper" in en and ("thesis" in en or "essay" in en) and "纸" in zh:
+        return True
+    if "right" in en and "privilege" in en and ("对" in zh or "正确" in zh):
+        return True
+    if "appeal" in en and ("charm" in en or "fascination" in en) and "上诉" in zh:
+        return True
+    if "opening" in en and "vacancy" in en and "开幕" in zh:
+        return True
+    if "fault" in en and "故障" in zh and "breakdown" not in en and "out of order" not in en:
+        return True
+    if "globe" in en and "sphere" in en and "地球仪" in zh:
+        return True
+    if "article" in en and "goods" in en and "文章" in zh:
+        return True
+    if "light" in en and ("minor" in en or "non-serious" in en) and "光" in zh:
+        return True
+    if "earth" in en and "soil" in en and "地球" in zh:
+        return True
+    if "crime" in en and "fault" in en and "故障" in zh:
+        return True
+    if "use" in en and "使用）" in zh:
+        return True
+    if "lost article" in en and "丢失的文章" in zh:
+        return True
+    if "please" in en and "--" in zh:
         return True
     return False
 
@@ -1525,6 +2118,36 @@ def classify_subcategory(scene: str, expression: str, meaning: str) -> str:
 def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -> str:
     lower = meaning.lower()
     surface = first_expression(expression)
+    if surface in QUALITY_STATE_EXPRESSIONS:
+        return "性质/状态/形容词/副词"
+    if surface in POSTAL_SERVICE_EXPRESSIONS:
+        return "学校/考试/公司/职场/服务"
+    if surface in MEDICAL_EXPRESSIONS:
+        return "生活/身体/家庭/住所"
+    if surface in HOME_LIFE_EXPRESSIONS:
+        return "生活/身体/家庭/住所"
+    if surface in HOME_ACTION_EXPRESSIONS:
+        return "生活/身体/家庭/住所"
+    if surface in ACTION_EXPRESSION_NOUNS:
+        return "动作动词"
+    if surface in FOOD_DINING_EXPRESSIONS or surface in CLOTHING_EXPRESSIONS or surface in TRANSPORT_EXPRESSIONS or surface in TIME_EXPRESSIONS or surface in PRICE_EXPRESSIONS or surface in SHOPPING_EXPRESSIONS:
+        return "时间/数字/交通/购物/餐饮"
+    if surface in NUMBER_EXPRESSIONS or surface in DIRECTION_QUESTION_EXPRESSIONS:
+        return "方位/数量/助数词"
+    if surface in SCHOOL_OBJECT_EXPRESSIONS:
+        return "学校/考试/公司/职场/服务"
+    if surface in OBJECT_TOOL_EXPRESSIONS or surface in PLACE_NATURE_EXPRESSIONS:
+        return "自然/动物/天气/物品"
+    if surface in SCHOOL_LEARNING_EXPRESSIONS:
+        return "学校/考试/公司/职场/服务"
+    if surface in BUSINESS_SERVICE_EXPRESSIONS:
+        return "学校/考试/公司/职场/服务"
+    if surface in PEOPLE_RELATION_EXPRESSIONS or surface in COMMUNICATION_EXPRESSIONS:
+        return "人际/沟通/情绪/态度"
+    if surface in NATURE_THING_EXPRESSIONS:
+        return "自然/动物/天气/物品"
+    if surface in ABSTRACT_EXPRESSIONS:
+        return "阅读抽象词/因果/变化/评价/比较"
     if pos == "动词":
         return "动作动词"
     if pos in {"形容词", "副词"}:
@@ -1543,9 +2166,9 @@ def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -
         return "方位/数量/助数词"
     if surface in DIRECTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below"]):
         return "方位/数量/助数词"
-    if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "cousin", "family", "parent"]):
+    if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "cousin", "parent"]):
         return "生活/身体/家庭/住所"
-    if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "face", "foot", "leg", "arm", "back of body", "tooth"]):
+    if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "foot", "leg", "arm", "back of body", "tooth"]):
         return "生活/身体/家庭/住所"
     if surface in ANIMAL_NATURE_EXPRESSIONS or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat", "weather", "rain", "snow", "wind", "tree", "flower"]):
         return "自然/动物/天气/物品"
@@ -1554,7 +2177,12 @@ def classify_study_domain(expression: str, meaning: str, pos: str, scene: str) -
     if surface in PROFESSION_EXPRESSIONS and surface not in {"医者", "歯医者", "医師", "博士"}:
         return "学校/考试/公司/职场/服务"
     if scene in {"医院/身体/生活"}:
-        return "生活/身体/家庭/住所"
+        if text_has_any(
+            expression,
+            meaning,
+            ["hospital", "doctor", "medicine", "illness", "health", "home", "house", "room", "mother", "father", "sister", "brother", "parent", "body", "head", "foot", "leg", "arm", "tooth", "部屋", "住所", "住宅"],
+        ):
+            return "生活/身体/家庭/住所"
     if scene in {"人际沟通/情绪/态度"}:
         return "人际/沟通/情绪/态度"
     if scene in {"学校/考试/学习", "公司/职场/敬语"}:
@@ -1576,20 +2204,28 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     surface = first_expression(expression)
     lower = meaning.lower()
     if study_domain == "生活/身体/家庭/住所":
-        if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "grandfather", "grandmother", "cousin", "family", "parent"]):
+        if surface in FAMILY_EXPRESSIONS or text_has_any(expression, meaning, ["mother", "father", "sister", "brother", "grandfather", "grandmother", "cousin", "parent"]):
             return "家族称谓"
-        if text_has_any(expression, meaning, ["hospital", "doctor", "medicine", "illness", "health", "病院", "医者", "薬", "病気", "健康", "手術", "退院", "回復"]):
+        if surface in MEDICAL_EXPRESSIONS or text_has_any(expression, meaning, ["hospital", "doctor", "medicine", "illness", "health", "病院", "医者", "薬", "病気", "健康", "手術", "退院", "入院", "回復", "頭痛", "虫歯"]):
             return "医疗健康"
         if text_has_any(expression, meaning, ["right", "left", "direction", "右", "左", "向こう"]):
             return "方位位置"
-        if text_has_any(expression, meaning, ["home", "house", "room", "address", "rent", "家", "宅", "部屋", "住所", "住宅", "居間", "家賃"]):
-            return "住所房间"
-        if text_has_any(expression, meaning, ["bath", "clean", "towel", "furniture", "housework", "風呂", "掃除", "タオル", "家具", "家事"]):
+        if surface in HOME_ACTION_EXPRESSIONS or surface in {"お手洗い", "お風呂", "シャワー", "掃除", "タオル", "トイレ", "冷蔵庫", "灰皿", "石鹸", "家事", "家具"} or text_has_any(expression, meaning, ["bath", "bathroom", "toilet", "restroom", "clean", "towel", "furniture", "housework", "refrigerator", "soap", "ashtray", "風呂", "掃除", "タオル", "家具", "家事"]):
             return "家务日用品"
-        if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "face", "foot", "leg", "arm", "back", "tooth"]):
+        if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "foot", "leg", "arm", "back of body", "tooth"]):
             return "身体部位"
+        if surface in {"アパート", "エレベーター", "ストーブ", "テーブル", "ドア", "ベッド", "大家", "住宅", "住"}:
+            return "住所房间"
+        if text_has_any(expression, meaning, ["home", "house", "room", "address", "rent", "宅", "部屋", "住所", "住宅", "居間", "家賃"]):
+            return "住所房间"
         return "其他生活"
     if study_domain == "人际/沟通/情绪/态度":
+        if surface in COMMUNICATION_EXPRESSIONS:
+            return "说话沟通"
+        if surface in {"相手", "親戚", "パーティー", "結婚"}:
+            return "关系交往"
+        if surface in {"あなた", "どなた", "姓", "氏", "姓名", "名前", "みんな", "皆さん", "皆", "～さん", "～君", "～様", "女史"}:
+            return "称呼人物"
         if text_has_any(expression, meaning, ["person", "people", "child", "guest", "人", "方", "子"]):
             return "称呼人物"
         if text_has_any(expression, meaning, ["friend", "relationship", "invite", "meet", "友", "仲", "誘", "会"]):
@@ -1604,40 +2240,44 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "记忆思考"
         return "其他人际"
     if study_domain == "学校/考试/公司/职场/服务":
-        if surface in {"先生", "学生", "生徒", "留学生", "大学生", "高校生"} or text_has_any(expression, meaning, ["teacher", "student", "professor"]):
+        if surface in {"先生", "学生", "生徒", "留学生", "大学生", "高校生", "博士"} or text_has_any(expression, meaning, ["teacher", "student", "professor", "doctorate", "phd"]):
             return "学生教师"
-        if text_has_any(expression, meaning, ["school", "university", "library", "office", "学校", "大学", "図書館", "事務所", "研究室"]):
+        if surface in {"教室"} or text_has_any(expression, meaning, ["school", "university", "library", "office", "classroom", "学校", "大学", "図書館", "事務所", "研究室"]):
             return "学校场所"
-        if text_has_any(expression, meaning, ["class", "lesson", "lecture", "study", "practice", "education", "授業", "講義", "勉強", "練習", "教育", "研究"]):
+        if surface in SCHOOL_OBJECT_EXPRESSIONS or text_has_any(expression, meaning, ["class", "lesson", "lecture", "study", "practice", "education", "notebook", "授業", "講義", "勉強", "練習", "教育", "研究"]):
             return "课程学习"
         if text_has_any(expression, meaning, ["exam", "test", "homework", "answer", "question", "試験", "宿題", "答", "質問", "点"]):
             return "考试作业"
         if text_has_any(expression, meaning, ["company", "department", "president", "会社", "社長", "課長", "部長", "組織"]):
             return "公司组织"
-        if surface in PROFESSION_EXPRESSIONS or text_has_any(expression, meaning, ["worker", "servant", "driver", "singer", "writer", "clerk", "職員"]):
+        if surface in PROFESSION_EXPRESSIONS or text_has_any(expression, meaning, ["worker", "servant", "driver", "singer", "writer", "clerk", "painter", "farmer", "職員"]):
             return "职业身份"
-        if text_has_any(expression, meaning, ["meeting", "business", "report", "plan", "会議", "仕事", "予定", "計画", "用事", "報告"]):
-            return "会议业务"
-        if text_has_any(expression, meaning, ["phone", "mail", "post", "service", "電話", "郵便", "受付", "客"]):
+        if surface in POSTAL_SERVICE_EXPRESSIONS or text_has_any(expression, meaning, ["phone", "mail", "post", "service", "letter", "stamp", "電話", "郵便", "受付", "客"]):
             return "电话邮政服务"
+        if surface in BUSINESS_SERVICE_EXPRESSIONS or text_has_any(expression, meaning, ["meeting", "business", "report", "plan", "interview", "会議", "仕事", "予定", "計画", "用事", "報告", "面接"]):
+            return "会议业务"
         return "其他职场服务"
     if study_domain == "时间/数字/交通/购物/餐饮":
-        if text_has_any(expression, meaning, ["time", "day", "week", "month", "year", "hour", "minute", "時間", "日", "週", "月", "年", "分"]):
+        if surface in TIME_EXPRESSIONS or text_has_any(expression, meaning, ["time", "day", "week", "month", "year", "hour", "minute", "when", "時間", "日", "週", "月", "年", "分"]):
             return "时间日期"
-        if text_has_any(expression, meaning, ["number", "count", "how many", "番", "数", "一", "二", "三"]):
+        if surface in NUMBER_EXPRESSIONS or text_has_any(expression, meaning, ["number", "count", "how many", "gram", "kilogram", "meter", "kilometer", "番", "数", "一", "二", "三"]):
             return "数字数量"
-        if text_has_any(expression, meaning, ["price", "money", "yen", "pay", "円", "値段", "金", "払"]):
+        if surface in PRICE_EXPRESSIONS or text_has_any(expression, meaning, ["price", "money", "yen", "pay", "how much", "円", "値段", "金", "払"]):
             return "价格金钱"
-        if text_has_any(expression, meaning, ["train", "station", "bus", "car", "traffic", "travel", "駅", "電車", "車", "交通", "旅行", "乗"]):
+        if surface in TRANSPORT_EXPRESSIONS or text_has_any(expression, meaning, ["train", "station", "bus", "car", "taxi", "traffic", "travel", "intersection", "駅", "電車", "車", "交通", "旅行", "乗"]):
             return "交通移动"
-        if text_has_any(expression, meaning, ["buy", "sell", "shop", "store", "goods", "product", "買", "売", "店", "商品"]):
+        if surface in SHOPPING_EXPRESSIONS or text_has_any(expression, meaning, ["buy", "sell", "shop", "store", "goods", "product", "greengrocer", "買", "売", "店", "商品"]):
             return "购物商品"
-        if text_has_any(expression, meaning, ["food", "meal", "restaurant", "drink", "eat", "bread", "tea", "食", "飲", "料理", "パン", "茶"]):
+        if surface in FOOD_DINING_EXPRESSIONS or text_has_any(expression, meaning, ["food", "meal", "restaurant", "drink", "eat", "bread", "tea", "coffee", "curry", "butter", "cup", "glass", "spoon", "fork", "食", "飲", "料理", "パン", "茶"]):
             return "饮食餐厅"
-        if text_has_any(expression, meaning, ["clothes", "shirt", "wear", "服", "シャツ", "着"]):
+        if surface in CLOTHING_EXPRESSIONS or text_has_any(expression, meaning, ["clothes", "shirt", "skirt", "trousers", "sweater", "coat", "wear", "服", "シャツ", "着"]):
             return "衣物穿戴"
         return "其他消费交通"
     if study_domain == "动作动词":
+        if surface in ACTION_EXPRESSION_NOUNS:
+            return "其他动作"
+        if surface in COGNITION_ACTION_EXPRESSIONS:
+            return "感知认知"
         if text_has_any(expression, meaning, ["go", "come", "arrive", "return", "walk", "run", "move", "行", "来", "着", "帰", "歩", "走", "動"]):
             return "移动到达"
         if text_has_any(expression, meaning, ["enter", "leave", "put", "place", "open", "close", "入", "出", "置", "開", "閉"]):
@@ -1658,7 +2298,7 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "情绪反应"
         return "其他动作"
     if study_domain == "性质/状态/形容词/副词":
-        if surface in {"大丈夫"}:
+        if surface in QUALITY_STATE_EXPRESSIONS:
             return "评价状态"
         if inflection_type == "い形容词":
             return "い形容词"
@@ -1696,19 +2336,23 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     if study_domain == "自然/动物/天气/物品":
         if surface in {"鼠", "鳥", "犬", "猫", "牛", "馬", "魚", "虫"} or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat"]):
             return "动物"
+        if surface in {"地", "土", "土地", "陸", "沖", "海", "山", "川", "空"}:
+            return "天气自然"
         if text_has_any(expression, meaning, ["weather", "rain", "snow", "wind", "sky", "雨", "雪", "風", "空", "雲"]):
             return "天气自然"
         if text_has_any(expression, meaning, ["tree", "flower", "grass", "木", "花", "草"]):
             return "植物"
-        if surface in {"お皿", "かばん"} or text_has_any(expression, meaning, ["tool", "machine", "thing", "object", "bag", "plate", "dish", "道具", "機械", "物"]):
+        if surface in PLACE_NATURE_EXPRESSIONS:
+            return "其他自然物品"
+        if surface in {"お皿", "かばん", "針", "気体"} or surface in OBJECT_TOOL_EXPRESSIONS or text_has_any(expression, meaning, ["tool", "machine", "thing", "object", "bag", "plate", "dish", "gas", "needle", "camera", "radio", "television", "pen", "calendar", "道具", "機械", "物"]):
             return "物品工具"
         return "其他自然物品"
     if study_domain == "方位/数量/助数词":
         if surface in COUNTER_EXPRESSIONS or keyword_in_chunk("counter", lower):
             return "助数词"
-        if surface in DIRECTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below"]):
+        if surface in DIRECTION_EXPRESSIONS or surface in DIRECTION_QUESTION_EXPRESSIONS or text_has_any(expression, meaning, ["behind", "rear", "direction", "above", "below", "where", "which way", "straight"]):
             return "方位位置"
-        if text_has_any(expression, meaning, ["number", "amount", "many", "few", "count", "数", "量"]):
+        if surface in NUMBER_EXPRESSIONS or text_has_any(expression, meaning, ["number", "amount", "many", "few", "count", "how many", "数", "量"]):
             return "数字数量"
         if text_has_any(expression, meaning, ["order", "rank", "range", "first", "last", "番", "順"]):
             return "范围顺序"
@@ -1912,12 +2556,24 @@ def display_zh(entry: Mapping[str, str]) -> str:
     return "；".join(cleaned)
 
 
-def table_rows(entries: List[dict]) -> str:
-    lines = ["| 日文 | 读音 | 中文 | 等级 | 优先级 |", "|---|---|---|---|---|"]
+def display_type(entry: Mapping[str, str]) -> str:
+    return clean_text(entry.get("inflection_type", "")) or "-"
+
+
+def table_rows(entries: List[dict], include_pos_type: bool = True) -> str:
+    if include_pos_type:
+        lines = ["| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |", "|---|---|---|---|---|---|---|"]
+    else:
+        lines = ["| 日文 | 读音 | 中文 | 等级 | 优先级 |", "|---|---|---|---|---|"]
     for entry in entries:
-        lines.append(
-            f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['level']} | {entry['priority']} |"
-        )
+        if include_pos_type:
+            lines.append(
+                f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['pos_guess']} | {display_type(entry)} | {entry['level']} | {entry['priority']} |"
+            )
+        else:
+            lines.append(
+                f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['level']} | {entry['priority']} |"
+            )
     return "\n".join(lines)
 
 
@@ -2347,7 +3003,7 @@ def write_study_pages(entries: List[dict]) -> None:
 
     confusions = build_confusion_entries(entries)
     kanji_body = page_header("易混汉字和读音专项", "按同音、近形、多读音和自他动词线索做专项复盘。", confusions)
-    kanji_body += "\n" + table_rows(confusions) + page_tail(confusions)
+    kanji_body += "\n" + table_rows(confusions, include_pos_type=False) + page_tail(confusions)
     write_text(VOCAB_DIR / "review" / "kanji-reading-confusions.md", kanji_body)
 
 
