@@ -299,6 +299,7 @@ class BuildVocabTest(unittest.TestCase):
                 {"expression": "有る", "reading": "ある", "meaning": "to be, to have", "tags": "", "guid": "aru"},
                 {"expression": "軽い", "reading": "かるい", "meaning": "light, non-serious, minor", "tags": "", "guid": "karui"},
                 {"expression": "文章", "reading": "ぶんしょう", "meaning": "sentence, text", "tags": "", "guid": "bunsho"},
+                {"expression": "テーブル", "reading": "テーブル", "meaning": "table", "tags": "", "guid": "table"},
             ],
             "N4": [
                 {"expression": "忘れ物", "reading": "わすれもの", "meaning": "lost article, something forgotten", "tags": "", "guid": "wasuremono"},
@@ -350,6 +351,7 @@ class BuildVocabTest(unittest.TestCase):
             "有る": "有；存在",
             "軽い": "轻；轻微；轻松",
             "文章": "文章；句子；文本",
+            "テーブル": "桌子；餐桌",
             "忘れ物": "遗忘物；忘带的东西",
             "利用": "利用；使用",
             "使用": "使用；应用",
