@@ -279,8 +279,18 @@ class BuildVocabTest(unittest.TestCase):
         self.assertTrue(is_suspicious_zh("mere, sole, plain", "仅仅；鞋底；普通的"))
         self.assertTrue(is_suspicious_zh("sound, note", "声音；注释"))
         self.assertTrue(is_suspicious_zh("humor, temper, mood", "幽默；脾气；心情"))
+        self.assertTrue(is_suspicious_zh("language study", "学习"))
+        self.assertTrue(is_suspicious_zh("study, den", "学习；书房"))
+        self.assertTrue(is_suspicious_zh("scholarship, study, learning", "奖学金；学习"))
+        self.assertTrue(is_suspicious_zh("term (school)", "术语"))
+        self.assertTrue(is_suspicious_zh("period, term", "期间；术语"))
+        self.assertTrue(is_suspicious_zh("deadline, term", "截止日期；术语"))
+        self.assertTrue(is_suspicious_zh("credit (for a course in school); unit, denomination", "信用；单位；教派"))
+        self.assertTrue(is_suspicious_zh("success, passing (e.g., exam)", "成功；路过"))
+        self.assertTrue(is_suspicious_zh("first class, very good", "课、班级；非常好"))
         self.assertFalse(is_suspicious_zh("to run", "跑；行驶"))
         self.assertFalse(is_suspicious_zh("humor", "幽默"))
+        self.assertFalse(is_suspicious_zh("scholarship", "奖学金"))
 
     def test_known_bad_meanings_are_overridden_and_not_leaked(self):
         rows_by_level = {
@@ -399,6 +409,9 @@ class BuildVocabTest(unittest.TestCase):
                 {"expression": "地味", "reading": "じみ", "meaning": "quiet, plain, conservative", "tags": "", "guid": "jimi"},
                 {"expression": "貢献", "reading": "こうけん", "meaning": "contribution, services", "tags": "", "guid": "koken"},
                 {"expression": "現在", "reading": "げんざい", "meaning": "now, present, current", "tags": "", "guid": "genzai"},
+                {"expression": "奨学金", "reading": "しょうがくきん", "meaning": "scholarship", "tags": "", "guid": "scholarship"},
+                {"expression": "期間", "reading": "きかん", "meaning": "period, term", "tags": "", "guid": "period"},
+                {"expression": "期限", "reading": "きげん", "meaning": "deadline, term", "tags": "", "guid": "deadline"},
                 {"expression": "音", "reading": "おと", "meaning": "sound, note", "tags": "", "guid": "oto"},
                 {"expression": "物音", "reading": "ものおと", "meaning": "sounds", "tags": "", "guid": "monooto"},
                 {"expression": "担当", "reading": "たんとう", "meaning": "(in) charge", "tags": "", "guid": "tanto"},
@@ -482,6 +495,9 @@ class BuildVocabTest(unittest.TestCase):
             "地味": "朴素；低调；不显眼",
             "貢献": "贡献",
             "現在": "现在；当前",
+            "奨学金": "奖学金",
+            "期間": "期间；期限",
+            "期限": "期限；截止日期",
             "音": "声音；音符",
             "物音": "响声；动静",
             "担当": "负责；担当",
@@ -526,6 +542,8 @@ class BuildVocabTest(unittest.TestCase):
             "鞋底",
             "声音；注释",
             "幽默；脾气；心情",
+            "期间；术语",
+            "截止日期；术语",
         ]:
             self.assertNotIn(bad_fragment, markdown)
 
@@ -543,6 +561,22 @@ class BuildVocabTest(unittest.TestCase):
                 {"expression": "国家", "reading": "こっか", "meaning": "state, country, nation", "tags": "", "guid": "nation"},
                 {"expression": "科目", "reading": "かもく", "meaning": "(school) subject, curriculum, course", "tags": "", "guid": "kamoku"},
                 {"expression": "課題", "reading": "かだい", "meaning": "subject, theme, task", "tags": "", "guid": "kadai"},
+                {"expression": "中学校", "reading": "ちゅうがっこう", "meaning": "junior high school pupil", "tags": "", "guid": "junior-high"},
+                {"expression": "予習", "reading": "よしゅう", "meaning": "preparation of lessons (for class)", "tags": "", "guid": "preparation"},
+                {"expression": "研究", "reading": "けんきゅう", "meaning": "study, research, investigation", "tags": "", "guid": "research"},
+                {"expression": "高校; 高等学校", "reading": "こうこう; こうとうがっこう", "meaning": "high school; senior high school", "tags": "", "guid": "high-school"},
+                {"expression": "上等", "reading": "じょうとう", "meaning": "first class, very good", "tags": "", "guid": "first-class"},
+                {"expression": "単位", "reading": "たんい", "meaning": "credit (for a course in school); unit, denomination", "tags": "", "guid": "credit"},
+                {"expression": "合格", "reading": "ごうかく", "meaning": "success, passing (e.g., exam)", "tags": "", "guid": "pass-exam"},
+                {"expression": "学問", "reading": "がくもん", "meaning": "scholarship, study, learning", "tags": "", "guid": "learning"},
+                {"expression": "学期", "reading": "がっき", "meaning": "term (school)", "tags": "", "guid": "school-term"},
+                {"expression": "専攻", "reading": "せんこう", "meaning": "major subject, special study", "tags": "", "guid": "major"},
+                {"expression": "書斎", "reading": "しょさい", "meaning": "study, den", "tags": "", "guid": "den"},
+                {"expression": "試し", "reading": "ためし", "meaning": "trial, test", "tags": "", "guid": "trial"},
+                {"expression": "語学", "reading": "ごがく", "meaning": "language study", "tags": "", "guid": "language-study"},
+                {"expression": "退学", "reading": "たいがく", "meaning": "dropping out of school", "tags": "", "guid": "dropout"},
+                {"expression": "通学", "reading": "つうがく", "meaning": "commuting to school", "tags": "", "guid": "commute-school"},
+                {"expression": "進学", "reading": "しんがく", "meaning": "going on to university", "tags": "", "guid": "go-on"},
                 {"expression": "姉妹", "reading": "しまい", "meaning": "sisters", "tags": "", "guid": "sisters"},
                 {"expression": "従兄弟", "reading": "いとこ", "meaning": "cousin (male)", "tags": "", "guid": "cousin"},
                 {"expression": "鼠", "reading": "ねずみ", "meaning": "mouse, rat", "tags": "", "guid": "mouse"},
@@ -562,6 +596,30 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["高校生"]["semantic_group"], "学生教师")
         self.assertEqual(by_expression["科目"]["semantic_group"], "课程学习")
         self.assertEqual(by_expression["課題"]["semantic_group"], "考试作业")
+        school_meanings = {
+            "中学校": "初中；中学",
+            "予習": "预习",
+            "研究": "研究；调查",
+            "高校; 高等学校": "高中；高级中学",
+            "上等": "上等；高级；优秀",
+            "単位": "学分；单位",
+            "合格": "合格；及格",
+            "学問": "学问；学术",
+            "学期": "学期",
+            "専攻": "专业；专攻",
+            "書斎": "书房；书斋",
+            "試し": "试验；尝试",
+            "語学": "语言学习；外语学习",
+            "退学": "退学",
+            "通学": "上学；通学",
+            "進学": "升学；继续升学",
+        }
+        for expression, meaning_zh in school_meanings.items():
+            self.assertEqual(by_expression[expression]["meaning_zh"], meaning_zh)
+        self.assertEqual(by_expression["書斎"]["study_domain"], "生活/身体/家庭/住所")
+        self.assertEqual(by_expression["書斎"]["semantic_group"], "住所房间")
+        self.assertEqual(by_expression["単位"]["semantic_group"], "课程学习")
+        self.assertEqual(by_expression["合格"]["semantic_group"], "考试作业")
         for expression in ["兄弟", "姉妹", "従兄弟"]:
             self.assertEqual(by_expression[expression]["study_domain"], "生活/身体/家庭/住所")
             self.assertEqual(by_expression[expression]["semantic_group"], "家族称谓")

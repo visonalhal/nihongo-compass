@@ -1100,6 +1100,28 @@ BUILTIN_ZH_OVERRIDES = {
     "調子": "状态；情况；语调",
     "機嫌": "心情；情绪；脾气",
     "景気": "经济状况；景气",
+    "奨学金": "奖学金",
+    "期間": "期间；期限",
+    "期限": "期限；截止日期",
+    "語学": "语言学习；外语学习",
+    "学問": "学问；学术",
+    "学": "学问；学术；学习",
+    "学期": "学期",
+    "予習": "预习",
+    "研究": "研究；调查",
+    "専攻": "专业；专攻",
+    "単位": "学分；单位",
+    "合格": "合格；及格",
+    "試し": "试验；尝试",
+    "退学": "退学",
+    "通学": "上学；通学",
+    "進学": "升学；继续升学",
+    "高校": "高中；高级中学",
+    "中学校": "初中；中学",
+    "上等": "上等；高级；优秀",
+    "書斎": "书房；书斋",
+    "暗記": "背诵；记忆",
+    "就く": "就职；就任；就座；师从",
     "格": "等级；资格；格",
     "刑事": "刑事；刑警",
     "器用": "灵巧；手巧",
@@ -1626,6 +1648,7 @@ QUALITY_STATE_EXPRESSIONS = {
     "最高",
     "安定",
     "一生懸命",
+    "上等",
     "優",
     "上手",
     "下手",
@@ -1723,6 +1746,7 @@ HOME_LIFE_EXPRESSIONS = {
     "シャワー",
     "ストーブ",
     "テーブル",
+    "書斎",
     "トイレ",
     "ドア",
     "ベッド",
@@ -2068,8 +2092,15 @@ ACTION_EXPRESSION_NOUNS = {
 SCHOOL_LEARNING_EXPRESSIONS = {
     "体育",
     "博士",
+    "予習",
+    "研究",
+    "学問",
+    "学期",
     "科目",
     "課題",
+    "単位",
+    "専攻",
+    "語学",
 }
 BUSINESS_SERVICE_EXPRESSIONS = {
     "面接",
@@ -2214,6 +2245,22 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
     if "sound" in en and "note" in en and "注释" in zh:
         return True
     if "humor" in en and ("temper" in en or "mood" in en) and "幽默" in zh:
+        return True
+    if "language study" in en and zh == "学习":
+        return True
+    if "study, den" in en and "学习" in zh:
+        return True
+    if "scholarship" in en and "study" in en and "learning" in en and "奖学金" in zh:
+        return True
+    if "term (school)" in en and "术语" in zh:
+        return True
+    if "term" in en and ("period" in en or "deadline" in en) and "术语" in zh:
+        return True
+    if "credit" in en and "course" in en and "信用" in zh:
+        return True
+    if "passing" in en and "exam" in en and "路过" in zh:
+        return True
+    if "first class" in en and "课、班级" in zh:
         return True
     if "present" in en and "gift" in en and "现在" in zh:
         return True
@@ -2534,6 +2581,7 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             "門",
             "階段",
             "大家",
+            "書斎",
             "住宅",
             "住",
             "床",
@@ -2572,6 +2620,10 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
         if surface in {"科目"}:
             return "课程学习"
         if surface in {"課題"}:
+            return "考试作业"
+        if surface in {"予習", "研究", "学問", "学期", "専攻", "単位", "語学"}:
+            return "课程学习"
+        if surface in {"合格", "試し"}:
             return "考试作业"
         if surface in {"教室"} or text_has_any(expression, meaning, ["school", "university", "library", "office", "classroom", "学校", "大学", "図書館", "事務所", "研究室"]):
             return "学校场所"
