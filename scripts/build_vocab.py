@@ -1097,6 +1097,7 @@ BUILTIN_ZH_OVERRIDES = {
     "後ろ": "后面；后方",
     "裏": "背面；反面；里面",
     "鼠": "老鼠",
+    "有る": "有；存在",
     "細かい": "细小；详细",
     "記録": "记录",
     "国家": "国家",
@@ -1213,7 +1214,52 @@ BUILTIN_ZH_OVERRIDES = {
     "ポスト": "邮箱；邮筒；职位",
     "作文": "作文；文章",
     "雑誌": "杂志",
+    "文章": "文章；句子；文本",
+    "忘れ物": "遗忘物；忘带的东西",
+    "利用": "利用；使用",
+    "使用": "使用；应用",
+    "発行": "发行；发布；刊行",
+    "刊行": "刊行；出版",
+    "論文": "论文；学术论文",
+    "権利": "权利",
+    "魅力": "魅力；吸引力",
+    "悪口": "坏话；恶语；骂人话",
+    "検討": "讨论；研究；审议",
+    "教授": "教授；教学",
+    "地": "地；地面；土地",
+    "土": "土；土壤",
+    "土地": "土地；地皮",
+    "害": "害处；危害",
+    "容易": "容易；简单",
+    "発表": "发表；发布；公布",
+    "空き": "空位；空闲；空隙",
+    "精巧": "精巧；精致",
+    "罪": "罪；罪过",
+    "沖": "海上；海面；远海",
+    "判": "版；开本；判定",
+    "損害": "损害；损失",
+    "被害": "受害；损害",
+    "ちょうだい": "请给我；请……",
+    "品": "物品；商品",
+    "私用": "私事；私用",
+    "研究室": "研究室；实验室；教授办公室",
+    "活用": "活用；变形；有效利用",
+    "陸": "陆地；陆上",
+    "脂": "油脂；脂",
+    "訴える": "诉说；控诉；呼吁；起诉",
+    "所為": "原因；缘故；过错",
+    "欠点": "缺点；弱点",
+    "欠陥": "缺陷；缺点",
+    "粗": "缺点；毛病",
+    "球": "球；球体",
+    "職": "职业；职位",
+    "責める": "责备；责难",
+    "傷める": "弄伤；损伤；损坏",
+    "明かり": "光亮；灯光",
+    "易しい": "简单；容易",
+    "優しい": "温柔；善良",
     "危ない": "危险；危险的",
+    "軽い": "轻；轻微；轻松",
     "太い": "粗；粗的",
     "辛い": "辣；咸",
     "りっぱ": "出色；优秀",
@@ -1355,6 +1401,7 @@ PROFESSION_EXPRESSIONS = {
     "運転手",
     "歌手",
     "作家",
+    "職",
     "助手",
     "店員",
     "課長",
@@ -1463,6 +1510,11 @@ ABSTRACT_EXPRESSIONS = {
 NATURE_THING_EXPRESSIONS = {
     "気体",
     "針",
+    "地",
+    "土",
+    "土地",
+    "陸",
+    "沖",
 }
 HOME_LIFE_EXPRESSIONS = {
     "アパート",
@@ -1672,6 +1724,7 @@ OBJECT_TOOL_EXPRESSIONS = {
     "緑",
     "茶色",
     "黄色",
+    "球",
     "音楽",
     "歌",
 }
@@ -1875,6 +1928,34 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
     if "concrete" in en and "混凝土" in zh:
         return True
     if "diet" in en and "饮食" in zh:
+        return True
+    if "issue" in en and "publication" in en and "问题" in zh:
+        return True
+    if "paper" in en and ("thesis" in en or "essay" in en) and "纸" in zh:
+        return True
+    if "right" in en and "privilege" in en and ("对" in zh or "正确" in zh):
+        return True
+    if "appeal" in en and ("charm" in en or "fascination" in en) and "上诉" in zh:
+        return True
+    if "opening" in en and "vacancy" in en and "开幕" in zh:
+        return True
+    if "fault" in en and "故障" in zh and "breakdown" not in en and "out of order" not in en:
+        return True
+    if "globe" in en and "sphere" in en and "地球仪" in zh:
+        return True
+    if "article" in en and "goods" in en and "文章" in zh:
+        return True
+    if "light" in en and ("minor" in en or "non-serious" in en) and "光" in zh:
+        return True
+    if "earth" in en and "soil" in en and "地球" in zh:
+        return True
+    if "crime" in en and "fault" in en and "故障" in zh:
+        return True
+    if "use" in en and "使用）" in zh:
+        return True
+    if "lost article" in en and "丢失的文章" in zh:
+        return True
+    if "please" in en and "--" in zh:
         return True
     return False
 
@@ -2255,6 +2336,8 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     if study_domain == "自然/动物/天气/物品":
         if surface in {"鼠", "鳥", "犬", "猫", "牛", "馬", "魚", "虫"} or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat"]):
             return "动物"
+        if surface in {"地", "土", "土地", "陸", "沖", "海", "山", "川", "空"}:
+            return "天气自然"
         if text_has_any(expression, meaning, ["weather", "rain", "snow", "wind", "sky", "雨", "雪", "風", "空", "雲"]):
             return "天气自然"
         if text_has_any(expression, meaning, ["tree", "flower", "grass", "木", "花", "草"]):
@@ -2473,12 +2556,24 @@ def display_zh(entry: Mapping[str, str]) -> str:
     return "；".join(cleaned)
 
 
-def table_rows(entries: List[dict]) -> str:
-    lines = ["| 日文 | 读音 | 中文 | 等级 | 优先级 |", "|---|---|---|---|---|"]
+def display_type(entry: Mapping[str, str]) -> str:
+    return clean_text(entry.get("inflection_type", "")) or "-"
+
+
+def table_rows(entries: List[dict], include_pos_type: bool = True) -> str:
+    if include_pos_type:
+        lines = ["| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |", "|---|---|---|---|---|---|---|"]
+    else:
+        lines = ["| 日文 | 读音 | 中文 | 等级 | 优先级 |", "|---|---|---|---|---|"]
     for entry in entries:
-        lines.append(
-            f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['level']} | {entry['priority']} |"
-        )
+        if include_pos_type:
+            lines.append(
+                f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['pos_guess']} | {display_type(entry)} | {entry['level']} | {entry['priority']} |"
+            )
+        else:
+            lines.append(
+                f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['level']} | {entry['priority']} |"
+            )
     return "\n".join(lines)
 
 
@@ -2908,7 +3003,7 @@ def write_study_pages(entries: List[dict]) -> None:
 
     confusions = build_confusion_entries(entries)
     kanji_body = page_header("易混汉字和读音专项", "按同音、近形、多读音和自他动词线索做专项复盘。", confusions)
-    kanji_body += "\n" + table_rows(confusions) + page_tail(confusions)
+    kanji_body += "\n" + table_rows(confusions, include_pos_type=False) + page_tail(confusions)
     write_text(VOCAB_DIR / "review" / "kanji-reading-confusions.md", kanji_body)
 
 
