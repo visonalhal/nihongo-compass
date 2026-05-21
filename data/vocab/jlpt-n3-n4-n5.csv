@@ -162,14 +162,13 @@ N5,N5,頼む,たのむ,"to request, to ask (a favor)",要求；询问,动词,五
 N5,N5,飛ぶ,とぶ,"to fly, to hop",飞翔；跳,动词,五段动词,动作动词,其他动作,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,食べる,たべる,to eat,吃,动词,一段动词,动作动词,其他动作,购物/餐厅/服务,餐饮,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,飲む,のむ,to drink,喝,动词,五段动词,动作动词,其他动作,购物/餐厅/服务,餐饮,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,鳴く,なく,to make sound (animal),发出声音,动词,五段动词,动作动词,制作工作,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,鳴く,なく,to make sound (animal),鸣叫；动物叫,动词,五段动词,动作动词,制作工作,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,おまわりさん,おまわりさん,policeman (friendly term),警察,名词,,学校/考试/公司/职场/服务,其他职场服务,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,どちら,どちら,which (one) (way); where (polite),哪个；哪里,名词,,学校/考试/公司/职场/服务,其他职场服务,公司/职场/敬语,敬语服务,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,もしもし,もしもし,Hello? (used on the phone),你好？,名词,,学校/考试/公司/职场/服务,电话邮政服务,公司/职场/敬语,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,クラス,クラス,a class,课、班级,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,テスト,テスト,test,考试,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,考试,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,ノート,ノート,notebook,笔记本,名词,,学校/考试/公司/职场/服务,课程学习,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,ワイシャツ,ワイシャツ,"shirt (lit: white shirt), business shirt",衬衫；业务,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,仕事,しごと,"work, job, occupation, employment",工作；职业,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,会社,かいしゃ,"company, corporation",公司,名词,,学校/考试/公司/职场/服务,公司组织,公司/职场/敬语,工作业务,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,作文,さくぶん,essay; composition,作文；文章,名词,,学校/考试/公司/职场/服务,课程学习,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
@@ -273,7 +272,7 @@ N5,N5,甘い,あまい,"generous, sweet",慷慨；甜甜的,形容词,い形容�
 N5,N5,痛い,いたい,hurt; painful; sore,受伤；痛苦的；酸痛,形容词,い形容词,性质/状态/形容词/副词,い形容词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,白い,しろい,white,白色,形容词,い形容词,性质/状态/形容词/副词,い形容词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,短い,みじかい,short (length),短,形容词,い形容词,性质/状态/形容词/副词,い形容词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,細い,ほそい,"thin, slender, fine",薄；细长的；很好,形容词,い形容词,性质/状态/形容词/副词,い形容词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,細い,ほそい,"thin, slender, fine",细；细长,形容词,い形容词,性质/状态/形容词/副词,い形容词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,結構,けっこう,"splendid; enough, tolerably",很好；足够；不用了,名词,,性质/状态/形容词/副词,评价状态,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,綺麗,きれい,"pretty, clean, tidy",漂亮；干净；整洁,形容词,な形容词,性质/状态/形容词/副词,な形容词,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,美味しい,おいしい,"delicious, tasty",好吃,形容词,い形容词,性质/状态/形容词/副词,い形容词,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
@@ -420,6 +419,7 @@ N5,N5,バター,バター,butter,黄油,名词,,时间/数字/交通/购物/餐�
 N5,N5,パン,パン,bread,面包,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,フォーク,フォーク,fork,叉子,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,レストラン,レストラン,restaurant,餐厅,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,ワイシャツ,ワイシャツ,"shirt (lit: white shirt), business shirt",衬衫；白衬衫,名词,,时间/数字/交通/购物/餐饮,衣物穿戴,公司/职场/敬语,工作业务,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,一日,いちにち,one day (duration),有一天,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,一日,ついたち,one day; first day of the month,有一天；该月的第一天,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,一昨日,おととい,the day before yesterday,前天,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,核心词,1,open-anki-jlpt-decks:n5.csv,yes
@@ -615,7 +615,7 @@ N5,N5,部屋,へや,a room,一个房间,名词,,生活/身体/家庭/住所,住�
 N5,N5,鍵,かぎ,a lock; a key,一把锁；一把钥匙,名词,,生活/身体/家庭/住所,其他生活,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,門,もん,gate,门,名词,,生活/身体/家庭/住所,其他生活,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,階段,かいだん,stairs,楼梯,名词,,生活/身体/家庭/住所,其他生活,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
-N5,N5,電気,でんき,"electricity, (electric) light",电力；光,名词,,生活/身体/家庭/住所,其他生活,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
+N5,N5,電気,でんき,"electricity, (electric) light",电；电灯；电力,名词,,生活/身体/家庭/住所,家务日用品,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,頭,あたま,head,头,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,顔,かお,face (body part),脸,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,1,open-anki-jlpt-decks:n5.csv,yes
 N5,N5,風邪,かぜ,"cold, flu",冷；流感,名词,,生活/身体/家庭/住所,医疗健康,阅读抽象词,核心词,1,open-anki-jlpt-decks:n5.csv,yes
@@ -906,7 +906,7 @@ N4,N4,予定,よてい,"plans, arrangement, schedule",计划；安排；时间�
 N4,N4,予習,よしゅう,preparation of lessons (for class),备课,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,事務所,じむしょ,office,办公室,名词,,学校/考试/公司/职场/服务,学校场所,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,会場,かいじょう,"venue, meeting place",场地；会议,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,会議,かいぎ,business meeting; conference,会议、业务；会议,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,会議,かいぎ,business meeting; conference,会议；会谈,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,会議室,かいぎしつ,conference room,会议,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,入学,にゅうがくする,entry to school or university,学校,する名词,する名词,学校/考试/公司/职场/服务,学校场所,学校/考试/学习,学校空间,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,受付,うけつけ,reception(ist) desk,接待台,名词,,学校/考试/公司/职场/服务,电话邮政服务,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,yes
@@ -918,8 +918,8 @@ N4,N4,復習,ふくしゅう,"review (of lessons), revision",评论；修订,名
 N4,N4,拝見,はいけんする,"(humble) (polite) seeing, look at",看到；看看,する名词,する名词,学校/考试/公司/职场/服务,其他职场服务,公司/职场/敬语,敬语服务,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,教育,きょういく,education,教育,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,点,てん,"mark, score, grade; point, dot",标记；分数；等级,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,核心词,3,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,用,よう,"errand, task, business (to take care of)",差事；任务；业务,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,用事,ようじ,business to take care of; tasks; errands,业务；任务；差事,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,用,よう,"errand, task, business (to take care of)",事情；差事；任务,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,用事,ようじ,business to take care of; tasks; errands,事情；差事；任务,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,研究,けんきゅう,"study, research, investigation",学习；研究；调查,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,研究室,けんきゅうしつ,the professor's office; laboratory,研究室；实验室；教授办公室,名词,,学校/考试/公司/职场/服务,学生教师,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,社長,しゃちょう,president of a company,公司,名词,,学校/考试/公司/职场/服务,公司组织,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n4.csv,yes
@@ -973,6 +973,7 @@ N4,N4,裏,うら,"reverse side, back",背面；反面；里面,名词,,方位/�
 N4,N4,～軒,～けん,counter for houses,户；栋；房屋量词,名词,,方位/数量/助数词,助数词,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,この間,このあいだ,"the other day, recently",前几天；最近,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,パート (タイム),パート (タイム),part time (esp. female part time employees),时间,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,时间,2,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,プレゼント,プレゼント,"present, gift",礼物,名词,,时间/数字/交通/购物/餐饮,购物商品,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,一度,いちど,"once, one time",一次；时间,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,时间,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,久しぶり,ひさしぶり,it has been a long time; for the first time in a long time,时间,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,时间,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,乗り物,のりもの,vehicle,车辆,名词,,时间/数字/交通/购物/餐饮,交通移动,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,yes
@@ -993,7 +994,6 @@ N4,N4,月,つき,moon,月亮,名词,,时间/数字/交通/购物/餐饮,时间�
 N4,N4,柔道,じゅうどう,judo,柔道,名词,,时间/数字/交通/购物/餐饮,其他消费交通,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,正月,しょうがつ,"New Year, New Year's Day",新的一年；元旦,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,気分,きぶん,"feeling, mood",感觉；心情,名词,,时间/数字/交通/购物/餐饮,时间日期,交通/时间/数字,时间,2,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,水道,すいどう,"water service, water line",供水服务；水线,名词,,时间/数字/交通/购物/餐饮,其他消费交通,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,汽車,きしゃ,train (steam),电车,名词,,时间/数字/交通/购物/餐饮,交通移动,交通/时间/数字,交通,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,特急,とっきゅう,limited express (train faster than an express),特快,名词,,时间/数字/交通/购物/餐饮,交通移动,交通/时间/数字,交通,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,番組,ばんぐみ,broadcast program,广播节目,名词,,时间/数字/交通/购物/餐饮,数字数量,交通/时间/数字,数字价格,2,open-anki-jlpt-decks:n4.csv,yes
@@ -1015,6 +1015,7 @@ N4,N4,為,ため,"good, advantage, in order to",好的；优势；为了,名词,
 N4,N4,食事,しょくじする,meal,饭,する名词,する名词,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,食料品,しょくりょうひん,"foodstuff, groceries",食品；杂货,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,入院,にゅういんする,hospitalization,住院治疗,する名词,する名词,生活/身体/家庭/住所,医疗健康,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,水道,すいどう,"water service, water line",自来水；水管,名词,,生活/身体/家庭/住所,家务日用品,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,親,おや,a parent,父母；双亲,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,お宅,おたく,(someone else's) house; home -- polite word for 家 (いえ) --,房子；礼貌,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,3,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,下宿,げしゅく,"lodging, boarding house",住宿；寄宿处,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,家庭住所,3,open-anki-jlpt-decks:n4.csv,yes
@@ -1126,7 +1127,6 @@ N4,N4,パパ,パパ,"papa, daddy",爸爸,名词,,阅读抽象词/因果/变化/�
 N4,N4,ビル,ビル,(abbr.) building,建筑物,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,ピアノ,ピアノ,piano,钢琴,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,ファックス,ファックス,fax,传真,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,プレゼント,プレゼント,"present, gift",现在；礼物,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,ベル,ベル,bell,铃,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,レジ,レジ,register,注册,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,ワープロ,ワープロ,word processor,文字处理器,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
@@ -1361,7 +1361,7 @@ N4,N4,関係,かんけい,"relation(ship), connection",关系；连接,名词,,�
 N4,N4,隅,すみ,corner,角落,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,電報,でんぽう,telegram,电报,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,電灯,でんとう,electric light,电灯,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
-N4,N4,音,おと,"sound, note",声音；注释,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
+N4,N4,音,おと,"sound, note",声音；音符,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,飛行場,ひこうじょう,airport,机场,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,首,くび,neck,脖子,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
 N4,N4,髪,かみ,hair,头发,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,yes
@@ -1456,7 +1456,7 @@ N3,N3,親友,しんゆう,"close friend, buddy",朋友；伙伴,名词,,人际/�
 N3,N3,言わば,いわば,so to speak,可以这么说,名词,,人际/沟通/情绪/态度,说话沟通,人际沟通/情绪/态度,交流,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,言語,げんご,language,语言,名词,,人际/沟通/情绪/态度,说话沟通,人际沟通/情绪/态度,交流,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,詩人,しじん,poet,诗人,名词,,人际/沟通/情绪/态度,称呼人物,人际沟通/情绪/态度,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,話題,わだい,"topic, subject",主题,名词,,人际/沟通/情绪/态度,说话沟通,人际沟通/情绪/态度,交流,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,話題,わだい,"topic, subject",话题,名词,,人际/沟通/情绪/态度,说话沟通,人际沟通/情绪/态度,交流,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,請求,せいきゅう,"claim, demand, request",索赔；需求；要求,名词,,人际/沟通/情绪/态度,其他人际,人际沟通/情绪/态度,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,質,しつ,"quality, nature (of person)",品质；自然,名词,,人际/沟通/情绪/态度,称呼人物,人际沟通/情绪/态度,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,願い,ねがい,"desire, wish, request",欲望；愿望；要求,名词,,人际/沟通/情绪/态度,其他人际,人际沟通/情绪/态度,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -1738,7 +1738,7 @@ N3,N3,終える,おえる,to finish,完成,动词,一段动词,动作动词,变�
 N3,N3,組む,くむ,to put together,放在一起,动词,五段动词,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,経る,へる,"to pass, to elapse, to experience",通过；过去；去体验,动词,一段动词,动作动词,其他动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,結ぶ,むすぶ,"to tie, to bind, to link",打结；绑定；链接,动词,五段动词,动作动词,其他动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,継ぐ,つぐ,to succeed (someone in a business or inheritance,业务,动词,五段动词,动作动词,其他动作,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,継ぐ,つぐ,to succeed (someone in a business or inheritance,继承；接替,动词,五段动词,动作动词,其他动作,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,綴じる,とじる,"to bind, to file",绑定；归档,动词,一段动词,动作动词,其他动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,繋がる,つながる,"to be connected to, to be related to",要连接到；与 相关,动词,五段动词,动作动词,其他动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,繋ぐ,つなぐ,"to tie, to fasten, to connect",打结；紧固；连接,动词,五段动词,动作动词,其他动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -1862,7 +1862,7 @@ N3,N3,上等,じょうとう,"first class, very good",课、班级；非常好,�
 N3,N3,中学,ちゅうがく,"middle school, junior high school",学校,名词,,学校/考试/公司/职场/服务,学校场所,学校/考试/学习,学校空间,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,乗客,じょうきゃく,passenger,乘客,名词,,学校/考试/公司/职场/服务,电话邮政服务,公司/职场/敬语,敬语服务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,仲間,なかま,"company, fellow, colleague, associate",公司；同胞；同事,名词,,学校/考试/公司/职场/服务,公司组织,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,企業,きぎょう,"industry, business, undertaking",工业；业务；事业,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,企業,きぎょう,"industry, business, undertaking",企业；事业,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,会合,かいごう,"meeting, assembly",会议；组装,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,位,くらい,"grade, rank, about",等级；关于,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,体育,たいいく,"physical education, gymnastics, athletics",体育,名词,,学校/考试/公司/职场/服务,课程学习,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -1881,9 +1881,9 @@ N3,N3,協議,きょうぎ,"conference, discussion, negotiation",会议；讨论�
 N3,N3,単位,たんい,"credit (for a course in school); unit, denomination",信用；单位；教派,名词,,学校/考试/公司/职场/服务,学校场所,学校/考试/学习,学校空间,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,博士,はかせ,"doctorate, PhD., doctor",博士；博士学位,名词,,学校/考试/公司/职场/服务,学生教师,医院/身体/生活,医疗,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,合格,ごうかく,"success, passing (e.g., exam)",成功；路过,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,考试,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,名刺,めいし,(name) card; business card,卡；业务,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,名刺,めいし,(name) card; business card,名片,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,問い,とい,"question, query",问题；查询,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,営業,えいぎょう,"business, trade, management",业务；贸易；管理,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,営業,えいぎょう,"business, trade, management",营业；销售；经营,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,図書,としょ,books,书籍,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,報告,ほうこく,"report, information",报告；信息,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,大会,たいかい,"convention, (big) tournament, mass meeting",公约；锦标赛；会议,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,4,open-anki-jlpt-decks:n3.csv,yes
@@ -1892,11 +1892,11 @@ N3,N3,学問,がくもん,"scholarship, study, learning",奖学金；学习,名�
 N3,N3,学期,がっき,term (school),术语,名词,,学校/考试/公司/职场/服务,学校场所,学校/考试/学习,学校空间,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,学習,がくしゅう,"study, learning",学习,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,実験,じっけん,lab work; experiment,实验室工作；实验,名词,,学校/考试/公司/职场/服务,其他职场服务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,対象,たいしょう,"target; object (of worship, study, etc.); subject (i.e., of taxation)",目标；对象；主题,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,対象,たいしょう,"target; object (of worship, study, etc.); subject (i.e., of taxation)",对象；目标,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,専攻,せんこう,"major subject, special study",主要科目；学习,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,局,きょく,"office, bureau, station(TV, radio)",办公室；局；车站,名词,,学校/考试/公司/职场/服务,学校场所,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,成績,せいせき,"grade (i.e., on a test), academic record",等级；学业成绩,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,考试,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,担当,たんとう,(in) charge,收费,名词,,学校/考试/公司/职场/服务,其他职场服务,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,担当,たんとう,(in) charge,负责；担当,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,教科書,きょうかしょ,textbook,教科书,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,書斎,しょさい,"study, den",学习；书房,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,書物,しょもつ,books,书籍,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -1910,13 +1910,13 @@ N3,N3,申告,しんこく,"report, statement",报告；声明,名词,,学校/考
 N3,N3,画家,がか,painter,画家,名词,,学校/考试/公司/职场/服务,职业身份,医院/身体/生活,家庭住所,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,疑問,ぎもん,"question, problem, doubt",问题；怀疑,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,私用,しよう,"personal use, private business",私事；私用,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,科目,かもく,"(school) subject, curriculum, course",主题；课程,名词,,学校/考试/公司/职场/服务,学校场所,学校/考试/学习,学校空间,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,科目,かもく,"(school) subject, curriculum, course",科目；课程,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学校空间,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,答案,とうあん,"examination paper, examination script",试卷；考试脚本,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,考试,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,策,さく,"plan, policy",计划；政策,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,管理,かんり,"control, management (e.g., of a business)",控制；管理,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,級,きゅう,"class, grade, rank",课、班级；等级,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,組,くみ,"class, team, set",课、班级；团队；设置,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,職業,しょくぎょう,"occupation, business",职业；业务,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,職業,しょくぎょう,"occupation, business",职业,名词,,学校/考试/公司/职场/服务,职业身份,公司/职场/敬语,工作业务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,観客,かんきゃく,"audience, spectator(s)",观众；旁观者,名词,,学校/考试/公司/职场/服务,电话邮政服务,公司/职场/敬语,敬语服务,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,計,けい,"plan; sum, total",计划；总和；总计,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,記録,きろく,"record, minutes, document",记录,名词,,学校/考试/公司/职场/服务,其他职场服务,公司/职场/敬语,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -1926,7 +1926,7 @@ N3,N3,試し,ためし,"trial, test",审判；考试,名词,,学校/考试/公�
 N3,N3,語学,ごがく,language study,学习,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,学习动作,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,読み,よみ,reading,阅读,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,読書,どくしょ,reading,阅读,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,課題,かだい,"subject, theme, task",主题；任务,名词,,学校/考试/公司/职场/服务,其他职场服务,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,課題,かだい,"subject, theme, task",课题；任务,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,講演,こうえん,"lecture, talk",讲座；谈话,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,農家,のうか,"farmer, farm family",农户；农家,名词,,学校/考试/公司/职场/服务,职业身份,医院/身体/生活,家庭住所,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,迎え,むかえ,"meeting, person sent to pick up an arrival",会议；派去接货的人,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,4,open-anki-jlpt-decks:n3.csv,yes
@@ -2095,7 +2095,7 @@ N3,N3,券,けん,"ticket, certificate",票；证书,名词,,时间/数字/交通
 N3,N3,品,しな,"thing, article, goods",物品；商品,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,品,ひん,"goods; taste, elegance",物品；商品,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,商品,しょうひん,"commodity, merchandise",商品,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,商売,しょうばい,"trade, business, commerce",贸易；业务；商业,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,购物,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,商売,しょうばい,"trade, business, commerce",买卖；生意；商业,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,购物,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,安定,あんてい,"stability, equilibrium",稳定性；平衡,名词,,时间/数字/交通/购物/餐饮,其他消费交通,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,手間,てま,"time, labor",时间；劳工,名词,,时间/数字/交通/购物/餐饮,时间日期,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,支店,してん,branch store (office),分店,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,购物,4,open-anki-jlpt-decks:n3.csv,yes
@@ -2105,7 +2105,7 @@ N3,N3,最高,さいこう,"highest, supreme, the most",最高；至高无上的�
 N3,N3,服装,ふくそう,"clothes, attire",衣服；着装,名词,,时间/数字/交通/购物/餐饮,衣物穿戴,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,次第,しだい,order; circumstances; immediate(ly),订单；情况；立即的,名词,,时间/数字/交通/购物/餐饮,其他消费交通,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,注文,ちゅうもん,"order, request",订单；要求,名词,,时间/数字/交通/购物/餐饮,其他消费交通,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,膳,ぜん,"(small) table, tray, meal",表；托盘；饭,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,膳,ぜん,"(small) table, tray, meal",小饭桌；托盘；一餐,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,茶,ちゃ,tea,茶,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,衣服,いふく,clothes,衣服,名词,,时间/数字/交通/购物/餐饮,衣物穿戴,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,製品,せいひん,"manufactured goods, finished goods",制成品；成品,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -2128,8 +2128,10 @@ N3,N3,飯,めし,"meals, food",膳食；食物,名词,,时间/数字/交通/购�
 N3,N3,高価,こうか,high price,价格,名词,,时间/数字/交通/购物/餐饮,价格金钱,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,高速,こうそく,"high speed, high gear",高速；高速档,名词,,时间/数字/交通/购物/餐饮,其他消费交通,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,姉妹,しまい,sisters,姐妹,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,床,ゆか,floor,地板,名词,,生活/身体/家庭/住所,住所房间,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,従兄弟,いとこ,cousin (male),表兄弟；堂兄弟,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,従姉妹,いとこ,cousin (female),表姐妹；堂姐妹,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,灯,ひ,light,灯；灯火；光亮,名词,,生活/身体/家庭/住所,家务日用品,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,症状,しょうじょう,"symptoms, condition",症状,名词,,生活/身体/家庭/住所,医疗健康,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,虫歯,むしば,"cavity, tooth decay",蛀牙；龋齿,名词,,生活/身体/家庭/住所,医疗健康,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,タオル,タオル,(hand) towel,毛巾,名词,,生活/身体/家庭/住所,家务日用品,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
@@ -2159,6 +2161,7 @@ N3,N3,身長,しんちょう,"height (of body), stature",身高,名词,,生活/�
 N3,N3,間,ま,"space, room, pause",空间；房间；暂停,名词,,生活/身体/家庭/住所,住所房间,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,頭痛,ずつう,headache,头痛,名词,,生活/身体/家庭/住所,医疗健康,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,髪の毛,かみのけ,hair (head),头发,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,4,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,原,はら,"field, plain",原野；平原,名词,,自然/动物/天气/物品,天气自然,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,土,つち,"earth, soil",土；土壤,名词,,自然/动物/天气/物品,天气自然,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,土地,とち,"plot of land, lot, soil",土地；地皮,名词,,自然/动物/天气/物品,天气自然,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,地,ち,earth,地；地面；土地,名词,,自然/动物/天气/物品,天气自然,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2376,7 +2379,7 @@ N3,N3,マーケット,マーケット,market,市场,名词,,阅读抽象词/因�
 N3,N3,ミス,ミス,"miss (mistake, error, failure), Miss",想念,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,ミルク,ミルク,milk,牛奶,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,メッセージ,メッセージ,message,留言,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,メモ,メモ,"memorandum, note",备忘录；注释,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,メモ,メモ,"memorandum, note",待补中文,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,メンバー,メンバー,member,会员,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,ユーモア,ユーモア,humor,幽默,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,ヨット,ヨット,yacht,游艇,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2516,7 +2519,7 @@ N3,N3,公演,こうえん,public performance,公开表演,名词,,阅读抽象�
 N3,N3,共同,きょうどう,"cooperation, association, collaboration",合作；协会,名词,,阅读抽象词/因果/变化/评价/比较,比较差异,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,共通,きょうつう,"commonness, mutual",共性；相互的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,典型,てんけい,"type, pattern, archetypal",类型；图案；原型,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,内容,ないよう,"subject, contents, detail",主题；内容；细节,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,内容,ないよう,"subject, contents, detail",内容；详情,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,冒険,ぼうけん,"risk, venture, adventure",风险；创业；冒险,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,冗談,じょうだん,a joke,一个笑话,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,冷静,れいせい,"calm, coolness",冷静；凉爽,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2531,7 +2534,7 @@ N3,N3,刀,かたな,"sword, saber",剑；军刀,名词,,阅读抽象词/因果/�
 N3,N3,切り,きり,"limits, place to leave off",限制；离开的地方,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,切れ,きれ,"cloth, piece, cut",布；一块；切,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,刊行,かんこう,"publication, issue",刊行；出版,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,刑,けい,"penalty, sentence, punishment",处罚；句子；惩罚,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,刑,けい,"penalty, sentence, punishment",刑罚；处罚,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,刑事,けいじ,"criminal case, (police) detective",刑事；刑警,名词,,阅读抽象词/因果/变化/评价/比较,方法条件,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,列,れつ,"queue, line, row",队列；线；行,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,判,はん,size (of paper or books),版；开本；判定,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2578,7 +2581,6 @@ N3,N3,印,しるし,mark; symbol; evidence,标记；符号；证据,名词,,阅�
 N3,N3,印刷,いんさつ,printing,印刷,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,印象,いんしょう,impression,印象,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,厄介,やっかい,"trouble, burden, care",麻烦；负担；照顾,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,原,はら,"field, plain",领域；普通的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,参加,さんか,participation,参与,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,参考,さんこう,"reference, consultation",参考；咨询,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,双子,ふたご,"twins, a twin",双胞胎,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2609,9 +2611,9 @@ N3,N3,呼吸,こきゅう,"breath, respiration",呼吸,名词,,阅读抽象词/�
 N3,N3,咳,せき,cough,咳嗽,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,哀れ,あわれ,"helpless, pity, pathetic",无助的；可惜；可悲的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,哲学,てつがく,philosophy,哲学,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,唯,ただ,"mere, sole, plain",仅仅；鞋底；普通的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,唯,たった,"only, just",仅；只是,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,唯一,ゆいいつ,"only, sole, unique",仅；鞋底；独特的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,唯,ただ,"mere, sole, plain",只是；仅仅；唯一,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,唯,たった,"only, just",只是；仅仅；唯一,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,唯一,ゆいいつ,"only, sole, unique",待补中文,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,善,ぜん,"good, virtue",好的；美德,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,喜び,よろこび,"joy, pleasure, rejoicing",喜悦；快乐；欢欣鼓舞,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,噂,うわさ,"rumor, gossip",谣言；八卦,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2629,7 +2631,7 @@ N3,N3,土産,みやげ,souvenir,纪念品,名词,,阅读抽象词/因果/变化/
 N3,N3,地下,ちか,"basement, underground",地下室；地下,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,地位,ちい,"(social) position, status",位置；状态,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,地区,ちく,"district, section",区；部分,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,地味,じみ,"quiet, plain, conservative",安静；普通的；保守的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,地味,じみ,"quiet, plain, conservative",朴素；低调；不显眼,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,地域,ちいき,"area, region",面积；地区,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,地平線,ちへいせん,horizon,地平线,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,地方,ちほう,"area, locality, region",面积；地点；地区,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2731,7 +2733,7 @@ N3,N3,小銭,こぜに,"coins, small change",硬币；变化,名词,,阅读抽�
 N3,N3,小麦,こむぎ,wheat,小麦,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,少しも,すこしも,"anything of, not one bit",任何东西；没有一点点,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,少女,しょうじょ,young girl,年轻女孩,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,尤も,もっとも,"quite right, plausible, natural",完全正确；似是而非的；自然的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,尤も,もっとも,"quite right, plausible, natural",很有道理；理所当然,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,就職,しゅうしょく,finding employment,找工作,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,尻,しり,"buttocks, bottom",臀部；底部,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,尾,お,"tail, ridge",尾巴；山脊,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2765,8 +2767,7 @@ N3,N3,幸福,こうふく,"happiness, blessedness",幸福,名词,,阅读抽象�
 N3,N3,幸運,こううん,"good luck, fortune",祝你好运；财富,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,幼い,おさない,"very young, childish",很年轻；幼稚的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,広告,こうこく,advertisement,广告,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,床,ゆか,floor,地板,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,底,そこ,"bottom, sole",底部；鞋底,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,底,そこ,"bottom, sole",待补中文,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,座席,ざせき,seat,座位,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,延期,えんき,"postponement, adjournment",推迟；休会,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,建築,けんちく,"construction, architecture",建筑；建筑学,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2887,7 +2888,7 @@ N3,N3,文句,もんく,a complaint,投诉,名词,,阅读抽象词/因果/变化/
 N3,N3,文字,もじ,"letter (of alphabet), character",信；性格,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,文字,もんじ,"letter (of alphabet), character",信；性格,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,文明,ぶんめい,civilization,文明,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,料金,りょうきん,"fee, charge, fare",费用；收费；票价,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,料金,りょうきん,"fee, charge, fare",费用；票价,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,新た,あらた,"new, fresh",新的；新鲜的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,新興,しんこう,"rising, developing, emergent",上升；发展中；涌现的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,新鮮,しんせん,fresh,新鲜的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2916,7 +2917,7 @@ N3,N3,期限,きげん,"deadline, term",截止日期；术语,名词,,阅读抽�
 N3,N3,末,すえ,"the end of, powder",结束；粉末,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,末,まつ,the end of,结束,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,本物,ほんもの,genuine article,正品,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,札,さつ,"bill, note",账单；注释,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,札,さつ,"bill, note",待补中文,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,材料,ざいりょう,"ingredients, material",成分；材料,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,束,たば,"bunch, bundle",一堆；束,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,条件,じょうけん,"conditions, terms",条件；条款,名词,,阅读抽象词/因果/变化/评价/比较,方法条件,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -2993,7 +2994,7 @@ N3,N3,法,ほう,Act (law: the X Act),行动,名词,,阅读抽象词/因果/变�
 N3,N3,泡,あわ,"bubble, foam",泡沫,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,波,なみ,wave,波,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,泥,どろ,mud,泥,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,注,ちゅう,"annotation, explanatory note",注释；解释性说明,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,注,ちゅう,"annotation, explanatory note",待补中文,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,注目,ちゅうもく,"notice, attention, observation",通知；关注；观察,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,泳ぎ,およぎ,swimming,游泳,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,洗剤,せんざい,detergent,洗涤剂,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -3025,7 +3026,6 @@ N3,N3,演説,えんぜつ,"speech, address",演讲；地址,名词,,阅读抽象
 N3,N3,濃い,こい,"thick (as of color, liquid), dense, strong",厚；稠密的；强,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,濠,ほり,moat,护城河,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,火災,かさい,"conflagration, fire",大火；火,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,灯,ひ,light,光,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,灰,はい,ash,灰烬,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,炎,ほのお,flame,火焰,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,為る,する,"to do, to attempt",要做；尝试,する名词,する名词,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -3048,7 +3048,7 @@ N3,N3,物価,ぶっか,(commodity/consumer) prices,价格,名词,,阅读抽象�
 N3,N3,物理,ぶつり,physics,物理学,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,物語,ものがたり,"tale, story, legend",故事；传说,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,物質,ぶっしつ,"material, substance",材料；物质,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,物音,ものおと,sounds,声音,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,物音,ものおと,sounds,响声；动静,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,特徴,とくちょう,characteristic(s); feature(s); trait(s),特点；特征；特质,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,特長,とくちょう,"forte, merit",强项；优点,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,犯罪,はんざい,crime,犯罪,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -3066,7 +3066,7 @@ N3,N3,王子,おうじ,prince,王子,名词,,阅读抽象词/因果/变化/评�
 N3,N3,王様,おうさま,king,国王,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,班,はん,"group, party, section (mil)",组；聚会；部分,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,現れ,あらわれ,"expression, indication, sign",表达；指示；标志,表达,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,現在,げんざい,"now (same as 今 (いま)), present, current",现在）；现在；当前,名词,,阅读抽象词/因果/变化/评价/比较,比较差异,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,現在,げんざい,"now (same as 今 (いま)), present, current",现在；当前,名词,,阅读抽象词/因果/变化/评价/比较,比较差异,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,現場,げんば,"actual spot, scene, field",实际地点；场景；领域,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,現実,げんじつ,reality,现实,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,現状,げんじょう,"present condition, status quo",现状,名词,,阅读抽象词/因果/变化/评价/比较,方法条件,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -3355,7 +3355,7 @@ N3,N3,豪華,ごうか,"luxurious, gorgeous, extravagance",豪华的；华丽的
 N3,N3,貝,かい,"shell, shellfish",外壳；贝类,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,負け,まけ,"defeat, loss",失败；损失,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,財産,ざいさん,"property, fortune, assets",财产；财富；资产,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,貢献,こうけん,"contribution, services",贡献；服务,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,貢献,こうけん,"contribution, services",贡献,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,責任,せきにん,"duty, responsibility",职责；责任,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,貯金,ちょきん,(bank) savings,储蓄,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,貴重,きちょう,"precious, valuable",珍贵的；有价值的,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
@@ -3467,13 +3467,13 @@ N3,N3,非行,ひこう,"delinquency, misconduct",违法行为；不当行为,名
 N3,N3,面,めん,"face, mug, surface, side or facet, corner, page",面；表面；方面,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,面倒,めんどう,"trouble, attention",麻烦；关注,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,革,かわ,leather,皮革,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,音,おん,"sound, note",声音；注释,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,音,ね,"sound, note",声音；注释,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,音,おん,"sound, note",声音；音符,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,音,ね,"sound, note",声音；音符,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,頂上,ちょうじょう,"top, summit, peak",顶部；峰会；峰值,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,順調,じゅんちょう,doing well,做得很好,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,頬,ほほ,cheek (of face),脸颊,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,頬,ほお,cheek (of face),脸颊,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
-N3,N3,題,だい,"title, subject, theme",标题；主题,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
+N3,N3,題,だい,"title, subject, theme",题目；标题；主题,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,題名,だいめい,title,标题,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,額,がく,amount; frame,金额；框架,名词,,阅读抽象词/因果/变化/评价/比较,数量范围,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes
 N3,N3,額,ひたい,"forehead, brow",额头；眉毛,名词,,阅读抽象词/因果/变化/评价/比较,其他抽象,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,yes

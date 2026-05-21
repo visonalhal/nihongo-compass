@@ -249,6 +249,12 @@ class BuildVocabTest(unittest.TestCase):
         self.assertTrue(is_suspicious_zh("cause, reason, fault", "原因；理由；故障"))
         self.assertTrue(is_suspicious_zh("faults, defect, weakness", "故障；缺陷；弱点"))
         self.assertTrue(is_suspicious_zh("globe, sphere, ball", "地球仪；球体；球"))
+        self.assertTrue(is_suspicious_zh("(small) table, tray, meal", "表；托盘；饭"))
+        self.assertTrue(is_suspicious_zh("shirt, business shirt", "衬衫；业务"))
+        self.assertTrue(is_suspicious_zh("penalty, sentence, punishment", "处罚；句子；惩罚"))
+        self.assertTrue(is_suspicious_zh("(in) charge", "收费"))
+        self.assertTrue(is_suspicious_zh("mere, sole, plain", "仅仅；鞋底；普通的"))
+        self.assertTrue(is_suspicious_zh("sound, note", "声音；注释"))
         self.assertFalse(is_suspicious_zh("to run", "跑；行驶"))
 
     def test_known_bad_meanings_are_overridden_and_not_leaked(self):
@@ -300,11 +306,19 @@ class BuildVocabTest(unittest.TestCase):
                 {"expression": "軽い", "reading": "かるい", "meaning": "light, non-serious, minor", "tags": "", "guid": "karui"},
                 {"expression": "文章", "reading": "ぶんしょう", "meaning": "sentence, text", "tags": "", "guid": "bunsho"},
                 {"expression": "テーブル", "reading": "テーブル", "meaning": "table", "tags": "", "guid": "table"},
+                {"expression": "電気", "reading": "でんき", "meaning": "electricity, (electric) light", "tags": "", "guid": "denki"},
+                {"expression": "細い", "reading": "ほそい", "meaning": "thin, slender, fine", "tags": "", "guid": "hosoi"},
+                {"expression": "ワイシャツ", "reading": "ワイシャツ", "meaning": "shirt, business shirt", "tags": "", "guid": "shirt"},
             ],
             "N4": [
                 {"expression": "忘れ物", "reading": "わすれもの", "meaning": "lost article, something forgotten", "tags": "", "guid": "wasuremono"},
                 {"expression": "利用", "reading": "りよう", "meaning": "use, utilization", "tags": "", "guid": "riyo"},
                 {"expression": "使用", "reading": "しよう", "meaning": "use, application, employment", "tags": "", "guid": "shiyo"},
+                {"expression": "会議", "reading": "かいぎ", "meaning": "business meeting; conference", "tags": "", "guid": "meeting"},
+                {"expression": "用", "reading": "よう", "meaning": "errand, task, business (to take care of)", "tags": "", "guid": "yo"},
+                {"expression": "用事", "reading": "ようじ", "meaning": "business to take care of; tasks; errands", "tags": "", "guid": "yoji"},
+                {"expression": "水道", "reading": "すいどう", "meaning": "water service, water line", "tags": "", "guid": "suido"},
+                {"expression": "プレゼント", "reading": "プレゼント", "meaning": "present, gift", "tags": "", "guid": "present"},
             ],
             "N3": [
                 {"expression": "発行", "reading": "はっこう", "meaning": "publication, issue", "tags": "", "guid": "hakko"},
@@ -342,6 +356,33 @@ class BuildVocabTest(unittest.TestCase):
                 {"expression": "粗", "reading": "あら", "meaning": "defect, flaw, fault", "tags": "", "guid": "ara"},
                 {"expression": "球", "reading": "きゅう", "meaning": "globe, sphere, ball", "tags": "", "guid": "kyu"},
                 {"expression": "職", "reading": "しょく", "meaning": "employment", "tags": "", "guid": "shoku"},
+                {"expression": "膳", "reading": "ぜん", "meaning": "(small) table, tray, meal", "tags": "", "guid": "zen"},
+                {"expression": "尤も", "reading": "もっとも", "meaning": "quite right, plausible, natural", "tags": "", "guid": "mottomo"},
+                {"expression": "灯", "reading": "ひ", "meaning": "light", "tags": "", "guid": "hi"},
+                {"expression": "継ぐ", "reading": "つぐ", "meaning": "to succeed (someone in a business or inheritance)", "tags": "", "guid": "tsugu"},
+                {"expression": "企業", "reading": "きぎょう", "meaning": "industry, business, undertaking", "tags": "", "guid": "kigyo"},
+                {"expression": "名刺", "reading": "めいし", "meaning": "business card", "tags": "", "guid": "meishi"},
+                {"expression": "営業", "reading": "えいぎょう", "meaning": "business, trade, management", "tags": "", "guid": "eigyo"},
+                {"expression": "職業", "reading": "しょくぎょう", "meaning": "occupation, business", "tags": "", "guid": "shokugyo"},
+                {"expression": "商売", "reading": "しょうばい", "meaning": "trade, business, commerce", "tags": "", "guid": "shobai"},
+                {"expression": "刑", "reading": "けい", "meaning": "penalty, sentence, punishment", "tags": "", "guid": "kei"},
+                {"expression": "床", "reading": "ゆか", "meaning": "floor", "tags": "", "guid": "yuka"},
+                {"expression": "原", "reading": "はら", "meaning": "field, plain", "tags": "", "guid": "hara"},
+                {"expression": "唯", "reading": "ただ", "meaning": "mere, sole, plain", "tags": "", "guid": "tada"},
+                {"expression": "地味", "reading": "じみ", "meaning": "quiet, plain, conservative", "tags": "", "guid": "jimi"},
+                {"expression": "貢献", "reading": "こうけん", "meaning": "contribution, services", "tags": "", "guid": "koken"},
+                {"expression": "現在", "reading": "げんざい", "meaning": "now, present, current", "tags": "", "guid": "genzai"},
+                {"expression": "音", "reading": "おと", "meaning": "sound, note", "tags": "", "guid": "oto"},
+                {"expression": "物音", "reading": "ものおと", "meaning": "sounds", "tags": "", "guid": "monooto"},
+                {"expression": "担当", "reading": "たんとう", "meaning": "(in) charge", "tags": "", "guid": "tanto"},
+                {"expression": "料金", "reading": "りょうきん", "meaning": "fee, charge, fare", "tags": "", "guid": "ryokin"},
+                {"expression": "話題", "reading": "わだい", "meaning": "topic, subject", "tags": "", "guid": "wadai"},
+                {"expression": "対象", "reading": "たいしょう", "meaning": "target, object, subject", "tags": "", "guid": "taisho"},
+                {"expression": "科目", "reading": "かもく", "meaning": "(school) subject, curriculum, course", "tags": "", "guid": "kamoku"},
+                {"expression": "課題", "reading": "かだい", "meaning": "subject, theme, task", "tags": "", "guid": "kadai"},
+                {"expression": "内容", "reading": "ないよう", "meaning": "subject, contents, detail", "tags": "", "guid": "naiyo"},
+                {"expression": "題", "reading": "だい", "meaning": "title, subject, theme", "tags": "", "guid": "dai"},
+                {"expression": "鳴く", "reading": "なく", "meaning": "to make sound (animal)", "tags": "", "guid": "naku"},
             ],
         }
 
@@ -352,9 +393,17 @@ class BuildVocabTest(unittest.TestCase):
             "軽い": "轻；轻微；轻松",
             "文章": "文章；句子；文本",
             "テーブル": "桌子；餐桌",
+            "電気": "电；电灯；电力",
+            "細い": "细；细长",
+            "ワイシャツ": "衬衫；白衬衫",
             "忘れ物": "遗忘物；忘带的东西",
             "利用": "利用；使用",
             "使用": "使用；应用",
+            "会議": "会议；会谈",
+            "用": "事情；差事；任务",
+            "用事": "事情；差事；任务",
+            "水道": "自来水；水管",
+            "プレゼント": "礼物",
             "発行": "发行；发布；刊行",
             "刊行": "刊行；出版",
             "論文": "论文；学术论文",
@@ -390,6 +439,33 @@ class BuildVocabTest(unittest.TestCase):
             "粗": "缺点；毛病",
             "球": "球；球体",
             "職": "职业；职位",
+            "膳": "小饭桌；托盘；一餐",
+            "尤も": "很有道理；理所当然",
+            "灯": "灯；灯火；光亮",
+            "継ぐ": "继承；接替",
+            "企業": "企业；事业",
+            "名刺": "名片",
+            "営業": "营业；销售；经营",
+            "職業": "职业",
+            "商売": "买卖；生意；商业",
+            "刑": "刑罚；处罚",
+            "床": "地板",
+            "原": "原野；平原",
+            "唯": "只是；仅仅；唯一",
+            "地味": "朴素；低调；不显眼",
+            "貢献": "贡献",
+            "現在": "现在；当前",
+            "音": "声音；音符",
+            "物音": "响声；动静",
+            "担当": "负责；担当",
+            "料金": "费用；票价",
+            "話題": "话题",
+            "対象": "对象；目标",
+            "科目": "科目；课程",
+            "課題": "课题；任务",
+            "内容": "内容；详情",
+            "題": "题目；标题；主题",
+            "鳴く": "鸣叫；动物叫",
         }
         for expression, meaning_zh in expected.items():
             self.assertEqual(by_expression[expression]["meaning_zh"], meaning_zh)
@@ -416,6 +492,12 @@ class BuildVocabTest(unittest.TestCase):
             "原因；理由；故障",
             "故障；缺陷",
             "地球仪",
+            "表；托盘；饭",
+            "衬衫；业务",
+            "处罚；句子",
+            "收费",
+            "鞋底",
+            "声音；注释",
         ]:
             self.assertNotIn(bad_fragment, markdown)
 
@@ -431,6 +513,8 @@ class BuildVocabTest(unittest.TestCase):
             ],
             "N3": [
                 {"expression": "国家", "reading": "こっか", "meaning": "state, country, nation", "tags": "", "guid": "nation"},
+                {"expression": "科目", "reading": "かもく", "meaning": "(school) subject, curriculum, course", "tags": "", "guid": "kamoku"},
+                {"expression": "課題", "reading": "かだい", "meaning": "subject, theme, task", "tags": "", "guid": "kadai"},
                 {"expression": "姉妹", "reading": "しまい", "meaning": "sisters", "tags": "", "guid": "sisters"},
                 {"expression": "従兄弟", "reading": "いとこ", "meaning": "cousin (male)", "tags": "", "guid": "cousin"},
                 {"expression": "鼠", "reading": "ねずみ", "meaning": "mouse, rat", "tags": "", "guid": "mouse"},
@@ -448,6 +532,8 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["国家"]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
         self.assertEqual(by_expression["国家"]["semantic_group"], "组织制度")
         self.assertEqual(by_expression["高校生"]["semantic_group"], "学生教师")
+        self.assertEqual(by_expression["科目"]["semantic_group"], "课程学习")
+        self.assertEqual(by_expression["課題"]["semantic_group"], "考试作业")
         for expression in ["兄弟", "姉妹", "従兄弟"]:
             self.assertEqual(by_expression[expression]["study_domain"], "生活/身体/家庭/住所")
             self.assertEqual(by_expression[expression]["semantic_group"], "家族称谓")

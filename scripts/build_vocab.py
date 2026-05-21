@@ -1120,6 +1120,11 @@ BUILTIN_ZH_OVERRIDES = {
     "お腹": "肚子",
     "かばん": "包",
     "テーブル": "桌子；餐桌",
+    "電気": "电；电灯；电力",
+    "ワイシャツ": "衬衫；白衬衫",
+    "水道": "自来水；水管",
+    "床": "地板",
+    "灯": "灯；灯火；光亮",
     "おまわりさん": "警察",
     "親": "父母；双亲",
     "農家": "农户；农家",
@@ -1219,6 +1224,10 @@ BUILTIN_ZH_OVERRIDES = {
     "忘れ物": "遗忘物；忘带的东西",
     "利用": "利用；使用",
     "使用": "使用；应用",
+    "会議": "会议；会谈",
+    "用": "事情；差事；任务",
+    "用事": "事情；差事；任务",
+    "プレゼント": "礼物",
     "発行": "发行；发布；刊行",
     "刊行": "刊行；出版",
     "論文": "论文；学术论文",
@@ -1254,6 +1263,31 @@ BUILTIN_ZH_OVERRIDES = {
     "粗": "缺点；毛病",
     "球": "球；球体",
     "職": "职业；职位",
+    "膳": "小饭桌；托盘；一餐",
+    "尤も": "很有道理；理所当然",
+    "継ぐ": "继承；接替",
+    "企業": "企业；事业",
+    "名刺": "名片",
+    "営業": "营业；销售；经营",
+    "職業": "职业",
+    "商売": "买卖；生意；商业",
+    "刑": "刑罚；处罚",
+    "原": "原野；平原",
+    "唯": "只是；仅仅；唯一",
+    "地味": "朴素；低调；不显眼",
+    "貢献": "贡献",
+    "現在": "现在；当前",
+    "音": "声音；音符",
+    "物音": "响声；动静",
+    "担当": "负责；担当",
+    "料金": "费用；票价",
+    "話題": "话题",
+    "対象": "对象；目标",
+    "科目": "科目；课程",
+    "課題": "课题；任务",
+    "内容": "内容；详情",
+    "題": "题目；标题；主题",
+    "鳴く": "鸣叫；动物叫",
     "責める": "责备；责难",
     "傷める": "弄伤；损伤；损坏",
     "明かり": "光亮；灯光",
@@ -1261,6 +1295,7 @@ BUILTIN_ZH_OVERRIDES = {
     "優しい": "温柔；善良",
     "危ない": "危险；危险的",
     "軽い": "轻；轻微；轻松",
+    "細い": "细；细长",
     "太い": "粗；粗的",
     "辛い": "辣；咸",
     "りっぱ": "出色；优秀",
@@ -1403,6 +1438,7 @@ PROFESSION_EXPRESSIONS = {
     "歌手",
     "作家",
     "職",
+    "職業",
     "助手",
     "店員",
     "課長",
@@ -1516,6 +1552,7 @@ NATURE_THING_EXPRESSIONS = {
     "土地",
     "陸",
     "沖",
+    "原",
 }
 HOME_LIFE_EXPRESSIONS = {
     "アパート",
@@ -1544,6 +1581,9 @@ HOME_LIFE_EXPRESSIONS = {
     "門",
     "階段",
     "電気",
+    "水道",
+    "床",
+    "灯",
     "お手洗い",
     "お風呂",
     "掃除",
@@ -1593,6 +1633,7 @@ CLOTHING_EXPRESSIONS = {
     "背広",
     "靴",
     "靴下",
+    "ワイシャツ",
 }
 TRANSPORT_EXPRESSIONS = {
     "タクシー",
@@ -1602,6 +1643,8 @@ TRANSPORT_EXPRESSIONS = {
 }
 SHOPPING_EXPRESSIONS = {
     "八百屋",
+    "プレゼント",
+    "商売",
 }
 TIME_EXPRESSIONS = {
     "いつ",
@@ -1823,10 +1866,17 @@ ACTION_EXPRESSION_NOUNS = {
 SCHOOL_LEARNING_EXPRESSIONS = {
     "体育",
     "博士",
+    "科目",
+    "課題",
 }
 BUSINESS_SERVICE_EXPRESSIONS = {
     "面接",
     "指揮",
+    "会議",
+    "担当",
+    "名刺",
+    "営業",
+    "企業",
 }
 COGNITION_ACTION_EXPRESSIONS = {
     "思い出す",
@@ -1943,6 +1993,20 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
     if "fault" in en and "故障" in zh and "breakdown" not in en and "out of order" not in en:
         return True
     if "globe" in en and "sphere" in en and "地球仪" in zh:
+        return True
+    if "table" in en and "表" in zh and "chart" not in en and "list" not in en:
+        return True
+    if "business" in en and "业务" in zh:
+        return True
+    if "sentence" in en and "penalty" in en and "句子" in zh:
+        return True
+    if "charge" in en and en.strip() in {"(in) charge", "in charge"} and "收费" in zh:
+        return True
+    if "sole" in en and "鞋底" in zh:
+        return True
+    if "note" in en and "注释" in zh:
+        return True
+    if "present" in en and "gift" in en and "现在" in zh:
         return True
     if "article" in en and "goods" in en and "文章" in zh:
         return True
@@ -2211,11 +2275,11 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "医疗健康"
         if text_has_any(expression, meaning, ["right", "left", "direction", "右", "左", "向こう"]):
             return "方位位置"
-        if surface in HOME_ACTION_EXPRESSIONS or surface in {"お手洗い", "お風呂", "シャワー", "掃除", "タオル", "トイレ", "冷蔵庫", "灰皿", "石鹸", "家事", "家具"} or text_has_any(expression, meaning, ["bath", "bathroom", "toilet", "restroom", "clean", "towel", "furniture", "housework", "refrigerator", "soap", "ashtray", "風呂", "掃除", "タオル", "家具", "家事"]):
+        if surface in HOME_ACTION_EXPRESSIONS or surface in {"お手洗い", "お風呂", "シャワー", "掃除", "タオル", "トイレ", "冷蔵庫", "灰皿", "石鹸", "家事", "家具", "水道", "電気", "灯"} or text_has_any(expression, meaning, ["bath", "bathroom", "toilet", "restroom", "clean", "towel", "furniture", "housework", "refrigerator", "soap", "ashtray", "風呂", "掃除", "タオル", "家具", "家事"]):
             return "家务日用品"
         if surface in BODY_PART_EXPRESSIONS or text_has_any(expression, meaning, ["body", "head", "foot", "leg", "arm", "back of body", "tooth"]):
             return "身体部位"
-        if surface in {"アパート", "エレベーター", "ストーブ", "テーブル", "ドア", "ベッド", "大家", "住宅", "住"}:
+        if surface in {"アパート", "エレベーター", "ストーブ", "テーブル", "ドア", "ベッド", "大家", "住宅", "住", "床"}:
             return "住所房间"
         if text_has_any(expression, meaning, ["home", "house", "room", "address", "rent", "宅", "部屋", "住所", "住宅", "居間", "家賃"]):
             return "住所房间"
@@ -2243,6 +2307,10 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     if study_domain == "学校/考试/公司/职场/服务":
         if surface in {"先生", "学生", "生徒", "留学生", "大学生", "高校生", "博士"} or text_has_any(expression, meaning, ["teacher", "student", "professor", "doctorate", "phd"]):
             return "学生教师"
+        if surface in {"科目"}:
+            return "课程学习"
+        if surface in {"課題"}:
+            return "考试作业"
         if surface in {"教室"} or text_has_any(expression, meaning, ["school", "university", "library", "office", "classroom", "学校", "大学", "図書館", "事務所", "研究室"]):
             return "学校场所"
         if surface in SCHOOL_OBJECT_EXPRESSIONS or text_has_any(expression, meaning, ["class", "lesson", "lecture", "study", "practice", "education", "notebook", "授業", "講義", "勉強", "練習", "教育", "研究"]):
@@ -2337,7 +2405,7 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     if study_domain == "自然/动物/天气/物品":
         if surface in {"鼠", "鳥", "犬", "猫", "牛", "馬", "魚", "虫"} or text_has_any(expression, meaning, ["animal", "mouse", "rat", "bird", "dog", "cat"]):
             return "动物"
-        if surface in {"地", "土", "土地", "陸", "沖", "海", "山", "川", "空"}:
+        if surface in {"地", "土", "土地", "陸", "沖", "海", "山", "川", "空", "原"}:
             return "天气自然"
         if text_has_any(expression, meaning, ["weather", "rain", "snow", "wind", "sky", "雨", "雪", "風", "空", "雲"]):
             return "天气自然"
