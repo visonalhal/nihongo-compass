@@ -33,6 +33,27 @@ class VocabClassifyFastTest(unittest.TestCase):
         self.assertEqual(domain, "学校/考试/公司/职场/服务")
         self.assertEqual(classify_semantic_group("検査", "けんさ", meaning, pos, "", domain), "考试作业")
 
+    def test_action_nouns_are_suru_nouns_not_plain_nouns(self):
+        cases = [
+            ("確認", "かくにん", "affirmation, confirmation", "感知认知"),
+            ("解決", "かいけつ", "settlement, solution, resolution", "应对解决"),
+            ("努力", "どりょく", "great effort, exertion, endeavor", "应对解决"),
+            ("決定", "けってい", "decision, determination", "规则责任"),
+            ("修理", "しゅうり", "repairing, mending", "加工整理"),
+        ]
+
+        for expression, reading, meaning, group in cases:
+            with self.subTest(expression=expression):
+                pos = guess_pos(expression, reading, meaning)
+                inflection = classify_inflection_type(expression, reading, meaning, pos)
+                domain = classify_study_domain(expression, reading, meaning, pos, "阅读抽象词")
+
+                self.assertEqual(pos, "する名词")
+                self.assertEqual(inflection, "する名词")
+                self.assertEqual(domain, "动作动词")
+                coarse_group = classify_semantic_group(expression, reading, meaning, pos, inflection, domain)
+                self.assertEqual(refine_semantic_group(expression, reading, meaning, domain, coarse_group), group)
+
     def test_refines_large_learning_groups(self):
         cases = [
             ("修理", "しゅうり", "repairing, mending", "动作动词", "手部操作", "加工整理"),

@@ -47,6 +47,22 @@ class VocabNormalizeFastTest(unittest.TestCase):
         self.assertEqual(by_key[("口", "くち")]["meaning_zh"], "嘴；开口；岗位名额")
         self.assertEqual(by_key[("急行", "きゅうこう")]["review_status"], "reviewed")
 
+    def test_action_domain_does_not_render_action_nouns_as_plain_nouns(self):
+        rows_by_level = {
+            "N3": [
+                {"expression": "確認", "reading": "かくにん", "meaning": "affirmation, confirmation", "tags": "", "guid": "kakunin"},
+                {"expression": "解決", "reading": "かいけつ", "meaning": "settlement, solution, resolution", "tags": "", "guid": "kaiketsu"},
+            ]
+        }
+
+        entries = build_entries(rows_by_level, load_translation_cache(), load_zh_overrides())
+
+        for entry in entries:
+            with self.subTest(expression=entry["expression"]):
+                self.assertEqual(entry["study_domain"], "动作动词")
+                self.assertEqual(entry["pos_guess"], "する名词")
+                self.assertEqual(entry["inflection_type"], "する名词")
+
 
 if __name__ == "__main__":
     unittest.main()

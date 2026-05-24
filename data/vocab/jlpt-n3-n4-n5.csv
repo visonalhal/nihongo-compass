@@ -728,6 +728,7 @@ N4,N4,N4,お見舞い,おみまい,"calling on someone who is ill, visit","calli
 N4,N4,N4,くださる,くださる,"(hon.) to give, to confer","(hon.) to give, to confer",给；赐予（尊敬语）,,动词,动词,敬语动词,人际/沟通/情绪/态度,敬语寒暄,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,そう,そう,"really, (is that) so; yes, right","really, (is that) so; yes, right",真的；所以；是,,名词,名词,,人际/沟通/情绪/态度,说话沟通,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,なさる,なさる,-- honorific expression for する --,-- honorific expression for する --,做（尊敬语）,,动词,动词,敬语动词,人际/沟通/情绪/态度,敬语寒暄,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,世話,せわする,looking after; to look after,looking after; to look after,照顾；关照,人际关系；世話する/お世話になる,する名词,する名词,する名词,人际/沟通/情绪/态度,关系交往,人际沟通/情绪/态度,交流,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,reviewed,domain_error:resolved,no
 N4,N4,N4,伺う,うかがう,"humble form of 行く (いく), 聞く (きく) and 来る (くる)","humble form of 行く (いく), 聞く (きく) and 来る (くる)",拜访；请教；听说（谦让语）,,动词,动词,敬语动词,人际/沟通/情绪/态度,敬语寒暄,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,僕,ぼく,I (used by men towards those of equal or lower status),I (used by men towards those of equal or lower status),我,,名词,名词,,人际/沟通/情绪/态度,称呼人物,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,先輩,せんぱい,senior members of a group,senior members of a group,团体的高级成员,,名词,名词,,人际/沟通/情绪/态度,关系交往,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -741,6 +742,7 @@ N4,N4,N4,差し上げる,さしあげる,-- humble expression for あげる --,-
 N4,N4,N4,彼ら,かれら,they (usually male),they (usually male),他们,,名词,名词,,人际/沟通/情绪/态度,称呼人物,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,御～,ご～,honorable ~,honorable ~,尊贵的~,,名词,名词,,人际/沟通/情绪/态度,敬语寒暄,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,心,こころ,"heart, mind","heart, mind",心；内心,,名词,名词,,人际/沟通/情绪/态度,记忆思考,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,心配,しんぱいする,"worry, concern","worry, concern",担心；关心,,する名词,する名词,する名词,人际/沟通/情绪/态度,情绪感受,人际沟通/情绪/态度,情绪,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,息子,むすこ,(humble) son,(humble) son,儿子,,名词,名词,,人际/沟通/情绪/态度,称呼人物,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,招待,しょうたいする,invitation,invitation,招待；邀请,,する名词,する名词,する名词,人际/沟通/情绪/态度,关系交往,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,挨拶,あいさつする,greet(ing),greet(ing),打招呼,,する名词,する名词,する名词,人际/沟通/情绪/态度,敬语寒暄,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -762,10 +764,8 @@ N4,N4,N4,お金持ち,かねもち; おかねもち,rich person,rich person,有�
 N4,N4,N4,こう,こう,"like this, this way","like this, this way",像这样；这边,,名词,名词,,人际/沟通/情绪/态度,态度评价,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,ご主人,ごしゅじん,"(your, her) husband","(your, her) husband",丈夫,,名词,名词,,人际/沟通/情绪/态度,称呼人物,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,そんな,そんな,"such, like that, that sort of","such, like that, that sort of",这样的；像这样；那种,,名词,名词,,人际/沟通/情绪/态度,态度评价,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,世話,せわする,looking after; to look after,looking after; to look after,照顾；关照,人际关系；世話する/お世話になる,する名词,する名词,する名词,人际/沟通/情绪/态度,关系交往,人际沟通/情绪/态度,交流,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,reviewed,domain_error:resolved,no
 N4,N4,N4,会話,かいわ,conversation,conversation,谈话,,名词,名词,,人际/沟通/情绪/态度,关系交往,人际沟通/情绪/态度,交流,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,安心,あんしん,"peace of mind, relief","peace of mind, relief",安心；放心,,名词,名词,,人际/沟通/情绪/态度,情绪感受,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,心配,しんぱいする,"worry, concern","worry, concern",担心；关心,,する名词,する名词,する名词,人际/沟通/情绪/态度,情绪感受,人际沟通/情绪/态度,情绪,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,格好,かっこう,"appearance, manner, shape, form, posture","appearance, manner, shape, form, posture",外观；方式；形状,,名词,名词,,人际/沟通/情绪/态度,态度评价,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,気持ち,きもち,"feeling, sensation, mood","feeling, sensation, mood",感觉；心情,,名词,名词,,人际/沟通/情绪/态度,情绪感受,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,申し上げる,もうしあげる,"(humble)to say, to tell","(humble)to say, to tell",说；告诉,,名词,名词,,人际/沟通/情绪/态度,说话沟通,人际沟通/情绪/态度,交流,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -793,7 +793,7 @@ N4,N4,N4,光る,ひかる,"to shine, to glitter","to shine, to glitter",闪耀�
 N4,N4,N4,写す,うつす,to copy (v.t.); to photograph,to copy (v.t.); to photograph,复制；拍照,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,冷える,ひえる,"to grow cold, to cool down","to grow cold, to cool down",变冷；冷却下来,,动词,动词,一段动词,动作动词,自然物理变化,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,別れる,わかれる,"to part from, to separate","to part from, to separate",离开；分开,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,利用,りよう,"use, utilization","use, utilization",利用；使用,,名词,名词,,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,利用,りよう,"use, utilization","use, utilization",利用；使用,,する名词,する名词,する名词,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,割れる,われる,to break,to break,破裂；碎裂,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,動く,うごく,to move,to move,移动,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,勝つ,かつ,to win,to win,赢得胜利,,动词,动词,五段动词,动作动词,社会行为,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -832,6 +832,7 @@ N4,N4,N4,払う,はらう,to pay,to pay,支付,,动词,动词,五段动词,动�
 N4,N4,N4,投げる,なげる,"to pitch, to cast away","to pitch, to cast away",投；扔；放弃,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,折る,おる,"to snap, to break; to bend","to snap, to break; to bend",折；折断；弯折,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,折れる,おれる,"to break, to be folded, to give in; to turn (a corner)","to break, to be folded, to give in; to turn (a corner)",折断；弯折；让步；转弯,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,拝見,はいけんする,"(humble) (polite) seeing, look at","(humble) (polite) seeing, look at",拜见；看（谦逊语）,,する名词,する名词,する名词,动作动词,感知认知,公司/职场/敬语,敬语服务,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,拾う,ひろう,"to pick up (something), to find","to pick up (something), to find",捡起；拾到,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,捕まえる,つかまえる,"to catch, to arrest","to catch, to arrest",抓住；逮捕,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,捨てる,すてる,"throw away (trash), dump, discard","throw away (trash), dump, discard",扔掉；丢弃,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -876,7 +877,7 @@ N4,N4,N4,空く,あく,"to open, to become empty (vacant)","to open, to become e
 N4,N4,N4,空く,すく,"to be empty (in reference to people), to be less crowded","to be empty (in reference to people), to be less crowded",空；不拥挤,,动词,动词,五段动词,动作动词,自然变化,人际沟通/情绪/态度,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,立てる,たてる,"to stand (something) up, to erect (something)","to stand (something) up, to erect (something)",站起来；竖立,,动词,动词,一段动词,动作动词,身体动作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,笑う,わらう,"to laugh, to smile","to laugh, to smile",笑；微笑,,动词,动词,五段动词,动作动词,身体动作,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,約束,やくそく,"arrangement, appointment, promise","arrangement, appointment, promise",约定；承诺,,名词,名词,,动作动词,协作参加,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,約束,やくそく,"arrangement, appointment, promise","arrangement, appointment, promise",约定；承诺,,する名词,する名词,する名词,动作动词,协作参加,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,続く,つづく,to be continued,to be continued,持续；继续,N4持续变化；时间、天气、话题可搭配,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,続く像电视剧最后一集写“未完待续”还不让你睡,常和時間／雨／話搭配表示持续,machine,,yes
 N4,N4,N4,続ける,つづける,"to continue, to keep up","to continue, to keep up",继续；跟上,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,考える,かんがえる,to think (about); to consider,to think (about); to consider,想、认为；考虑,,动词,动词,一段动词,动作动词,感知认知,人际沟通/情绪/态度,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -928,11 +929,11 @@ N4,N4,N4,～ございます,～ございます,"to be (polite), to exist","to be
 N4,N4,N4,～だす,～だす,to start doing ~,to start doing ~,开始做~,,动词,动词,五段动词,动作动词,变化开始结束,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,～始める,～はじめる,to start doing ~,to start doing ~,开始做~,,动词,动词,一段动词,动作动词,变化开始结束,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,～続ける,～つづける,to continue doing ~,to continue doing ~,继续做~,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,拝見,はいけんする,"(humble) (polite) seeing, look at","(humble) (polite) seeing, look at",拜见；看（谦逊语）,,する名词,する名词,する名词,动作动词,感知认知,公司/职场/敬语,敬语服务,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,すり,すり,pickpocket,pickpocket,扒手,,名词,名词,,学校/考试/公司/职场/服务,职业身份,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,アナウンサー,アナウンサー,announcer,announcer,播音员,,名词,名词,,学校/考试/公司/职场/服务,职业身份,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,テキスト,テキスト,text; text book,text; text book,文本；教科书,,名词,名词,,学校/考试/公司/职场/服务,资料文具,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,パート (タイム),パート (タイム),part time (esp. female part time employees),part time (esp. female part time employees),兼职；非全日制工作,,名词,名词,,学校/考试/公司/职场/服务,职业身份,交通/时间/数字,时间,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,入学,にゅうがくする,entry to school or university,entry to school or university,入学,,する名词,する名词,する名词,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,学校空间,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,公務員,こうむいん,"government worker, public servant","government worker, public servant",政府工作人员；公务员,,名词,名词,,学校/考试/公司/职场/服务,职业身份,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,出席,しゅっせきする,attendance,attendance,出席；参加,,する名词,する名词,する名词,学校/考试/公司/职场/服务,考试作业,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,医学,いがく,medical science,medical science,医学,,名词,名词,,学校/考试/公司/职场/服务,课程学习,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -963,6 +964,7 @@ N4,N4,N4,紹介,しょうかい,an introduction,an introduction,简介,,名词,�
 N4,N4,N4,経済,けいざい,"economics, finance, economy","economics, finance, economy",经济；经济学,,名词,名词,,学校/考试/公司/职场/服务,会议业务,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,経験,けいけんする,experience,experience,经验,,する名词,する名词,する名词,学校/考试/公司/职场/服务,会议业务,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,翻訳,ほんやく,translation,translation,翻译,,名词,名词,,学校/考试/公司/职场/服务,课程学习,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,計画,けいかくする,"plan, project, schedule","plan, project, schedule",计划；项目；时间表,,する名词,する名词,する名词,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,説明,せつめい,explanation,explanation,解释,,名词,名词,,学校/考试/公司/职场/服务,课程学习,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,講堂,こうどう,auditorium,auditorium,礼堂,,名词,名词,,学校/考试/公司/职场/服务,学校场所,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,辞典,じてん,"encyclopedia, reference book","encyclopedia, reference book",百科全书；参考书,,名词,名词,,学校/考试/公司/职场/服务,资料文具,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -976,7 +978,6 @@ N4,N4,N4,事務所,じむしょ,office,office,办公室,,名词,名词,,学校/�
 N4,N4,N4,会場,かいじょう,"venue, meeting place","venue, meeting place",会场；场地,,名词,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,会議,かいぎ,business meeting; conference,business meeting; conference,会议；会谈,职场听力；時間変更/資料確認/担当分工常见,名词,名词,,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,会議室,かいぎしつ,conference room,conference room,会议室,,名词,名词,,学校/考试/公司/职场/服务,学校场所,公司/职场/敬语,会议,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,入学,にゅうがくする,entry to school or university,entry to school or university,入学,,する名词,する名词,する名词,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,学校空间,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,受付,うけつけ,reception(ist) desk,reception(ist) desk,接待处；受理,听力服务医院场景；受付に出す/受付で聞く定位地点,名词,名词,,学校/考试/公司/职场/服务,电话邮政服务,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,大学生,だいがくせい,"college student, university student","college student, university student",学生,,名词,名词,,学校/考试/公司/职场/服务,学生教师,学校/考试/学习,学校空间,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,客,きゃく,"guest, customer","guest, customer",客人；顾客,,名词,名词,,学校/考试/公司/职场/服务,电话邮政服务,公司/职场/敬语,敬语服务,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -992,7 +993,6 @@ N4,N4,N4,研究,けんきゅう,"study, research, investigation","study, researc
 N4,N4,N4,研究室,けんきゅうしつ,the professor's office; laboratory,the professor's office; laboratory,研究室；实验室；教授办公室,,名词,名词,,学校/考试/公司/职场/服务,学校场所,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,社長,しゃちょう,president of a company,president of a company,社长；总经理,,名词,名词,,学校/考试/公司/职场/服务,公司组织,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,答,こたえ,"answer, response","answer, response",回答；反应,,名词,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,計画,けいかくする,"plan, project, schedule","plan, project, schedule",计划；项目；时间表,,する名词,する名词,する名词,学校/考试/公司/职场/服务,会议业务,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,試験,しけん,an exam,an exam,考试,,名词,名词,,学校/考试/公司/职场/服务,考试作业,学校/考试/学习,考试,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,課長,かちょう,section manager,section manager,部门经理,,名词,名词,,学校/考试/公司/职场/服务,公司组织,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,講義,こうぎ,a lecture,a lecture,讲课；讲义,,名词,名词,,学校/考试/公司/职场/服务,课程学习,学校/考试/学习,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -1151,6 +1151,7 @@ N4,N4,N4,輸出,ゆしゅつする,export,export,出口,,する名词,する名�
 N4,N4,N4,通り,とおり,"~ Street, ~ Avenue","~ Street, ~ Avenue",街道；道路；通行,,名词,名词,,时间/数字/交通/购物/餐饮,交通移动,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,運転,うんてんする,driving,driving,驾驶,,する名词,する名词,する名词,时间/数字/交通/购物/餐饮,交通移动,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,飛行場,ひこうじょう,airport,airport,机场,,名词,名词,,时间/数字/交通/购物/餐饮,交通移动,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,食事,しょくじする,meal,meal,饭,,する名词,する名词,する名词,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,駐車場,ちゅうしゃじょう,parking lot,parking lot,停车场,,名词,名词,,时间/数字/交通/购物/餐饮,交通移动,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,～月,～つき,month,month,……个月；月份,,名词,名词,,时间/数字/交通/购物/餐饮,日历日期,交通/时间/数字,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,～目,～め,"number ~ sequence, ~nd; ~th","number ~ sequence, ~nd; ~th",第……；第几个,,名词,名词,,时间/数字/交通/购物/餐饮,数字数量,交通/时间/数字,数字价格,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -1162,7 +1163,6 @@ N4,N4,N4,品物,しなもの,goods,goods,物品；商品,,名词,名词,,时间/
 N4,N4,N4,売り場,うりば,place where things are sold,place where things are sold,卖东西的地方,,名词,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,购物,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,床屋,とこや,barber's (shop),barber's (shop),理发店,,名词,名词,,时间/数字/交通/购物/餐饮,购物商品,购物/餐厅/服务,购物,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,手袋,てぶくろ,glove(s),glove(s),手套,,名词,名词,,时间/数字/交通/购物/餐饮,衣物穿戴,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,食事,しょくじする,meal,meal,饭,,する名词,する名词,する名词,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,食料品,しょくりょうひん,"foodstuff, groceries","foodstuff, groceries",食品；杂货,,名词,名词,,时间/数字/交通/购物/餐饮,饮食餐厅,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,ひげ,ひげ,beard,beard,胡须,,名词,名词,,生活/身体/家庭/住所,身体部位,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,カーテン,カーテン,curtain,curtain,窗帘,,名词,名词,,生活/身体/家庭/住所,家务日用品,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -1190,6 +1190,7 @@ N4,N4,N4,血,ち,blood,blood,血,,名词,名词,,生活/身体/家庭/住所,身
 N4,N4,N4,親,おや,a parent,a parent,父母；双亲,,名词,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,赤ちゃん,あかちゃん,"baby, infant","baby, infant",婴儿；宝宝,,名词,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,赤ん坊,あかんぼう,baby,baby,婴儿；宝宝,,名词,名词,,生活/身体/家庭/住所,家族称谓,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
+N4,N4,N4,退院,たいいんする,leaving hospital,leaving hospital,出院,,する名词,する名词,する名词,生活/身体/家庭/住所,医疗健康,医院/身体/生活,医疗,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,首,くび,neck,neck,脖子,,名词,名词,,生活/身体/家庭/住所,身体部位,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,髪,かみ,hair,hair,头发,,名词,名词,,生活/身体/家庭/住所,身体部位,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,お嬢さん,おじょうさん,(someone's) daughter (polite),(someone's) daughter (polite),令爱；女儿（敬称）,,名词,名词,,生活/身体/家庭/住所,家族称谓,公司/职场/敬语,敬语服务,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -1204,7 +1205,6 @@ N4,N4,N4,祖母,そぼ,grandmother,grandmother,祖母,,名词,名词,,生活/身
 N4,N4,N4,祖父,そふ,grandfather,grandfather,祖父,,名词,名词,,生活/身体/家庭/住所,家族称谓,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,背中,せなか,back (of body),back (of body),背部；后背,,名词,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,腕,うで,arm (in reference to body),arm (in reference to body),手臂,,名词,名词,,生活/身体/家庭/住所,身体部位,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,退院,たいいんする,leaving hospital,leaving hospital,出院,,する名词,する名词,する名词,生活/身体/家庭/住所,医疗健康,医院/身体/生活,医疗,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,おもちゃ,おもちゃ,a toy,a toy,玩具,,名词,名词,,自然/动物/天气/物品,物品工具,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,ごみ,ごみ,"trash, garbage","trash, garbage",垃圾,,名词,名词,,自然/动物/天气/物品,物品工具,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,ガス,ガス,gas,gas,气体,,名词,名词,,自然/动物/天气/物品,材料部件,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -1355,6 +1355,7 @@ N4,N4,N4,機会,きかい,"chance, opportunity","chance, opportunity",机会,,�
 N4,N4,N4,歴史,れきし,history,history,历史,,名词,名词,,阅读抽象词/因果/变化/评价/比较,语言文本,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,法律,ほうりつ,law,law,法律,,名词,名词,,阅读抽象词/因果/变化/评价/比较,规则制度,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,理由,りゆう,reason,reason,理由,N4原因题信号；理由は〜／理由で〜,名词,名词,,阅读抽象词/因果/变化/评价/比较,原因结果,阅读抽象词,因果,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,理由是给结果找后台老板；别只盯着表面热闹,常见搭配：理由は〜／理由で〜,machine,,yes
+N4,N4,N4,生活,せいかつする,"living, life; to live","living, life; to live",生活,,する名词,する名词,する名词,阅读抽象词/因果/变化/评价/比较,社会人生,医院/身体/生活,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,番組,ばんぐみ,broadcast program,broadcast program,广播节目,,名词,名词,,阅读抽象词/因果/变化/评价/比较,语言文本,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,社会,しゃかい,society,society,社会,,名词,名词,,阅读抽象词/因果/变化/评价/比较,社会人生,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,程,ほど,"degree, extent","degree, extent",程度；限度,,名词,名词,,阅读抽象词/因果/变化/评价/比较,范围限定,阅读抽象词,核心词,2,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
@@ -1381,7 +1382,6 @@ N4,N4,N4,人口,じんこう,population,population,人口,,名词,名词,,阅读
 N4,N4,N4,大体,だいたい,approximately; in most cases; in general; to begin with (same as もともと),approximately; in most cases; in general; to begin with (same as もともと),大致；大概；总体,,名词,名词,,阅读抽象词/因果/变化/评价/比较,时间抽象,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,寝坊,ねぼう,sleeping in late,sleeping in late,睡得很晚,,名词,名词,,阅读抽象词/因果/变化/评价/比较,时间抽象,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,為,ため,"good, advantage, in order to","good, advantage, in order to",为了；因为；缘故,,名词,名词,,阅读抽象词/因果/变化/评价/比较,方法条件,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
-N4,N4,N4,生活,せいかつする,"living, life; to live","living, life; to live",生活,,する名词,する名词,する名词,阅读抽象词/因果/变化/评价/比较,社会人生,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N4,N4,N4,習慣,しゅうかん,custom (in reference to culture),custom (in reference to culture),习惯；习俗,,名词,名词,,阅读抽象词/因果/变化/评价/比较,社会人生,学校/考试/学习,学习动作,3,open-anki-jlpt-decks:n4.csv,open-anki-jlpt-decks:n4.csv,,,machine,,yes
 N3,N3,N3,あいにく,あいにく,unfortunately,unfortunately,不幸的是,,名词,名词,,人际/沟通/情绪/态度,情绪感受,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,ありがとう,ありがとう,Thank you,Thank you,谢谢你,,名词,名词,,人际/沟通/情绪/态度,敬语寒暄,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1570,14 +1570,14 @@ N3,N3,N3,ぶつかる,ぶつかる,"to strike, to collide with","to strike, to c
 N3,N3,N3,ぶつける,ぶつける,"to knock, to strike hard, to hit and attack","to knock, to strike hard, to hit and attack",撞上；碰上；发泄,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,まとまる,まとまる,"to be collected, to be settled, to be in order","to be collected, to be settled, to be in order",整理好；有条理；谈妥,,动词,动词,五段动词,动作动词,状态持续变化,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,まとめる,まとめる,"to put in order, to collect, to bring to a conclusion","to put in order, to collect, to bring to a conclusion",整理；收集；得出结论,N3归纳整理；阅读和会议场景常见,动词,动词,一段动词,动作动词,加工整理,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,まとめる是把散兵游勇抓回会议室排队,常见义：整理；归纳；得出结论,machine,,yes
-N3,N3,N3,ノック,ノック,knock; fungo (baseball),knock; fungo (baseball),敲门；敲击,,名词,名词,,动作动词,生活动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,ノック,ノック,knock; fungo (baseball),knock; fungo (baseball),敲门；敲击,,する名词,する名词,する名词,动作动词,生活动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,上る,のぼる,"to ascend, to go up, to climb","to ascend, to go up, to climb",上升；上去；攀登,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,下す,おろす,"to lower, to let go down","to lower, to let go down",降低；放下,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,下る,くだる,"to get down, to descend","to get down, to descend",下来；下降,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,与える,あたえる,to give,to give,给予,,动词,动词,一段动词,动作动词,给予取得,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,乗せる,のせる,"to place on (something), to take on board","to place on (something), to take on board",放上；让乘坐；装载,,动词,动词,一段动词,动作动词,出入放置,交通/时间/数字,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,乾かす,かわかす,to dry,to dry,晾干,,动词,动词,五段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,予防,よぼう,"prevention, protection against","prevention, protection against",预防,,名词,名词,,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,予防,よぼう,"prevention, protection against","prevention, protection against",预防,,する名词,する名词,する名词,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,争う,あらそう,"to dispute, to argue, to fight","to dispute, to argue, to fight",争论；战斗,,动词,动词,五段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,亡くす,なくす,to lose someone,to lose someone,失去某人,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,交ざる,まざる,"to be mixed, to mingle with","to be mixed, to mingle with",混合；掺杂,,动词,动词,五段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1593,50 +1593,51 @@ N3,N3,N3,伝わる,つたわる,"to be handed down, to be transmitted","to be ha
 N3,N3,N3,伸ばす,のばす,"to extend, to stretch, to reach out","to extend, to stretch, to reach out",伸长；伸展；延长,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,伸びる,のびる,"to extend, to make progress, to grow","to extend, to make progress, to grow",延长；取得进步；成长,,动词,动词,一段动词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,似合う,にあう,"to suit (a person), to match (clothing), (something) becomes (someone)","to suit (a person), to match (clothing), (something) becomes (someone)",适合；相称,,动词,动词,五段动词,动作动词,状态对应,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,保存,ほぞん,"preservation, conservation","preservation, conservation",保存,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,保護,ほご,"care, protection, shelter","care, protection, shelter",保护；庇护,,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,保存,ほぞん,"preservation, conservation","preservation, conservation",保存,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,保護,ほご,"care, protection, shelter","care, protection, shelter",保护；庇护,,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,信じる,しんじる,to believe,to believe,相信,,动词,动词,一段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,修正,しゅうせい,"amendment, correction","amendment, correction",修正；改正,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,修理,しゅうり,"repairing, mending","repairing, mending",修理；修补,,名词,名词,,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,修飾,しゅうしょく,ornamentation; modification (gram),ornamentation; modification (gram),修饰；修饰语法,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,修正,しゅうせい,"amendment, correction","amendment, correction",修正；改正,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,修理,しゅうり,"repairing, mending","repairing, mending",修理；修补,,する名词,する名词,する名词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,修飾,しゅうしょく,ornamentation; modification (gram),ornamentation; modification (gram),修饰；修饰语法,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,倒す,たおす,"to throw down, to beat","to throw down, to beat",弄倒；打倒；打败,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,備える,そなえる,"to prepare, to furnish, to store","to prepare, to furnish, to store",准备；提供；储存,,动词,动词,一段动词,动作动词,规则责任,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,傷める,いためる,"to damage, to impair, to spoil","to damage, to impair, to spoil",弄伤；损伤；损坏,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,優れる,すぐれる,"to surpass, to outstrip, to excel","to surpass, to outstrip, to excel",超越；出类拔萃,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,入場,にゅうじょう,"entrance, admission, entering","entrance, admission, entering",入场；进入,,名词,名词,,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,克服,こくふく,"conquest, overcome","conquest, overcome",克服；战胜,,する名词,する名词,する名词,动作动词,应对解决,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,入場,にゅうじょう,"entrance, admission, entering","entrance, admission, entering",入场；进入,,する名词,する名词,する名词,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,具える,そなえる,to be furnished with,to be furnished with,具备；配备,,动词,动词,一段动词,动作动词,可能存在,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,写る,うつる,"to be photographed, to be projected","to be photographed, to be projected",映出；拍出来,,动词,动词,五段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,冷ます,さます,"to cool, to let cool","to cool, to let cool",冷却；让它冷却,,动词,动词,五段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,冷める,さめる,"to become cool, to wear off","to become cool, to wear off",变凉；冷却；热情减退,,动词,动词,一段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,冷やす,ひやす,"to cool, to refrigerate","to cool, to refrigerate",冷却；冷藏,,动词,动词,五段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,凍る,こおる,"to freeze, to be frozen over, to congeal","to freeze, to be frozen over, to congeal",结冰；冻结,,动词,动词,五段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,処理,しょり,"processing, treatment, disposition","processing, treatment, disposition",处理；处置,,名词,名词,,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,処理,しょり,"processing, treatment, disposition","processing, treatment, disposition",处理；处置,,する名词,する名词,する名词,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,出会う,であう,"to meet by chance, to come across, to happen to encounter","to meet by chance, to come across, to happen to encounter",偶然相遇；遇到；碰巧遇到,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,分かれる,わかれる,"to branch off, to diverge from","to branch off, to diverge from",分支；偏离,,动词,动词,一段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,分ける,わける,"to divide, to separate","to divide, to separate",划分；分开,,动词,动词,一段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,分析,ぶんせき,analysis,analysis,分析,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,分析,ぶんせき,analysis,analysis,分析,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,切れる,きれる,"to cut well, to be sharp; to break (off)","to cut well, to be sharp; to break (off)",切得好；锋利；断开,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,刈る,かる,"to cut (hair), to mow (grass), to harvest","to cut (hair), to mow (grass), to harvest",割草；收割；剪,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,制限,せいげん,"restriction, restraint, limitation","restriction, restraint, limitation",限制,N3规则限制；制限がある用于条件边界,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,制限像门口保安：你可以进但别太放飞,常见搭配：制限する／制限がある,machine,,yes
+N3,N3,N3,制限,せいげん,"restriction, restraint, limitation","restriction, restraint, limitation",限制,N3规则限制；制限がある用于条件边界,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,制限像门口保安：你可以进但别太放飞,常见搭配：制限する／制限がある,machine,,yes
 N3,N3,N3,刷る,する,to print,to print,打印,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,刺さる,ささる,"to stick, to be stuck","to stick, to be stuck",刺入；扎进；卡住,,动词,动词,五段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,刺す,さす,"to sting, to bite (e.g., bug), to prick, to stab","to sting, to bite (e.g., bug), to prick, to stab",刺痛；咬,,动词,动词,五段动词,动作动词,饮食动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,刺激,しげき,"stimulus, impetus, incentive","stimulus, impetus, incentive",刺激；动力；激励,,名词,名词,,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,刺激,しげき,"stimulus, impetus, incentive","stimulus, impetus, incentive",刺激；动力；激励,,する名词,する名词,する名词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,剥く,むく,"to peel, to skin","to peel, to skin",去皮,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,割る,わる,"to divide, to break","to divide, to break",分割；打碎,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,加える,くわえる,"to append, to sum up, to add (up)","to append, to sum up, to add (up)",加上；加入；增加,,动词,动词,一段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,加わる,くわわる,"to join in, to accede to","to join in, to accede to",加入,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,加味,かみ,"seasoning, flavoring","seasoning, flavoring",调味；加入考虑,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,加味,かみ,"seasoning, flavoring","seasoning, flavoring",调味；加入考虑,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,劣る,おとる,"to fall behind, to be inferior to","to fall behind, to be inferior to",落后；低于,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,助かる,たすかる,to be saved; (something) helps (v.i.),to be saved; (something) helps (v.i.),得救；有帮助,,动词,动词,五段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,助ける,たすける,"to help (v.t.), to save, to rescue","to help (v.t.), to save, to rescue",帮助；救助；救,,动词,动词,一段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,努力,どりょく,"great effort, exertion, endeavor","great effort, exertion, endeavor",努力,,名词,名词,,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,努力,どりょく,"great effort, exertion, endeavor","great effort, exertion, endeavor",努力,,する名词,する名词,する名词,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,効く,きく,to be effective,to be effective,有效；起作用,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,動かす,うごかす,"to move, to shift","to move, to shift",移动；转移,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,勧める,すすめる,"to urge (someone) to do (something), to recommend","to urge (someone) to do (something), to recommend",敦促做；推荐,,动词,动词,一段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,化粧,けしょう,make-up (cosmetic),make-up (cosmetic),化妆,,名词,名词,,动作动词,穿戴生活,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,協力,きょうりょく,"cooperation, collaboration","cooperation, collaboration",合作,N3协作行为；協力する／協力を求める,名词,名词,,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,協力是一个人搬不动桌子时召唤队友开团,常见搭配：協力する／協力を求める,machine,,yes
-N3,N3,N3,協調,きょうちょう,"co-operation, conciliation, harmony","co-operation, conciliation, harmony",合作；调解；和谐,,名词,名词,,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,化粧,けしょう,make-up (cosmetic),make-up (cosmetic),化妆,,する名词,する名词,する名词,动作动词,穿戴生活,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,協力,きょうりょく,"cooperation, collaboration","cooperation, collaboration",合作,N3协作行为；協力する／協力を求める,する名词,する名词,する名词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,協力是一个人搬不动桌子时召唤队友开团,常见搭配：協力する／協力を求める,machine,,yes
+N3,N3,N3,協調,きょうちょう,"co-operation, conciliation, harmony","co-operation, conciliation, harmony",合作；调解；和谐,,する名词,する名词,する名词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,占める,しめる,to take up; to account for,to take up; to account for,采取；考虑到,,动词,动词,一段动词,动作动词,给予取得,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,卸す,おろす,"to sell wholesale, grated (vegetables)","to sell wholesale, grated (vegetables)",批发；卸下；磨碎,,动词,动词,五段动词,动作动词,给予取得,购物/餐厅/服务,购物,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,去る,さる,"to leave, to go away","to leave, to go away",离开；走开,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1671,7 +1672,7 @@ N3,N3,N3,増やす,ふやす,"to increase (v.t.), to add to","to increase (v.t.)
 N3,N3,N3,売れる,うれる,to be sold,to be sold,畅销；卖得出去,,动词,动词,一段动词,动作动词,给予取得,购物/餐厅/服务,购物,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,外す,はずす,"to unfasten, to remove","to unfasten, to remove",解开；删除,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,外れる,はずれる,"to be disconnected, to be out (e.g., of gear)","to be disconnected, to be out (e.g., of gear)",脱落；偏离；落选,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,外出,がいしゅつ,"outing, going out","outing, going out",外出；出门,,名词,名词,,动作动词,生活动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,外出,がいしゅつ,"outing, going out","outing, going out",外出；出门,,する名词,する名词,する名词,动作动词,生活动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,失う,うしなう,"to lose, to part with","to lose, to part with",失去；丧失,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,奪う,うばう,"to rob, to deprive","to rob, to deprive",抢劫；剥夺,,动词,动词,五段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,好む,このむ,"to like, to prefer","to like, to prefer",喜欢；更喜欢,,动词,动词,五段动词,动作动词,协作参加,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1683,7 +1684,7 @@ N3,N3,N3,寄せる,よせる,"to collect, to gather, to put aside","to collect, 
 N3,N3,N3,対する,たいする,"to face, to confront, to oppose","to face, to confront, to oppose",面对；反对,,动词,动词,する动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,射す,さす,"to shine, to strike","to shine, to strike",照射；射入,,动词,动词,五段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,就く,つく,"to settle in (place), to take (seat position), to study (under teacher)","to settle in (place), to take (seat position), to study (under teacher)",就任；就座；跟随学习,,动词,动词,五段动词,动作动词,出入放置,学校/考试/学习,学习动作,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,居眠り,いねむり,"dozing, nodding off","dozing, nodding off",打瞌睡,,名词,名词,,动作动词,生活动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,居眠り,いねむり,"dozing, nodding off","dozing, nodding off",打瞌睡,,する名词,する名词,する名词,动作动词,生活动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,届く,とどく,to reach,to reach,达到,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,巻く,まく,"to wind, to coil, to roll","to wind, to coil, to roll",卷起；缠绕；包围,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,帰す,かえす,to send back,to send back,寄回,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1725,12 +1726,12 @@ N3,N3,N3,抱える,かかえる,to hold or carry under or in the arms,to hold or
 N3,N3,N3,抱く,いだく,"to hold (v.t.) (written expression), to embrace, to harbor","to hold (v.t.) (written expression), to embrace, to harbor",怀有；拥抱,,动词,动词,复合/表达型动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,抱く,だく,"to embrace, to hug","to embrace, to hug",拥抱,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,押える,おさえる,"to stop, to restrain, to press down","to stop, to restrain, to press down",按住；抑制；控制,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,拘束,こうそく,"restriction, restraint","restriction, restraint",约束；限制,,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,拘束,こうそく,"restriction, restraint","restriction, restraint",约束；限制,,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,招く,まねく,to invite,to invite,邀请,,动词,动词,五段动词,动作动词,协作参加,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,拭く,ふく,"to wipe, to dry","to wipe, to dry",擦；擦拭,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,持ち上げる,もちあげる,"to raise, to lift up, to flatter","to raise, to lift up, to flatter",举起；抬高；奉承,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,指す,さす,"to point,","to point,",指向,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,挑戦,ちょうせん,"challenge, defiance","challenge, defiance",挑战,,名词,名词,,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,挑戦,ちょうせん,"challenge, defiance","challenge, defiance",挑战,,する名词,する名词,する名词,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,挙げる,あげる,"to raise; to list, to cite","to raise; to list, to cite",举起；列举；引用,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,振る,ふる,"to wave, to shake; to sprinkle; to cast (actor)","to wave, to shake; to sprinkle; to cast (actor)",挥手；摇动；洒,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,挿す,さす,"to insert, to put in, to graft","to insert, to put in, to graft",插入；放入；嫁接,,动词,动词,五段动词,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1761,7 +1762,7 @@ N3,N3,N3,教わる,おそわる,to be taught,to be taught,受教；向……学�
 N3,N3,N3,散らす,ちらす,"to scatter, to disperse, to distribute","to scatter, to disperse, to distribute",驱散；分发,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,散る,ちる,"to fall, to scatter (e.g., blossoms)","to fall, to scatter (e.g., blossoms)",散落；凋谢,N3自然变化；散る／散らす自他区分,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,花瓣下班不是人摔倒：樱花一散会就叫散る,注意散る自散；散らす他散,reviewed,bad_translation:resolved,no
 N3,N3,N3,数える,かぞえる,to count,to count,数数,,动词,动词,一段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,整理,せいり,"sorting, arrangement","sorting, arrangement",整理；整顿,,名词,名词,,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,整理,せいり,"sorting, arrangement","sorting, arrangement",整理；整顿,,する名词,する名词,する名词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,断つ,たつ,"to sever, to cut off","to sever, to cut off",切断,,动词,动词,五段动词,动作动词,手部操作,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,断る,ことわる,"to refuse, to decline, to dismiss","to refuse, to decline, to dismiss",拒绝；解雇,,动词,动词,五段动词,动作动词,规则责任,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,昇る,のぼる,"to arise, to ascend, to go up","to arise, to ascend, to go up",升起；上升,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1774,7 +1775,7 @@ N3,N3,N3,暖める,あたためる,"to warm (up to someone/something), to heat (
 N3,N3,N3,暮らす,くらす,"to live, to get along","to live, to get along",生活；相处,,动词,动词,五段动词,动作动词,生活动作,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,替える,かえる,"to exchange, to interchange, to substitute","to exchange, to interchange, to substitute",交换；替代,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,变化,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,望む,のぞむ,"to desire, to wish for; to view","to desire, to wish for; to view",希望；期望；眺望,,动词,动词,五段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,検討,けんとう,"consideration, examination, investigation","consideration, examination, investigation",讨论；研究；审议,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,検討,けんとう,"consideration, examination, investigation","consideration, examination, investigation",讨论；研究；审议,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,横切る,よこぎる,"to cross (e.g., arms), to traverse","to cross (e.g., arms), to traverse",穿越；遍历,,动词,动词,一段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,欠く,かく,"to lack, to crack","to lack, to crack",缺乏；破解,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,欠ける,かける,to be lacking,to be lacking,缺乏,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1789,8 +1790,8 @@ N3,N3,N3,気付く,きづく,"to notice, to recognize, to become aware of","to n
 N3,N3,N3,求める,もとめる,"to request, to ask for; to seek, to search for","to request, to ask for; to seek, to search for",要求；寻求,,动词,动词,一段动词,动作动词,说话交流,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,汚す,よごす,"to pollute, to make dirty","to pollute, to make dirty",污染；弄脏,,动词,动词,五段动词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,汲む,くむ,"to draw, to scoop, to pump","to draw, to scoop, to pump",汲取；舀；斟,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,決定,けってい,"decision, determination","decision, determination",决定；决心,,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,決心,けっしん,"determination, resolution","determination, resolution",决心,,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,決定,けってい,"decision, determination","decision, determination",决定；决心,,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,決心,けっしん,"determination, resolution","determination, resolution",决心,,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,沈む,しずむ,to sink; to feel depressed,to sink; to feel depressed,下沉；感到沮丧,,动词,动词,五段动词,动作动词,状态持续变化,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,治める,おさめる,"to govern, to manage; to subdue","to govern, to manage; to subdue",治理；管理；制服,,动词,动词,一段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,沿う,そう,"to run along, to follow","to run along, to follow",沿着；遵循；符合,N3沿着路线或方针；に沿って常见,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,沿着路线走叫沿う；不是两个人一起跑步,常见搭配：方針に沿う／川に沿って歩く,reviewed,bad_translation:resolved,no
@@ -1798,8 +1799,8 @@ N3,N3,N3,泊める,とめる,to have someone stay (over night) (v.t.),to have so
 N3,N3,N3,注ぐ,そそぐ,to pour (into),to pour (into),倒,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,注ぐ,つぐ,to pour (into),to pour (into),倒,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,注す,さす,"to pour (drink), to serve (drinks)","to pour (drink), to serve (drinks)",倒入；斟（饮料）,,动词,动词,五段动词,动作动词,饮食动作,购物/餐厅/服务,餐饮,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,注目,ちゅうもく,"notice, attention, observation","notice, attention, observation",关注；注目,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,活用,かつよう,conjugation; practical use,conjugation; practical use,活用；变形；有效利用,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,注目,ちゅうもく,"notice, attention, observation","notice, attention, observation",关注；注目,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,活用,かつよう,conjugation; practical use,conjugation; practical use,活用；变形；有效利用,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,流す,ながす,"to drain, to float, to shed (e.g., blood, tears)","to drain, to float, to shed (e.g., blood, tears)",使流动；冲走；流下,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,流れる,ながれる,"to flow, to be washed away","to flow, to be washed away",流动；流走,,动词,动词,一段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,流行る,はやる,"to be popular, to come into fashion","to be popular, to come into fashion",流行；受欢迎,,动词,动词,五段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1837,11 +1838,11 @@ N3,N3,N3,煮る,にる,"to boil, to cook","to boil, to cook",煮沸；做饭,,�
 N3,N3,N3,燃える,もえる,to burn,to burn,烧掉,,动词,动词,一段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,燃やす,もやす,to burn,to burn,烧掉,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,片付く,かたづく,"to put in order, to solve","to put in order, to solve",整理；解决,,动词,动词,五段动词,动作动词,出入放置,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,片付け,かたづけ,"tidying up, finishing","tidying up, finishing",整理,,名词,名词,,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,片付け,かたづけ,"tidying up, finishing","tidying up, finishing",整理,,する名词,する名词,する名词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,狂う,くるう,"to go mad, to get out of order","to go mad, to get out of order",发疯；出故障,,动词,动词,五段动词,动作动词,自然变化,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,現す,あらわす,"to show, to appear, to reveal","to show, to appear, to reveal",显露；表现；揭示,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,現れる,あらわれる,"to appear (v.i.), to become visible; to express","to appear (v.i.), to become visible; to express",出现；显现,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,理解,りかい,"understanding, comprehension","understanding, comprehension",理解；理解力,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,理解,りかい,"understanding, comprehension","understanding, comprehension",理解；理解力,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,生える,はえる,"to grow, to spring up; to cut (teeth)","to grow, to spring up; to cut (teeth)",生长；长出,,动词,动词,一段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,生じる,しょうじる,"to occur, to arise, to be generated","to occur, to arise, to be generated",发生；产生,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,生やす,はやす,"to grow, to cultivate, to wear beard","to grow, to cultivate, to wear beard",成长；培养；留胡子,,动词,动词,五段动词,动作动词,穿戴生活,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1854,14 +1855,14 @@ N3,N3,N3,異なる,ことなる,"to differ, to vary","to differ, to vary",不同
 N3,N3,N3,畳む,たたむ,to fold (clothes),to fold (clothes),折叠,,动词,动词,五段动词,动作动词,加工整理,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,疑う,うたがう,"to doubt, to distrust","to doubt, to distrust",怀疑；不信任,,动词,动词,五段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,省く,はぶく,"to omit, to eliminate","to omit, to eliminate",省略；省去,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,省略,しょうりゃく,"omission, abbreviation, abridgment","omission, abbreviation, abridgment",省略；删节,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,真似,まね,"mimicry, imitation, behavior","mimicry, imitation, behavior",模仿；行为,,名词,名词,,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,省略,しょうりゃく,"omission, abbreviation, abridgment","omission, abbreviation, abridgment",省略；删节,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,真似,まね,"mimicry, imitation, behavior","mimicry, imitation, behavior",模仿；行为,,する名词,する名词,する名词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,眺める,ながめる,"to view, to gaze at","to view, to gaze at",眺望；凝视,,动词,动词,一段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,着ける,つける,"to put on, to wear; to draw up","to put on, to wear; to draw up",穿上；穿；制定,,动词,动词,一段动词,动作动词,穿戴生活,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,破る,やぶる,to tear; to violate; to defeat,to tear; to violate; to defeat,撕破；违反；打败,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,破れる,やぶれる,"to get torn, to wear out","to get torn, to wear out",破；撕裂；磨损,,动词,动词,一段动词,动作动词,穿戴生活,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,確かめる,たしかめる,"to ascertain, to make sure","to ascertain, to make sure",确认；查明,,动词,动词,一段动词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,確認,かくにん,"affirmation, confirmation","affirmation, confirmation",确认,听力顺序动作；先に確認して常标记第一步,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,確認,かくにん,"affirmation, confirmation","affirmation, confirmation",确认,听力顺序动作；先に確認して常标记第一步,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,示す,しめす,"to show, to indicate","to show, to indicate",表示；出示,,动词,动词,五段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,祝う,いわう,"to congratulate, to celebrate","to congratulate, to celebrate",祝贺；庆祝,,动词,动词,五段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,稼ぐ,かせぐ,"to earn income, to labor","to earn income, to labor",赚钱；挣,,动词,动词,五段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1869,16 +1870,16 @@ N3,N3,N3,積む,つむ,"to pile up, to stack","to pile up, to stack",堆积起�
 N3,N3,N3,積もる,つもる,to pile up,to pile up,堆积起来,,动词,动词,五段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,突く,つく,"to thrust, to strike; to poke","to thrust, to strike; to poke",戳；突刺；顶,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,立ち上がる,たちあがる,to stand up,to stand up,站起来,,动词,动词,五段动词,动作动词,身体动作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,節約,せつやく,"economizing, saving","economizing, saving",节约；储蓄,,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,節約,せつやく,"economizing, saving","economizing, saving",节约；储蓄,,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,築く,きずく,"to build, to establish","to build, to establish",建造；建立,,动词,动词,五段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,精算,せいさん,"exact calculation, adjustment","exact calculation, adjustment",结算；清算；精算,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,精算,せいさん,"exact calculation, adjustment","exact calculation, adjustment",结算；清算；精算,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,納める,おさめる,"to store to pay, to supply","to store to pay, to supply",缴纳；收纳；结束,,动词,动词,一段动词,动作动词,规则责任,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,終える,おえる,to finish,to finish,完成,,动词,动词,一段动词,动作动词,变化开始结束,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,組む,くむ,to put together,to put together,放在一起,,动词,动词,五段动词,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,経る,へる,"to pass, to elapse, to experience","to pass, to elapse, to experience",经过；经历,,动词,动词,一段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,結ぶ,むすぶ,"to tie, to bind, to link","to tie, to bind, to link",打结；绑定；链接,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,継ぐ,つぐ,to succeed (someone in a business or inheritance,to succeed (someone in a business or inheritance,继承；接替,,动词,动词,五段动词,动作动词,协作参加,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,維持,いじ,"maintenance, preservation","maintenance, preservation",维护；保存,,名词,名词,,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,維持,いじ,"maintenance, preservation","maintenance, preservation",维护；保存,,する名词,する名词,する名词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,綴じる,とじる,"to bind, to file","to bind, to file",装订；订上,,动词,动词,一段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,繋がる,つながる,"to be connected to, to be related to","to be connected to, to be related to",连接；有关联,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,繋ぐ,つなぐ,"to tie, to fasten, to connect","to tie, to fasten, to connect",打结；紧固；连接,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1887,7 +1888,7 @@ N3,N3,N3,織る,おる,to weave,to weave,编织,,动词,动词,五段动词,动�
 N3,N3,N3,繰り返す,くりかえす,"to repeat, to do something over again","to repeat, to do something over again",重复；重新做某事,,动词,动词,五段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,罰する,ばっする,"to punish, to penalize","to punish, to penalize",惩罚,,动词,动词,する动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,罹る,かかる,to suffer from,to suffer from,患病；遭遇,,动词,动词,五段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,考慮,こうりょ,"consideration, taking into account","consideration, taking into account",考虑；考虑到,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,考慮,こうりょ,"consideration, taking into account","consideration, taking into account",考虑；考虑到,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,育つ,そだつ,"to be brought up, to grow (up)","to be brought up, to grow (up)",成长；长大,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,腐る,くさる,"to rot, to go bad","to rot, to go bad",腐烂；变坏,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,臨む,のぞむ,"to look out on, to face, to attend (function)","to look out on, to face, to attend (function)",面对；参加；临近,,动词,动词,五段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1904,27 +1905,27 @@ N3,N3,N3,裂く,さく,"to tear, to split","to tear, to split",撕裂；分裂,,
 N3,N3,N3,裂ける,さける,"to split, to tear, to burst","to split, to tear, to burst",分裂；撕裂；爆裂,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,裏切る,うらぎる,"to betray, to turn traitor","to betray, to turn traitor",背叛,,动词,动词,一段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,覆う,おおう,"to cover, to hide, to conceal","to cover, to hide, to conceal",覆盖；隐藏,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,見当,けんとう,"estimate, guess","estimate, guess",估计；大致方向,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,見当,けんとう,"estimate, guess","estimate, guess",估计；大致方向,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,見掛ける,みかける,"to (happen to see), to notice, to catch sight of","to (happen to see), to notice, to catch sight of",看见；偶然看到,,动词,动词,一段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,覗く,のぞく,"to peek in, to look in","to peek in, to look in",偷看；看看,,动词,动词,五段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,覚ます,さます,to awaken,to awaken,唤醒,,动词,动词,五段动词,动作动词,感知认知,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,覚める,さめる,"to wake, to wake up","to wake, to wake up",醒来,,动词,动词,一段动词,动作动词,感知认知,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,観察,かんさつ,"observation, survey","observation, survey",观察；调查,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,観察,かんさつ,"observation, survey","observation, survey",观察；调查,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,解く,とく,"to unfasten; answer, solve","to unfasten; answer, solve",解开；解答；解决,,动词,动词,五段动词,动作动词,应对解决,学校/考试/学习,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,解ける,とける,"to come untied, to come apart","to come untied, to come apart",解开；分开,,动词,动词,一段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,解決,かいけつ,"settlement, solution, resolution","settlement, solution, resolution",解决,,名词,名词,,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,解釈,かいしゃく,"explanation, interpretation","explanation, interpretation",解释；理解,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,解決,かいけつ,"settlement, solution, resolution","settlement, solution, resolution",解决,,する名词,する名词,する名词,动作动词,应对解决,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,解釈,かいしゃく,"explanation, interpretation","explanation, interpretation",解释；理解,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,触れる,ふれる,"to touch, to feel, to violate","to touch, to feel, to violate",触摸；接触；涉及,,动词,动词,一段动词,动作动词,手部操作,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,計る,はかる,"to measure, to weigh, to survey","to measure, to weigh, to survey",计量；估计；安排,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,計算,けいさん,"calculation, reckoning","calculation, reckoning",计算；算账,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,計算,けいさん,"calculation, reckoning","calculation, reckoning",计算；算账,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,討つ,うつ,"to attack, to avenge","to attack, to avenge",攻击；报仇,,动词,动词,五段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,記入,きにゅう,"entry, filling in of forms","entry, filling in of forms",填写；写入,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,記念,きねん,"commemoration, memory","commemoration, memory",纪念,,名词,名词,,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,記入,きにゅう,"entry, filling in of forms","entry, filling in of forms",填写；写入,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,記念,きねん,"commemoration, memory","commemoration, memory",纪念,,する名词,する名词,する名词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,許す,ゆるす,"to permit, to allow, to approve","to permit, to allow, to approve",允许；批准,,动词,动词,五段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,訳す,やくす,to translate,to translate,翻译,,动词,动词,五段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,訴える,うったえる,"to complain, to appeal, to sue (a person)","to complain, to appeal, to sue (a person)",诉说；控告；呼吁,,动词,动词,一段动词,动作动词,规则责任,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,診る,みる,to examine (a patient),to examine (a patient),检查,,动词,动词,一段动词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,証明,しょうめい,"proof, verification","proof, verification",证明；验证,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,証明,しょうめい,"proof, verification","proof, verification",证明；验证,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,試す,ためす,"to attempt, to test","to attempt, to test",尝试；考试,,动词,动词,五段动词,动作动词,应对解决,学校/考试/学习,考试,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,詰める,つめる,"to pack, to shorten, to work out (details)","to pack, to shorten, to work out (details)",塞进；装满；缩短；敲定细节,,动词,动词,一段动词,动作动词,制作工作,公司/职场/敬语,工作业务,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,話し合う,はなしあう,"to discuss, to talk together","to discuss, to talk together",讨论；一起说话,,动词,动词,五段动词,动作动词,说话交流,人际沟通/情绪/态度,交流,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1932,13 +1933,13 @@ N3,N3,N3,認める,みとめる,"to recognize, to notice; to approve","to recogn
 N3,N3,N3,誘う,さそう,"to invite (someone to do something with you); to tempt, to lure","to invite (someone to do something with you); to tempt, to lure",邀请；诱惑；引诱,,动词,动词,五段动词,动作动词,协作参加,人际沟通/情绪/态度,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,語る,かたる,"to talk, to tell, to recite","to talk, to tell, to recite",讲述；谈论,,动词,动词,五段动词,动作动词,说话交流,人际沟通/情绪/态度,交流,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,説く,とく,"to explain, to advocate","to explain, to advocate",说明；劝说,,动词,动词,五段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,調査,ちょうさ,survey; investigation,survey; investigation,调查,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,調査,ちょうさ,survey; investigation,survey; investigation,调查,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,論じる,ろんじる,"to argue, to discuss","to argue, to discuss",论述；讨论,,动词,动词,一段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,諦める,あきらめる,"to give up, to abandon","to give up, to abandon",放弃,,动词,动词,一段动词,动作动词,给予取得,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,諮る,はかる,"to consult with, to confer","to consult with, to confer",咨询；商议,,动词,动词,五段动词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,譲る,ゆずる,"to turn over, to assign, to hand over","to turn over, to assign, to hand over",让给；转让；让步,,动词,动词,五段动词,动作动词,给予取得,医院/身体/生活,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,負う,おう,"to bear, to owe","to bear, to owe",背负；承担；欠,,动词,动词,五段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,貢献,こうけん,"contribution, services","contribution, services",贡献,,名词,名词,,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,貢献,こうけん,"contribution, services","contribution, services",贡献,,する名词,する名词,する名词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,責める,せめる,"to condemn, to blame, to criticize","to condemn, to blame, to criticize",责备；责难,,动词,动词,一段动词,动作动词,规则责任,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,賭ける,かける,"to bet, to risk, to gamble","to bet, to risk, to gamble",打赌；冒险,,动词,动词,一段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,贈る,おくる,"to present, to give to, to award to","to present, to give to, to award to",赠送；颁发,,动词,动词,五段动词,动作动词,给予取得,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1953,7 +1954,7 @@ N3,N3,N3,載せる,のせる,to place on (something); to publish,to place on (so
 N3,N3,N3,載る,のる,"to appear (in print), to be recorded","to appear (in print), to be recorded",登载；刊登；被记录,,动词,动词,五段动词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,輝く,かがやく,"to shine, to glitter, to sparkle","to shine, to glitter, to sparkle",闪耀；闪闪发光,,动词,动词,五段动词,动作动词,自然物理变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,辞める,やめる,to retire,to retire,退休,,动词,动词,一段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,辞退,じたい,refusal,refusal,谢绝；辞退,,名词,名词,,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,辞退,じたい,refusal,refusal,谢绝；辞退,,する名词,する名词,する名词,动作动词,协作参加,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,述べる,のべる,"to state, to express, to mention","to state, to express, to mention",陈述；表达；提及,,动词,动词,一段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,迷う,まよう,"to be puzzled, to be perplexed, to lose one's way","to be puzzled, to be perplexed, to lose one's way",感到困惑；迷失方向,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,追い付く,おいつく,"to overtake, to catch up (with)","to overtake, to catch up (with)",追上；赶上,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1963,21 +1964,21 @@ N3,N3,N3,逆らう,さからう,"to go against, to oppose, to disobey","to go ag
 N3,N3,N3,通じる,つうじる,"to run to, to lead to, to communicate","to run to, to lead to, to communicate",通往；相通；沟通,,动词,动词,一段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,通す,とおす,"to let pass, to overlook, to continue","to let pass, to overlook, to continue",使通过；贯通；坚持到底,,动词,动词,五段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,通り過ぎる,とおりすぎる,"to pass, to pass through","to pass, to pass through",通过,,动词,动词,一段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,連想,れんそう,"association (of ideas), suggestion","association (of ideas), suggestion",联想,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,連想,れんそう,"association (of ideas), suggestion","association (of ideas), suggestion",联想,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,進める,すすめる,"to advance, to promote, to hasten","to advance, to promote, to hasten",推进；促进；前进,,动词,动词,一段动词,动作动词,移动到达,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,過ごす,すごす,"to pass, to spend (time)","to pass, to spend (time)",度过；花费时间,,动词,动词,五段动词,动作动词,生活动作,交通/时间/数字,时间,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,達する,たっする,"to reach, to get to","to reach, to get to",达到；到达,,动词,动词,する动词,动作动词,给予取得,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,適する,てきする,"to fit, to suit","to fit, to suit",适合,,动词,动词,する动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,適用,てきよう,applying,applying,适用；应用,,名词,名词,,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,適用,てきよう,applying,applying,适用；应用,,する名词,する名词,する名词,动作动词,制作工作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,遭う,あう,"to meet, to encounter (undesirable nuance)","to meet, to encounter (undesirable nuance)",见面；遇到,,动词,动词,五段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,選択,せんたく,"selection, choice","selection, choice",选择,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,選考,せんこう,"selection, screening","selection, screening",选择；筛选,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,選択,せんたく,"selection, choice","selection, choice",选择,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,選考,せんこう,"selection, screening","selection, screening",选择；筛选,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,避ける,さける,"to avoid (physical contact); to ward off, to avert","to avoid (physical contact); to ward off, to avert",避免；避开,,动词,动词,一段动词,动作动词,应对解决,公司/职场/敬语,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,酌む,くむ,to serve sake,to serve sake,斟酒,,动词,动词,五段动词,动作动词,手部操作,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,酔う,よう,to get drunk,to get drunk,喝醉,,动词,动词,五段动词,动作动词,给予取得,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,重なる,かさなる,"to be piled up, lie on top of one another","to be piled up, lie on top of one another",重叠；重复；堆叠,,动词,动词,五段动词,动作动词,状态持续变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,重ねる,かさねる,"to pile up, to put something on another, to heap up","to pile up, to put something on another, to heap up",重叠；重复；堆放,,动词,动词,一段动词,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,重視,じゅうし,"importance, stress","importance, stress",重视,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,重視,じゅうし,"importance, stress","importance, stress",重视,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,量る,はかる,"to measure, to weigh, to survey","to measure, to weigh, to survey",称量；估量,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,閉じる,とじる,"to close (e.g., book, eyes), to shut","to close (e.g., book, eyes), to shut",关闭,,动词,动词,一段动词,动作动词,出入放置,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,関する,かんする,"to concern, to be related","to concern, to be related",关于；有关,,动词,动词,する动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -1987,7 +1988,7 @@ N3,N3,N3,限る,かぎる,"to restrict, to limit, to confine","to restrict, to l
 N3,N3,N3,除く,のぞく,"to remove, to exclude, to except","to remove, to exclude, to except",除去；排除；除外,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,隠す,かくす,"to hide, to conceal","to hide, to conceal",隐藏,,动词,动词,五段动词,动作动词,加工整理,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,隠れる,かくれる,"to hide, to be hidden","to hide, to be hidden",隐藏；躲藏,,动词,动词,一段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,集中,しゅうちゅう,"concentration, focusing the mind","concentration, focusing the mind",集中；专注,,名词,名词,,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
+N3,N3,N3,集中,しゅうちゅう,"concentration, focusing the mind","concentration, focusing the mind",集中；专注,,する名词,する名词,する名词,动作动词,感知认知,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,雇う,やとう,"to employ, to hire","to employ, to hire",雇用,,动词,动词,五段动词,动作动词,社会行为,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,離す,はなす,"to part, to separate","to part, to separate",分开,,动词,动词,五段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,離れる,はなれる,"(something, someone) separates; parts from; to be apart","(something, someone) separates; parts from; to be apart",离开；分离；相隔,,动词,动词,一段动词,动作动词,损坏消失,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
@@ -2008,7 +2009,6 @@ N3,N3,N3,高まる,たかまる,to rise; to grow; to mount (v.i.),to rise; to gr
 N3,N3,N3,高める,たかめる,"to raise, to lift, to boost","to raise, to lift, to boost",提高；增强,,动词,动词,一段动词,动作动词,状态持续变化,购物/餐厅/服务,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,鳴らす,ならす,"to ring, to sound","to ring, to sound",鸣响；发出声音,,动词,动词,五段动词,动作动词,自然变化,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,黙る,だまる,to be silent,to be silent,沉默,,动词,动词,五段动词,动作动词,说话交流,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
-N3,N3,N3,克服,こくふく,"conquest, overcome","conquest, overcome",克服；战胜,,名词,名词,,动作动词,应对解决,购物/餐厅/服务,核心词,4,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,アンケート,アンケート,"questionnaire (FRE: enquete), survey","questionnaire (FRE: enquete), survey",问卷调查；调查,,名词,名词,,学校/考试/公司/职场/服务,会议业务,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,キャプテン,キャプテン,captain,captain,队长,,名词,名词,,学校/考试/公司/职场/服务,职业身份,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes
 N3,N3,N3,コーチ,コーチ,coach,coach,教练,,名词,名词,,学校/考试/公司/职场/服务,职业身份,阅读抽象词,核心词,3,open-anki-jlpt-decks:n3.csv,open-anki-jlpt-decks:n3.csv,,,machine,,yes

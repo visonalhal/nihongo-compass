@@ -46,6 +46,7 @@
 | 13 | 已完成 | [13-full-quality-audit.md](13-full-quality-audit.md) checklist 全部完成 |
 | 14 | 已完成 | [14-stabilization.md](14-stabilization.md) checklist 全部完成 |
 | 15 | 已完成 | [15-post-release-quality-sweeps.md](15-post-release-quality-sweeps.md) checklist 全部完成 |
+| 16 | 已完成 | [16-action-verb-pos-sweep.md](16-action-verb-pos-sweep.md) checklist 全部完成 |
 
 ## 全局规则
 

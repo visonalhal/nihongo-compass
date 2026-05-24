@@ -1,6 +1,7 @@
 import unittest
 
 from scripts.vocab.audit import (
+    audit_classification,
     audit_source_votes,
     audit_taxonomy_group_sizes,
     expectation_failures,
@@ -48,6 +49,20 @@ class VocabAuditFastTest(unittest.TestCase):
         audit_taxonomy_group_sizes(entries, issues)
 
         self.assertTrue(any("动作动词 / 手部操作 has 101 entries" in issue for issue in issues["classification"]))
+
+    def test_action_domain_rejects_plain_nouns(self):
+        entry = {
+            "expression": "確認",
+            "reading": "かくにん",
+            "study_domain": "动作动词",
+            "semantic_group": "感知认知",
+            "pos_guess": "名词",
+        }
+        issues = new_audit_issues()
+
+        audit_classification(entry, issues)
+
+        self.assertTrue(any("plain 名词 inside 动作动词" in issue for issue in issues["classification"]))
 
 
 if __name__ == "__main__":

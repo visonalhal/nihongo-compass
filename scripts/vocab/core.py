@@ -5636,6 +5636,8 @@ def guess_pos(expression: str, reading: str, meaning: str) -> str:
         return "表达"
     if surface in FORCED_VERB_EXPRESSIONS:
         return "动词"
+    if surface in ACTION_EXPRESSION_NOUNS:
+        return "する名词"
     if surface in FORCED_ADVERB_EXPRESSIONS:
         return "副词"
     if surface in NA_ADJECTIVES or "na-adjective" in lower or "na adjective" in lower:
@@ -7544,7 +7546,7 @@ def priority_for(level: str, scene: str, pos: str) -> str:
     base = LEVEL_RANK[level]
     if level == "N5":
         return "1"
-    if pos in {"动词", "形容词", "副词"}:
+    if pos in {"动词", "する名词", "形容词", "副词"}:
         return str(max(1, base))
     if scene in {"阅读抽象词", "交通/时间/数字"}:
         return str(base)
@@ -9404,6 +9406,9 @@ def audit_classification(entry: Mapping[str, str], issues: Dict[str, List[str]])
     reading = reading_head(entry.get("reading", ""))
     domain = entry.get("study_domain", "")
     group = entry.get("semantic_group", "")
+    pos = entry.get("pos_guess", "")
+    if domain == "动作动词" and pos not in {"动词", "する名词"}:
+        issues["classification"].append(f"{entry_id(entry)} is plain {pos or '-'} inside 动作动词")
     if surface in HUMAN_ABSTRACT_EXPRESSIONS and group == "称呼人物":
         issues["classification"].append(f"{entry_id(entry)} is abstract/person-root vocabulary, not 称呼人物")
     if surface == "人形" and (domain != "自然/动物/天气/物品" or group != "物品工具"):
