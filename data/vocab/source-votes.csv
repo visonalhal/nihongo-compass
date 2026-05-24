@@ -1,0 +1,11 @@
+expression,reading,source,source_level,source_kind,confidence,note
+居る,いる,open-anki-jlpt-decks,C,jlpt_candidate,0.55,候选等级来自开源词表；不是官方词表
+居る,いる,manual-meanings,B,dict_fact,0.80,人工确认存在动词；待自动接入JMdict
+散る,ちる,open-anki-jlpt-decks,C,jlpt_candidate,0.55,候选等级来自开源词表；不是官方词表
+散る,ちる,manual-meanings,B,dict_fact,0.80,人工确认散落凋谢义和五段活用；待自动接入JMdict
+映る,うつる,open-anki-jlpt-decks,C,jlpt_candidate,0.55,候选等级来自开源词表；不是官方词表
+映る,うつる,manual-meanings,B,dict_fact,0.80,人工确认自动态释义；待自动接入JMdict
+沿う,そう,open-anki-jlpt-decks,C,jlpt_candidate,0.55,候选等级来自开源词表；不是官方词表
+沿う,そう,manual-meanings,B,dict_fact,0.80,人工确认沿着和遵循义；待自动接入JMdict
+検査,けんさ,open-anki-jlpt-decks,C,jlpt_candidate,0.55,候选等级来自开源词表；不是官方词表
+検査,けんさ,manual-meanings,B,dict_fact,0.80,人工确认检查考试义和考试作业场景；待自动接入JMdict

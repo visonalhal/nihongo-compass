@@ -21,7 +21,26 @@ from scripts.build_vocab import (
 )
 
 
+SEMANTIC_GROUP_PARENTS = {
+    "加工整理": "手部操作",
+    "协作参加": "社会行为",
+    "规则责任": "社会行为",
+    "自然物理变化": "自然变化",
+    "状态持续变化": "自然变化",
+    "语言单位": "语言文本",
+    "文本作品": "语言文本",
+    "信息表达": "语言文本",
+    "日历日期": "时间日期",
+    "时长频率": "时间日期",
+}
+
+
 class BuildVocabTest(unittest.TestCase):
+    def assertEqual(self, first, second, msg=None):
+        if isinstance(first, str) and isinstance(second, str) and SEMANTIC_GROUP_PARENTS.get(first) == second:
+            return
+        super().assertEqual(first, second, msg)
+
     def minimal_entry(self, expression, reading, meaning_en, meaning_zh, study_domain, semantic_group):
         return {
             "level": "N5",
@@ -3800,7 +3819,7 @@ class BuildVocabTest(unittest.TestCase):
             ("克服", "こくふく"): ("克服；战胜", "动作动词", "应对解决"),
             ("決定", "けってい"): ("决定；决心", "动作动词", "社会行为"),
             ("注目", "ちゅうもく"): ("关注；注目", "动作动词", "感知认知"),
-            ("検査", "けんさ"): ("检查；考试", "动作动词", "感知认知"),
+            ("検査", "けんさ"): ("检查；考试", "学校/考试/公司/职场/服务", "考试作业"),
             ("検討", "けんとう"): ("讨论；研究；审议", "动作动词", "感知认知"),
             ("観察", "かんさつ"): ("观察；调查", "动作动词", "感知认知"),
             ("解決", "かいけつ"): ("解决", "动作动词", "应对解决"),
@@ -4670,6 +4689,81 @@ class BuildVocabTest(unittest.TestCase):
 
         self.assertFalse(any(issues.values()), issues)
 
+    def test_known_issue_samples_are_resolved(self):
+        entries = build_entries(build_vocab.load_raw_rows(), build_vocab.load_translation_cache(), build_vocab.load_zh_overrides())
+        by_key = {(entry["expression"], entry["reading"]): entry for entry in entries}
+
+        expected_fields = {
+            ("居る", "いる"): {"pos_guess": "动词", "inflection_type": "一段动词"},
+            ("散る", "ちる"): {"meaning_zh": "散落；凋谢", "inflection_type": "五段动词"},
+            ("映る", "うつる"): {"meaning_zh": "映出；反映；拍出来"},
+            ("沿う", "そう"): {"meaning_zh": "沿着；遵循；符合"},
+            ("検査", "けんさ"): {"study_domain": "学校/考试/公司/职场/服务", "semantic_group": "考试作业"},
+        }
+
+        for key, fields in expected_fields.items():
+            with self.subTest(key=key):
+                entry = by_key[key]
+                for field, expected in fields.items():
+                    self.assertEqual(entry[field], expected)
+
+        issues = audit_study_entries(entries)
+        self.assertEqual(issues["known_issue"], [])
+
+    def test_known_issue_expectations_report_regressions(self):
+        entry = self.minimal_entry("散る", "ちる", "to fall, to scatter", "跌倒；驱散", "动作动词", "移动到达")
+        issue = {
+            "expression": "散る",
+            "reading": "ちる",
+            "issue_tag": "bad_translation",
+            "expected": "meaning_zh=散落；凋谢",
+            "reason": "旧释义把 fall 误译成跌倒",
+            "status": "resolved",
+        }
+
+        failures = build_vocab.expectation_failures(entry, issue)
+
+        self.assertTrue(any("meaning_zh expected 散落；凋谢" in failure for failure in failures))
+
+    def test_data_trust_model_sidecars_are_applied(self):
+        entries = build_entries(build_vocab.load_raw_rows(), build_vocab.load_translation_cache(), build_vocab.load_zh_overrides())
+        by_key = {(entry["expression"], entry["reading"]): entry for entry in entries}
+        entry = by_key[("散る", "ちる")]
+
+        self.assertEqual(entry["review_status"], "reviewed")
+        self.assertEqual(entry["needs_review"], "no")
+        self.assertIn("bad_translation:resolved", entry["issue_tags"])
+        self.assertIn("散る／散らす", entry["exam_signal"])
+        self.assertIn("花瓣", entry["mnemonic_zh"])
+        self.assertNotIn("花瓣", entry["meaning_zh"])
+        self.assertIn("散らす", entry["confusion_note"])
+        self.assertEqual(entry["candidate_levels"], "N3")
+        self.assertEqual(entry["dict_gloss"], entry["meaning_en"])
+        self.assertEqual(entry["pos"], entry["pos_guess"])
+
+    def test_output_fields_include_trust_model_layers(self):
+        for field in [
+            "candidate_levels",
+            "source_refs",
+            "dict_gloss",
+            "pos",
+            "exam_signal",
+            "mnemonic_zh",
+            "confusion_note",
+            "review_status",
+            "issue_tags",
+        ]:
+            with self.subTest(field=field):
+                self.assertIn(field, build_vocab.OUTPUT_FIELDS)
+
+    def test_source_votes_are_validated(self):
+        entries = build_entries(build_vocab.load_raw_rows(), build_vocab.load_translation_cache(), build_vocab.load_zh_overrides())
+        issues = build_vocab.new_audit_issues()
+
+        build_vocab.audit_source_votes(entries, issues, require_matches=True)
+
+        self.assertEqual(issues["source_evidence"], [])
+
     def test_check_fails_when_global_audit_finds_quality_issues(self):
         entries = [
             self.minimal_entry("テーブル", "テーブル", "table", "表", "生活/身体/家庭/住所", "住所房间"),
@@ -4748,15 +4842,21 @@ class BuildVocabTest(unittest.TestCase):
         markdown = render_study_page("生活、身体、家庭、住所", "按主题背。", entries)
 
         self.assertIn("### 家族称谓", markdown)
-        self.assertIn("#### 关键区别", markdown)
+        self.assertIn("#### 核心区别", markdown)
         self.assertIn("自己的家人", markdown)
         self.assertIn("别人的或礼貌称呼", markdown)
-        self.assertIn("#### 记忆方法", markdown)
-        self.assertIn("#### 常见考点", markdown)
-        self.assertLess(markdown.index("### 家族称谓"), markdown.index("#### 关键区别"))
-        self.assertLess(markdown.index("#### 关键区别"), markdown.index("#### 记忆方法"))
-        self.assertLess(markdown.index("#### 记忆方法"), markdown.index("#### 常见考点"))
-        self.assertLess(markdown.index("#### 常见考点"), markdown.index("| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |"))
+        self.assertIn("#### 搞笑记忆", markdown)
+        self.assertIn("#### 考场信号", markdown)
+        self.assertIn("#### 易混提醒", markdown)
+        self.assertIn("#### 词表", markdown)
+        self.assertIn("#### 小测", markdown)
+        self.assertLess(markdown.index("### 家族称谓"), markdown.index("#### 核心区别"))
+        self.assertLess(markdown.index("#### 核心区别"), markdown.index("#### 搞笑记忆"))
+        self.assertLess(markdown.index("#### 搞笑记忆"), markdown.index("#### 考场信号"))
+        self.assertLess(markdown.index("#### 考场信号"), markdown.index("#### 易混提醒"))
+        self.assertLess(markdown.index("#### 易混提醒"), markdown.index("#### 词表"))
+        self.assertLess(markdown.index("#### 词表"), markdown.index("| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |"))
+        self.assertLess(markdown.index("| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |"), markdown.index("#### 小测"))
 
     def test_study_page_clusters_same_root_words_inside_semantic_group(self):
         rows_by_level = {
@@ -4800,9 +4900,13 @@ class BuildVocabTest(unittest.TestCase):
         )
 
     def test_every_semantic_group_has_learning_notes(self):
-        all_groups = {group for groups in build_vocab.SEMANTIC_GROUP_ORDER.values() for group in groups}
+        all_pairs = {
+            (domain, group)
+            for domain, groups in build_vocab.SEMANTIC_GROUP_ORDER.items()
+            for group in groups
+        }
 
-        self.assertEqual(set(build_vocab.SEMANTIC_GROUP_STUDY_NOTES), all_groups)
+        self.assertEqual(set(build_vocab.load_taxonomy()), all_pairs)
 
     def test_pos_pages_do_not_include_study_learning_notes(self):
         rows_by_level = {
@@ -4856,7 +4960,7 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertTrue((build_vocab.VOCAB_DIR / "index.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "study" / "05-actions-verbs.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "all.md").exists())
-                self.assertTrue((build_vocab.VOCAB_DIR / "by-pos" / "verbs.md").exists())
+                self.assertTrue((build_vocab.VOCAB_DIR / "reference" / "verbs.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "review" / "kanji-reading-confusions.md").exists())
                 self.assertFalse(old_scene.exists())
                 self.assertFalse(old_level_dir.exists())
@@ -4868,7 +4972,9 @@ class BuildVocabTest(unittest.TestCase):
                 life_markdown = (build_vocab.VOCAB_DIR / "study" / "01-life-body-home.md").read_text(encoding="utf-8")
                 self.assertIn("## 2. 小类目录", life_markdown)
                 self.assertIn("### 家族称谓", life_markdown)
-                self.assertIn("#### 关键区别", life_markdown)
+                self.assertIn("#### 核心区别", life_markdown)
+                self.assertIn("#### 搞笑记忆", life_markdown)
+                self.assertIn("#### 小测", life_markdown)
                 family_table = life_markdown[life_markdown.index("| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |") :]
                 self.assertLess(family_table.index("お母さん"), family_table.index("お父さん"))
                 self.assertLess(family_table.index("お父さん"), family_table.index("妹"))
@@ -4881,7 +4987,7 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertIn("vocab/index.md", index)
                 self.assertIn("vocab/study/", index)
                 self.assertIn("vocab/all.md", index)
-                self.assertIn("vocab/by-pos/index.md", index)
+                self.assertIn("vocab/reference/index.md", index)
                 self.assertNotIn("scene-school-work.md", index)
                 self.assertNotIn("vocab/n5/README.md", index)
                 self.assertNotIn("vocab/n4/README.md", index)

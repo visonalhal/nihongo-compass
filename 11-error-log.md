@@ -4,7 +4,7 @@
 
 每次测试后，只记录做错的题。不要把全套题搬进来，错题本的价值是暴露重复错误。
 
-每道错题必须写清楚 5 件事：
+每道错题必须写清楚 7 件事：
 
 | 字段 | 说明 |
 |---|---|
@@ -13,20 +13,41 @@
 | 题目 | 原题核心句 |
 | 你的答案 / 正确答案 | 只写关键选项 |
 | 错误类型 | 必须归类，不允许只写“粗心” |
+| 下一步动作 | 回看哪一页、查哪个词、补哪个专项 |
+| 是否修数据 | 只有词义、读音、分类或生成错误才写入数据侧 |
 
 ## 2. 错误类型代码
 
-| 类型 | 含义 | 优先回看 |
-|---|---|---|
-| `FORM` | 动词变形错误 | `03-verbs.md` |
-| `CONN` | 语法接续错误 | `05-grammar-patterns.md` |
-| `COND` | 条件表达错误：たら/なら/と/ば | `05-grammar-06-condition-concession.md` |
-| `GIVE-RECEIVE` | 授受表达：てあげる/てくれる/てもらう | `05-grammar-01-foundation.md` |
-| `TIME-ASPECT` | 时态、ところ、ばかり、ことがある | `05-grammar-02-time.md` |
-| `CHANGE` | 变化表达：ようになる/ことになる | `05-grammar-03-change.md` |
-| `OBLIGATION` | 义务、禁止、必要表达 | `05-grammar-07-obligation-negation.md` |
+| 类型 | 含义 | 优先回看 | 下一步动作 |
+|---|---|---|---|
+| `VOCAB-MEANING` | 词义理解错，或中文释义可疑 | `06-vocab-kanji.md`、`vocab/study/index.md` | 用 `python3 scripts/vocab_query.py word 词` 查源数据；确认数据错时写 `data/vocab/manual-meanings.csv` 或 `data/vocab/known-issues.csv`。 |
+| `VOCAB-READING` | 读音、长音、促音、汉字读法错 | `vocab/review/kanji-reading-confusions.md` | 查同音/近形；必要时补 `confusion_note`。 |
+| `VOCAB-GROUP` | 词汇分类、场景或题型用途错 | `vocab/study/index.md`、`data/vocab/taxonomy.csv` | 查 `study_domain/semantic_group/exam_signal`，确认分类错再改 taxonomy 或源数据。 |
+| `GRAMMAR-CONN` | 语法接续错误 | `grammar/index.md`、`grammar/01-foundation.md` | 写出前接形式，再回对应语法小章判断卡。 |
+| `GRAMMAR-NUANCE` | 语法语感、近义句型混淆 | `grammar/index.md` | 写出“为什么不是另一个选项”，补考试陷阱。 |
+| `READING-LOGIC` | 阅读逻辑、指示词、作者态度错 | `07-reading.md`、`09-keigo-adverbs-connectors.md` | 圈接续词、指示词、态度词；重写答案定位句。 |
+| `LISTENING-TRAP` | 听力最终决定、数字修正、委婉拒绝错 | `08-listening.md` | 标出最后决定词、数字修正词、委婉拒绝词。 |
+| `FORM` | 动词变形错误 | `03-verbs.md` | 重做对应活用表，写 5 个同类词。 |
+| `COND` | 条件表达错误：たら/なら/と/ば | `grammar/06-condition-concession.md` | 回条件四兄弟判断卡。 |
+| `GIVE-RECEIVE` | 授受表达：てあげる/てくれる/てもらう | `grammar/01-foundation.md` | 先判断谁为谁做，再确认 `Vて` 接续。 |
+| `TIME-ASPECT` | 时态、ところ、ばかり、ことがある | `grammar/02-time.md` | 判断时间点、时间段、刚完成或经历。 |
+| `CHANGE` | 变化表达：ようになる/ことになる | `grammar/03-change.md` | 判断自然变化、主动努力、外部决定或自己决定。 |
+| `OBLIGATION` | 义务、禁止、必要表达 | `grammar/07-obligation-negation.md` | 判断必须、没必要、被迫、无法或保留承认。 |
 
-## 3. 当前集中问题
+## 3. 连续错 3 次规则
+
+连续错 3 次，不准继续混合刷题。立刻按类型进入专项。
+
+| 连续错误 | 停止什么 | 进入什么专项 |
+|---|---|---|
+| `VOCAB-MEANING` 连续错 3 次 | 停止背新词 | 查 `scripts/vocab_query.py`，补 `manual-meanings.csv` 或把可疑项写入 `known-issues.csv`。 |
+| `VOCAB-READING` 连续错 3 次 | 停止刷阅读 | 做 `vocab/review/kanji-reading-confusions.md`。 |
+| `GRAMMAR-CONN` 连续错 3 次 | 停止刷语法综合题 | 回 `grammar/01-foundation.md`，重做接续小测。 |
+| `GRAMMAR-NUANCE` 连续错 3 次 | 停止背新句型 | 回对应小章的考场判断卡，写近义对比。 |
+| `READING-LOGIC` 连续错 3 次 | 停止整篇硬读 | 回 `07-reading.md` 指示词、接续词、作者态度训练卡。 |
+| `LISTENING-TRAP` 连续错 3 次 | 停止泛听 | 回 `08-listening.md` 最终决定、数字修正、委婉拒绝训练卡。 |
+
+## 4. 当前集中问题
 
 截至 2026-05-19，错误高度集中在两个层面：
 
@@ -40,7 +61,7 @@
 
 结论：当前不该泛刷 N3 语法。先做 `て形家族`、`た形家族`、`ない形 + 義務`、`可能形 + ようになる` 的专项训练。
 
-## 4. 错题记录
+## 5. 错题记录
 
 ### 2026-05-19：N3 诊断测试 20 题
 
@@ -64,7 +85,36 @@
 | 13 | 雨が（　）のに、試合は行われました。 | A `降る` | C `降った` | `CONN` / `TIME-ASPECT` | 后句过去时，前项已发生，用过去普通形 |
 | 14 | この漢字は何度も（　）ことがあります。 | B `見て` | C `見た` | `TIME-ASPECT` | 经历表达是 `Vた形 + ことがある` |
 
-## 5. 复盘优先级
+## 6. 闭环演练
+
+### 6.1 词义错题
+
+| 字段 | 示例 |
+|---|---|
+| 题目 | `変更` を聞いたのに、最初の時間を選んだ。 |
+| 错误类型 | `VOCAB-MEANING` / `LISTENING-TRAP` |
+| 下一步动作 | `python3 scripts/vocab_query.py word 変更`，确认 `exam_signal` 是否提示“听力数字修正”。 |
+| 数据动作 | 如果 `exam_signal` 缺失，补 `data/vocab/review-status.csv`；如果释义错，补 `manual-meanings.csv`；如果是已知坏项，补 `known-issues.csv`。 |
+
+### 6.2 语法接续错题
+
+| 字段 | 示例 |
+|---|---|
+| 题目 | `駅に着いた（　）、電話してください。` |
+| 错误类型 | `GRAMMAR-CONN` / `COND` |
+| 下一步动作 | 回 `grammar/06-condition-concession.md`，确认请求句不用 `と`，动作完成后下一步用 `たら`。 |
+| 数据动作 | 不改数据。语法解释不清时改对应 grammar 小章。 |
+
+### 6.3 听力最终决定错题
+
+| 字段 | 示例 |
+|---|---|
+| 题目 | `午前は無理です。それなら午後にしましょう。` |
+| 错误类型 | `LISTENING-TRAP` |
+| 下一步动作 | 回 `08-listening.md` 的最终决定训练卡，标出 `それなら` 后的新安排。 |
+| 数据动作 | 如果相关场景词缺少题型信号，补 `review-status.csv` 的 `exam_signal`。 |
+
+## 7. 复盘优先级
 
 ### 第一优先级：て形家族
 
@@ -103,21 +153,23 @@
 
 失败信号：`終わる -> 終わってなければ`、`話す -> 話してようになる` 这类错误继续出现。
 
-## 6. 下次加题模板
+## 8. 下次加题模板
 
 ```md
 ### YYYY-MM-DD：测试名称
 
-| 题号 | 题目核心 | 你的答案 | 正确答案 | 错误类型 | 必须记住的规则 |
-|---:|---|---|---|---|---|
-|  |  |  |  |  |  |
+| 题号 | 题目核心 | 你的答案 | 正确答案 | 错误类型 | 下一步动作 | 是否修数据 |
+|---:|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |
 ```
 
-## 7. 本错题本 Checklist
+## 9. 本错题本 Checklist
 
 | 检查项 | 完成 |
 |---|---|
 | 每次测试后只记录错题，不记录全题 | [ ] |
 | 每道错题都归类到错误类型 | [ ] |
 | 同一类型连续错 3 次时，停止混合刷题，回到专项训练 | [ ] |
+| 词汇数据错只改 `data/vocab/**`，不手改生成页 | [ ] |
+| 语法解释不清时改 `grammar/**` 的判断卡，不只在错题本里写一句话 | [ ] |
 | 复盘时先看接续，再看中文意思 | [ ] |

@@ -19,12 +19,12 @@
 | 学习页 | 用途 |
 |---|---|
 | [词表总入口](vocab/index.md) | 从这里进入主题词表、总表、词性和专项复盘。 |
-| [主题词表](vocab/study/README.md) | 融合 N3/N4/N5 后按主题分页背。 |
+| [主题词表](vocab/study/index.md) | 融合 N3/N4/N5 后按主题分页背。 |
 | [全量总表](vocab/all.md) | 3524 词集中查阅，保留等级列。 |
-| [按词性查词](vocab/by-pos/index.md) | 全量词表按词性和活用类型查。 |
-| [动词](vocab/by-pos/verbs.md) | 五段、一段、する、来る等活用类型。 |
-| [形容词和副词](vocab/by-pos/adjectives-adverbs.md) | い形容词、な形容词、副词。 |
-| [名词和表达](vocab/by-pos/nouns-expressions.md) | 名词、表达和其他非活用词。 |
+| [按词性查词](vocab/reference/index.md) | 全量词表按词性和活用类型查。 |
+| [动词](vocab/reference/verbs.md) | 五段、一段、する、来る等活用类型。 |
+| [形容词和副词](vocab/reference/adjectives-adverbs.md) | い形容词、な形容词、副词。 |
+| [名词和表达](vocab/reference/nouns-expressions.md) | 名词、表达和其他非活用词。 |
 | [易混汉字和读音专项](vocab/review/kanji-reading-confusions.md) | 集中处理同音、多读音和近形词。 |
 
 ## 3. 主题分布
@@ -33,9 +33,9 @@
 |---|---|
 | 生活/身体/家庭/住所 | 207 |
 | 人际/沟通/情绪/态度 | 270 |
-| 学校/考试/公司/职场/服务 | 283 |
+| 学校/考试/公司/职场/服务 | 284 |
 | 时间/数字/交通/购物/餐饮 | 385 |
-| 动作动词 | 720 |
+| 动作动词 | 719 |
 | 性质/状态/形容词/副词 | 378 |
 | 阅读抽象词/因果/变化/评价/比较 | 720 |
 | 自然/动物/天气/物品 | 404 |
@@ -58,7 +58,7 @@
 | 可疑释义别硬背 | 看到 `待补中文` 时先查词典，再补进 `data/vocab/zh-overrides.csv`。 |
 | 只看等级 | N3 默认吃掉 N4/N5 地基，要按主题混合复习。 |
 | 不背搭配 | 每个错词至少补一个例句或固定搭配。 |
-| 自他动词不分 | 回到 `vocab/by-pos/verbs.md` 和 `03-verbs.md`。 |
+| 自他动词不分 | 回到 `vocab/reference/verbs.md` 和 `03-verbs.md`。 |
 | 汉字只记一个读音 | 回到 `vocab/review/kanji-reading-confusions.md` 做专项。 |
 
 ## 6. 本章 Checklist

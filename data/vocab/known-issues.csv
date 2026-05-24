@@ -1,0 +1,7 @@
+expression,reading,issue_tag,expected,reason,status
+居る,いる,pos_error,pos_guess=动词;inflection_type=一段动词,存在动词不能当名词背,resolved
+散る,ちる,bad_translation,meaning_zh=散落；凋谢;inflection_type=五段动词,旧释义把 fall 误译成跌倒且误判为一段,resolved
+映る,うつる,bad_translation,meaning_zh=映出；反映；拍出来,旧释义是机器翻译残留,resolved
+沿う,そう,bad_translation,meaning_zh=沿着；遵循；符合,旧释义把 run along 误译成一起跑,resolved
+検査,けんさ,domain_error,study_domain=学校/考试/公司/职场/服务;semantic_group=考试作业,检查和考试不是动作词主题,resolved
+vocab/study/index.md,,render_error,not_line=| 主题 | 数量 | 页面 |,主题索引曾重复旧三列表头,resolved

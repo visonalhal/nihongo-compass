@@ -8,12 +8,18 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 ## 文件
 
 - `raw/open-anki-jlpt-decks/n3.csv`、`n4.csv`、`n5.csv`：原始 CSV。
-- `zh-overrides.csv`：表达式级中文释义覆盖表，键为 `expression + reading`。
-- `jlpt-n3-n4-n5.csv`：合并、去重、分类后的本地词库。
+- `manual-meanings.csv`：人工确认的中文释义覆盖表，只放人工校对或例外修正。
+- `review-status.csv`：人工校对状态、错误标签和考试识别信号。
+- `mnemonics.csv`：记忆梗和易混说明，不进入 `meaning_zh`。
+- `known-issues.csv`：已知错误和防回归期望。
+- `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。
+- `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。
+- `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。
+- `jlpt-n3-n4-n5.csv`：合并、去重、分类、可信状态展开后的本地词库。
 - `../../vocab/index.md`：Markdown 词表总入口。
 - `../../vocab/study/`：融合 N3/N4/N5 后按主题拆分的主背诵页。
 - `../../vocab/all.md`：合并后的全量 Markdown 总表。
-- `../../vocab/by-pos/`：按词性和活用类型分组的查表页。
+- `../../vocab/reference/`：按词性和活用类型分组的查表页。
 - `../../vocab/review/`：专项复盘页。
 - Markdown 学习页只展示中文释义；英文源释义只留在 CSV 内部用于校对。
 - `python3 scripts/build_vocab.py --check` 会运行全局质量审计：释义污染、误分类、词族排序和 study 小节结构都会失败。
@@ -31,9 +37,9 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 |---|---|
 | 生活/身体/家庭/住所 | 207 |
 | 人际/沟通/情绪/态度 | 270 |
-| 学校/考试/公司/职场/服务 | 283 |
+| 学校/考试/公司/职场/服务 | 284 |
 | 时间/数字/交通/购物/餐饮 | 385 |
-| 动作动词 | 720 |
+| 动作动词 | 719 |
 | 性质/状态/形容词/副词 | 378 |
 | 阅读抽象词/因果/变化/评价/比较 | 720 |
 | 自然/动物/天气/物品 | 404 |
@@ -45,11 +51,46 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 |---|---|
 | `level` | 去重后的最低等级，N5 优先于 N4，N4 优先于 N3。 |
 | `seen_in_levels` | 原始来源里出现过的等级。 |
-| `meaning_en` | 原始英文释义。 |
-| `meaning_zh` | 中文释义；表达式级覆盖表优先，可疑项显示为 `待补中文`。 |
-| `pos_guess` | 规则推断的词性。 |
+| `candidate_levels` | 来源层字段；保留所有候选等级，当前等同 `seen_in_levels`。 |
+| `source` | 去重后采用的主来源。 |
+| `source_refs` | 来源层字段；所有命中的原始来源引用。 |
+| `meaning_en` | 兼容字段；原始英文释义。 |
+| `dict_gloss` | 词典事实层字段；原始英文释义的模型内名称。 |
+| `meaning_zh` | 中文学习层字段；只放可背的中文释义，不放记忆梗。人工覆盖优先级高于旧快照。 |
+| `exam_signal` | 中文学习层字段；考试识别信号、常见搭配或题型提醒。 |
+| `pos_guess` | 兼容字段；规则推断的词性。 |
+| `pos` | 词典事实层字段；当前等同 `pos_guess`。 |
 | `inflection_type` | 动词、形容词、副词等的细分类型。 |
 | `study_domain` | 主背诵路径使用的统一主题。 |
 | `semantic_group` | study 页面内使用的二级语义小类。 |
 | `scene` | 保留的旧场景参考字段，不再作为 Markdown 主结构。 |
-| `needs_review` | 中文释义和分类是否需要校对；当前默认 `yes`。 |
+| `mnemonic_zh` | 记忆层字段；搞笑记忆梗，只服务记忆，不替代释义。 |
+| `confusion_note` | 记忆层字段；易混、搭配、自他动词等提醒。 |
+| `review_status` | 质量层字段；`raw`、`machine`、`suspect`、`reviewed`。 |
+| `issue_tags` | 质量层字段；来自 `known-issues.csv` 或 `review-status.csv` 的错误标签。 |
+| `needs_review` | 兼容字段；由 `review_status` 派生，`reviewed` 为 `no`，其他为 `yes`。 |
+
+## 来源等级
+
+| 等级 | 来源 | 用途边界 |
+|---|---|---|
+| A | [JLPT 官方 FAQ / 样题 / 官方问题集](https://www.jlpt.jp/e/faq/) | 只证明官方材料出现过，不代表完整词表。 |
+| B | [JMdict](https://www.jmdict.org/jmdict/jmdictart.html)、[KANJIDIC2](https://www.edrdg.org/kanjidic/kanjd2index_legacy.html)、[NINJAL BCCWJ](https://clrd.ninjal.ac.jp/en/document.html) | 词典事实、汉字事实、频率优先级。BCCWJ 不判断 JLPT 等级。 |
+| C | Tanos、JLPT Sensei、Bunpro、JLPT Mastery、open-anki 派生词表 | 候选范围，只能提示可能考，不是最终事实。 |
+| D | 机器翻译、旧版全量 `zh-overrides.csv` | 只能当待校对材料。 |
+
+## 可信状态
+
+| 状态 | 含义 |
+|---|---|
+| `raw` | 只有原始来源或中文释义缺失，还不能直接背。 |
+| `machine` | 规则或机器生成的中文释义，能用但未人工确认。 |
+| `suspect` | 审计认为可疑，或仍有开放 issue。 |
+| `reviewed` | 人工确认过，可作为学习材料。 |
+
+## 字段边界
+
+- `meaning_zh` 只回答“这个词是什么意思”。
+- `mnemonic_zh` 只回答“怎么用荒唐但有效的方式记住它”。
+- `confusion_note` 记录易混词、搭配、接续和自他动词边界。
+- 新人工释义写入 `manual-meanings.csv`，不要再把 `zh-overrides.csv` 当人工主表。

@@ -1,0 +1,53 @@
+import unittest
+
+from scripts.vocab.classify import (
+    classify_inflection_type,
+    classify_semantic_group,
+    classify_study_domain,
+    guess_pos,
+    refine_semantic_group,
+)
+
+
+class VocabClassifyFastTest(unittest.TestCase):
+    def test_existence_verb_is_not_noun(self):
+        meaning = "(humble) to be (animate), to exist"
+        pos = guess_pos("居る", "いる", meaning)
+
+        self.assertEqual(pos, "动词")
+        self.assertEqual(classify_inflection_type("居る", "いる", meaning, pos), "一段动词")
+
+    def test_godan_ru_exception_for_chiru(self):
+        meaning = "to fall, to scatter (e.g., blossoms)"
+        pos = guess_pos("散る", "ちる", meaning)
+
+        self.assertEqual(pos, "动词")
+        self.assertEqual(classify_inflection_type("散る", "ちる", meaning, pos), "五段动词")
+
+    def test_inspection_is_exam_work_not_action_verb(self):
+        meaning = "inspection, examination"
+        pos = guess_pos("検査", "けんさ", meaning)
+        domain = classify_study_domain("検査", "けんさ", meaning, pos, "阅读抽象词")
+
+        self.assertEqual(pos, "名词")
+        self.assertEqual(domain, "学校/考试/公司/职场/服务")
+        self.assertEqual(classify_semantic_group("検査", "けんさ", meaning, pos, "", domain), "考试作业")
+
+    def test_refines_large_learning_groups(self):
+        cases = [
+            ("修理", "しゅうり", "repairing, mending", "动作动词", "手部操作", "加工整理"),
+            ("協力", "きょうりょく", "cooperation, collaboration", "动作动词", "社会行为", "协作参加"),
+            ("制限", "せいげん", "restriction, limitation", "动作动词", "社会行为", "规则责任"),
+            ("乾く", "かわく", "to get dry", "动作动词", "自然变化", "自然物理变化"),
+            ("続く", "つづく", "to be continued", "动作动词", "自然变化", "状态持续变化"),
+            ("文字", "もじ", "letter, character", "阅读抽象词/因果/变化/评价/比较", "语言文本", "语言单位"),
+            ("秒", "びょう", "second", "时间/数字/交通/购物/餐饮", "时间日期", "时长频率"),
+        ]
+
+        for expression, reading, meaning, domain, parent, refined in cases:
+            with self.subTest(expression=expression):
+                self.assertEqual(refine_semantic_group(expression, reading, meaning, domain, parent), refined)
+
+
+if __name__ == "__main__":
+    unittest.main()

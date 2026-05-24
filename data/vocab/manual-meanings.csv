@@ -1,0 +1,6 @@
+expression,reading,meaning_zh,review_status,source_note
+居る,いる,有；在,reviewed,第02轮人工确认存在动词
+散る,ちる,散落；凋谢,reviewed,第02轮修正机器误译
+映る,うつる,映出；反映；拍出来,reviewed,第02轮修正机器误译
+沿う,そう,沿着；遵循；符合,reviewed,第02轮修正机器误译
+検査,けんさ,检查；考试,reviewed,第02轮修正主题归类
