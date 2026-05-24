@@ -45,6 +45,7 @@
 | 12 | 已完成 | [12-error-log-loop.md](12-error-log-loop.md) checklist 全部完成 |
 | 13 | 已完成 | [13-full-quality-audit.md](13-full-quality-audit.md) checklist 全部完成 |
 | 14 | 已完成 | [14-stabilization.md](14-stabilization.md) checklist 全部完成 |
+| 15 | 已完成 | [15-post-release-quality-sweeps.md](15-post-release-quality-sweeps.md) checklist 全部完成 |
 
 ## 全局规则
 

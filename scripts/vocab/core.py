@@ -5547,6 +5547,14 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
         return True
     if "please" in en and "--" in zh:
         return True
+    if "express train" in en and zh == "电车":
+        return True
+    if "train (steam)" in en and zh == "电车":
+        return True
+    if "down-train" in en and zh == "电车":
+        return True
+    if "train (ordinary)" in en and zh == "电车":
+        return True
     return False
 
 
@@ -5823,6 +5831,12 @@ def classify_study_domain(expression: str, reading: str, meaning: str, pos: str,
         return "方位/数量/助数词"
     if surface == "方" and head == "かた":
         return "人际/沟通/情绪/态度"
+    if surface == "方々" and head == "かたがた":
+        return "人际/沟通/情绪/态度"
+    if surface == "人物":
+        return "人际/沟通/情绪/态度"
+    if surface == "漢字":
+        return "阅读抽象词/因果/变化/评价/比较"
     if surface == "縁" and head == "ふち":
         return "方位/数量/助数词"
     if surface == "生" and head == "せい":
@@ -6384,6 +6398,8 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "敬语寒暄"
         if surface in {"知合い", "見舞い", "見送り", "拍手", "握手", "手伝い"}:
             return "关系交往"
+        if surface in {"世話"}:
+            return "关系交往"
         if surface in {"表情", "笑い", "笑顔", "緊張", "ショック", "ストレス", "興奮", "感動", "迷惑", "騒ぎ"}:
             return "情绪感受"
         if surface in {"敬意", "無視", "馬鹿"}:
@@ -6394,7 +6410,7 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "关系交往"
         if surface in {"判断"}:
             return "记忆思考"
-        if surface in {"あなた", "私", "わたくし", "我々", "彼ら", "僕", "誰", "誰か", "どなた", "君", "男", "女", "女性", "男性", "少女", "姓", "氏", "姓名", "名前", "みんな", "皆さん", "皆", "～さん", "～君", "～様", "～ちゃん", "女史", "自分", "少年", "青年", "年寄", "成年"}:
+        if surface in {"あなた", "私", "わたくし", "我々", "彼ら", "僕", "誰", "誰か", "どなた", "君", "男", "女", "女性", "男性", "少女", "姓", "氏", "姓名", "名前", "みんな", "皆さん", "皆", "～さん", "～君", "～様", "～ちゃん", "女史", "自分", "少年", "青年", "年寄", "成年", "人物", "方々"}:
             return "称呼人物"
         if text_has_any(expression, meaning, ["person", "people", "child", "guest", "人", "方", "子"]):
             return "称呼人物"
@@ -6805,6 +6821,8 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
     if study_domain == "阅读抽象词/因果/变化/评价/比较":
         if surface in {"あ"}:
             return "连接转折"
+        if surface in {"字", "漢字"}:
+            return "语言单位"
         if surface == "生" and reading_head(reading) == "せい":
             return "社会人生"
         if surface in {"以前", "以来", "過去", "日中", "最中", "末"}:
@@ -6857,7 +6875,7 @@ def classify_semantic_group(expression: str, reading: str, meaning: str, pos: st
             return "社会文化"
         if surface in {"光", "匂い", "地理", "坂", "温度", "暖房", "故郷", "毛"}:
             return "地点空间"
-        if surface in {"字", "小説", "専門", "放送", "歴史", "章"}:
+        if surface in {"小説", "専門", "放送", "歴史", "章"}:
             return "语言文本"
         if surface in {"別", "別れ", "差別", "区別", "対照", "前者", "後者", "対", "逆"}:
             return "比较差异"
@@ -7450,7 +7468,7 @@ def refine_semantic_group(expression: str, reading: str, meaning: str, study_dom
         }:
             return "状态持续变化"
     if study_domain == "阅读抽象词/因果/变化/评价/比较" and semantic_group == "语言文本":
-        if surface in {"助詞", "動詞", "単語", "名詞", "文", "文字", "文字", "訓", "字体", "語句"}:
+        if surface in {"助詞", "動詞", "単語", "名詞", "文", "字", "文字", "訓", "字体", "語句"}:
             return "语言单位"
         if surface in {
             "イメージ",
@@ -9373,6 +9391,12 @@ def audit_translation(entry: Mapping[str, str], issues: Dict[str, List[str]]) ->
             break
     if re.search(r"[ぁ-んァ-ン]", meaning_zh):
         issues["translation"].append(f"{entry_id(entry)} contains Japanese explanation residue: {meaning_zh}")
+    surface = first_expression(entry.get("expression", ""))
+    reading = reading_head(entry.get("reading", ""))
+    if surface == "上" and reading != "うえ" and meaning_zh == "上面；在上方":
+        issues["translation"].append(f"{entry_id(entry)} collapses non-うえ 上 reading into 上面")
+    if surface == "口" and "job opening" in meaning_en.lower() and "岗位" not in meaning_zh:
+        issues["translation"].append(f"{entry_id(entry)} misses job opening sense for 口")
 
 
 def audit_classification(entry: Mapping[str, str], issues: Dict[str, List[str]]) -> None:
@@ -9394,6 +9418,16 @@ def audit_classification(entry: Mapping[str, str], issues: Dict[str, List[str]])
         issues["classification"].append(f"{entry_id(entry)} should be 人际/沟通/情绪/态度 / 称呼人物")
     if surface == "方" and reading == "ほう" and (domain != "方位/数量/助数词" or group != "方位位置"):
         issues["classification"].append(f"{entry_id(entry)} should be 方位/数量/助数词 / 方位位置")
+    if surface == "字" and group != "语言单位":
+        issues["classification"].append(f"{entry_id(entry)} should be 阅读抽象词/因果/变化/评价/比较 / 语言单位")
+    if surface == "世話" and group != "关系交往":
+        issues["classification"].append(f"{entry_id(entry)} should be 人际/沟通/情绪/态度 / 关系交往")
+    if surface == "漢字" and group != "语言单位":
+        issues["classification"].append(f"{entry_id(entry)} should be 阅读抽象词/因果/变化/评价/比较 / 语言单位")
+    if surface == "人物" and (domain != "人际/沟通/情绪/态度" or group != "称呼人物"):
+        issues["classification"].append(f"{entry_id(entry)} should be 人际/沟通/情绪/态度 / 称呼人物")
+    if surface == "方々" and reading == "かたがた" and (domain != "人际/沟通/情绪/态度" or group != "称呼人物"):
+        issues["classification"].append(f"{entry_id(entry)} should be 人际/沟通/情绪/态度 / 称呼人物")
 
 
 def audit_lexical_families(entries: List[dict], issues: Dict[str, List[str]]) -> None:

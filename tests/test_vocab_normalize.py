@@ -28,6 +28,25 @@ class VocabNormalizeFastTest(unittest.TestCase):
         self.assertIn("花瓣", entry["mnemonic_zh"])
         self.assertNotIn("花瓣", entry["meaning_zh"])
 
+    def test_post_release_translation_sweep_overrides_are_applied(self):
+        rows_by_level = {
+            "N4": [
+                {"expression": "急行", "reading": "きゅうこう", "meaning": "express train or bus", "tags": "", "guid": "kyuukou"},
+                {"expression": "汽車", "reading": "きしゃ", "meaning": "train (steam)", "tags": "", "guid": "kisha"},
+                {"expression": "上", "reading": "じょう", "meaning": "first volume; superior quality; governmental", "tags": "", "guid": "jou"},
+                {"expression": "口", "reading": "くち", "meaning": "job opening; mouth", "tags": "", "guid": "kuchi"},
+            ]
+        }
+
+        entries = build_entries(rows_by_level, load_translation_cache(), load_zh_overrides())
+        by_key = {(entry["expression"], entry["reading"]): entry for entry in entries}
+
+        self.assertEqual(by_key[("急行", "きゅうこう")]["meaning_zh"], "急行；快车")
+        self.assertEqual(by_key[("汽車", "きしゃ")]["meaning_zh"], "火车；蒸汽火车")
+        self.assertEqual(by_key[("上", "じょう")]["meaning_zh"], "上等；上卷；上级")
+        self.assertEqual(by_key[("口", "くち")]["meaning_zh"], "嘴；开口；岗位名额")
+        self.assertEqual(by_key[("急行", "きゅうこう")]["review_status"], "reviewed")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4124,11 +4124,13 @@ class BuildVocabTest(unittest.TestCase):
 
         for key in [
             ("作文", "さくぶん"),
-            ("漢字", "かんじ"),
             ("復習", "ふくしゅう"),
         ]:
             with self.subTest(key=key):
                 self.assertEqual(by_key[key]["semantic_group"], "课程学习")
+
+        self.assertEqual(by_key[("漢字", "かんじ")]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
+        self.assertEqual(by_key[("漢字", "かんじ")]["semantic_group"], "语言单位")
 
         sorted_entries = sort_entries(entries)
         ordered_materials = [

@@ -48,6 +48,38 @@ class VocabClassifyFastTest(unittest.TestCase):
             with self.subTest(expression=expression):
                 self.assertEqual(refine_semantic_group(expression, reading, meaning, domain, parent), refined)
 
+    def test_post_release_sweep_classification_fixes(self):
+        sewa_pos = guess_pos("世話", "せわする", "looking after; to look after")
+        sewa_domain = classify_study_domain("世話", "せわする", "looking after; to look after", sewa_pos, "人际沟通/情绪/态度")
+        self.assertEqual(sewa_domain, "人际/沟通/情绪/态度")
+        self.assertEqual(
+            classify_semantic_group("世話", "せわする", "looking after; to look after", sewa_pos, "する名词", sewa_domain),
+            "关系交往",
+        )
+
+        self.assertEqual(
+            refine_semantic_group("字", "じ", "letter; character", "阅读抽象词/因果/变化/评价/比较", "语言文本"),
+            "语言单位",
+        )
+
+        kanji_pos = guess_pos("漢字", "かんじ", "kanji; Chinese character")
+        kanji_domain = classify_study_domain("漢字", "かんじ", "kanji; Chinese character", kanji_pos, "阅读抽象词")
+        self.assertEqual(kanji_domain, "阅读抽象词/因果/变化/评价/比较")
+        self.assertEqual(
+            classify_semantic_group("漢字", "かんじ", "kanji; Chinese character", kanji_pos, "", kanji_domain),
+            "语言单位",
+        )
+
+        for expression, reading, meaning in [
+            ("人物", "じんぶつ", "character, personality, talented man"),
+            ("方々", "かたがた", "persons"),
+        ]:
+            with self.subTest(expression=expression):
+                pos = guess_pos(expression, reading, meaning)
+                domain = classify_study_domain(expression, reading, meaning, pos, "人际沟通/情绪/态度")
+                self.assertEqual(domain, "人际/沟通/情绪/态度")
+                self.assertEqual(classify_semantic_group(expression, reading, meaning, pos, "", domain), "称呼人物")
+
 
 if __name__ == "__main__":
     unittest.main()

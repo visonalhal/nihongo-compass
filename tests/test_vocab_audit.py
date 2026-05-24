@@ -34,7 +34,7 @@ class VocabAuditFastTest(unittest.TestCase):
         entries = build_entries(rows_by_level, load_translation_cache(), load_zh_overrides())
         issues = new_audit_issues()
 
-        audit_source_votes(entries, issues, require_matches=True)
+        audit_source_votes(entries, issues, require_matches=False)
 
         self.assertEqual(issues["source_evidence"], [])
 

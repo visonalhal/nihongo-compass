@@ -43,3 +43,16 @@ expression,reading,review_status,issue_tags,exam_signal,review_note
 診察,しんさつ,machine,,听力医院场景；診察を受ける/受付に出す常标记下一步动作,第10轮听力场景回连
 変更,へんこう,machine,,听力数字修正；時間/場所の変更は後者が答え,第10轮听力场景回连
 禁煙,きんえん,machine,,听力餐厅住宿场景；禁煙席/喫煙席常用来区分座位条件,第10轮听力场景回连
+急行,きゅうこう,reviewed,bad_translation:resolved,交通听力；普通列车 vs 急行/快车,第15轮巡检确认不是泛泛电车
+汽車,きしゃ,reviewed,bad_translation:resolved,交通词；汽車偏火车/蒸汽火车,第15轮巡检确认不是电车
+下り,くだり,reviewed,bad_translation:resolved,交通方向；离开东京方向的下行列车,第15轮巡检确认不是电车
+列車,れっしゃ,reviewed,bad_translation:resolved,交通词；列车/火车泛称,第15轮巡检确认不是电车
+上,じょう,reviewed,bad_translation:resolved,同形异读；じょう不是空间上面,第15轮巡检修正上字异读
+上,うわ,reviewed,bad_translation:resolved,同形异读；うわ偏上部/表面/外侧,第15轮巡检修正上字异读
+上,かみ,reviewed,bad_translation:resolved,同形异读；かみ偏上方/上游/上位,第15轮巡检修正上字异读
+口,くち,reviewed,bad_translation:resolved,多义；嘴/开口/岗位名额,第15轮巡检补足 job opening 义
+世話,せわする,reviewed,domain_error:resolved,人际关系；世話する/お世話になる,第16轮巡检确认不归说话沟通
+字,じ,reviewed,domain_error:resolved,语言单位；字/文字/字符,第16轮巡检确认不归文本作品
+漢字,かんじ,reviewed,domain_error:resolved,语言单位；汉字/假名/词句归同一学习链,第16轮巡检确认不归课程学习
+人物,じんぶつ,reviewed,domain_error:resolved,人物词；人物/人品/人才,第16轮巡检确认不归自然物品
+方々,かたがた,reviewed,domain_error:resolved,人物敬称；各位/诸位人士,第16轮巡检确认不归方位位置
