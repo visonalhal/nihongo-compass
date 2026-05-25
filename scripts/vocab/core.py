@@ -29,6 +29,7 @@ MNEMONICS = DATA_DIR / "mnemonics.csv"
 REVIEW_STATUS = DATA_DIR / "review-status.csv"
 SOURCE_VOTES = DATA_DIR / "source-votes.csv"
 TAXONOMY = DATA_DIR / "taxonomy.csv"
+VERB_TRANSITIVITY = DATA_DIR / "verb-transitivity.csv"
 SOURCE_COMMIT = "1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0"
 SOURCE_BASE = f"https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/{SOURCE_COMMIT}/src"
 SOURCE_NAME = "open-anki-jlpt-decks"
@@ -42,6 +43,7 @@ SOURCE_KINDS = {
     "machine_translation",
     "manual_review",
 }
+TRANSITIVITY_LABELS = {"自動", "他動", "自他"}
 LEVELS = ("N5", "N4", "N3")
 LEVEL_RANK = {"N5": 1, "N4": 2, "N3": 3}
 OUTPUT_FIELDS = [
@@ -57,6 +59,9 @@ OUTPUT_FIELDS = [
     "pos_guess",
     "pos",
     "inflection_type",
+    "transitivity",
+    "transitivity_pair_id",
+    "transitivity_pair_group",
     "study_domain",
     "semantic_group",
     "scene",
@@ -5419,6 +5424,27 @@ def load_mnemonics(path: Path = MNEMONICS) -> Dict[str, dict]:
     return read_keyed_csv(path)
 
 
+def load_verb_transitivity_rows(path: Path = VERB_TRANSITIVITY) -> List[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as handle:
+        return [
+            {key: clean_text(value) for key, value in row.items()}
+            for row in csv.DictReader(handle)
+        ]
+
+
+def load_verb_transitivity(path: Path = VERB_TRANSITIVITY) -> Dict[str, dict]:
+    records = {}
+    for row in load_verb_transitivity_rows(path):
+        expression = clean_text(row.get("expression", ""))
+        reading = clean_text(row.get("reading", ""))
+        if expression and reading:
+            key = zh_key(expression, reading)
+            records.setdefault(key, row)
+    return records
+
+
 def load_source_votes(path: Path = SOURCE_VOTES) -> List[dict]:
     if not path.exists():
         return []
@@ -7582,6 +7608,9 @@ def normalize_row(
         "pos_guess": pos,
         "pos": pos,
         "inflection_type": inflection_type,
+        "transitivity": "",
+        "transitivity_pair_id": "",
+        "transitivity_pair_group": "",
         "study_domain": study_domain,
         "semantic_group": semantic_group,
         "scene": scene,
@@ -7654,6 +7683,20 @@ def apply_trust_metadata(
     entry["needs_review"] = "no" if review_status == "reviewed" else "yes"
 
 
+def is_action_verb_entry(entry: Mapping[str, str]) -> bool:
+    return entry.get("study_domain") == "动作动词" and entry.get("pos_guess") in {"动词", "する名词"}
+
+
+def apply_transitivity_metadata(entry: dict, verb_transitivity: Mapping[str, Mapping[str, str]]) -> None:
+    row = verb_transitivity.get(zh_key(entry["expression"], entry["reading"]), {})
+    entry["transitivity"] = row.get("transitivity", "")
+    entry["transitivity_pair_id"] = row.get("pair_id", "")
+    entry["transitivity_pair_group"] = row.get("pair_group", "")
+    entry["_transitivity_pair_order"] = row.get("pair_order", "")
+    if is_action_verb_entry(entry) and entry["transitivity_pair_group"]:
+        entry["semantic_group"] = entry["transitivity_pair_group"]
+
+
 def build_entries(
     rows_by_level: Mapping[str, Iterable[Mapping[str, str]]],
     translation_cache: Optional[Mapping[str, str]] = None,
@@ -7664,6 +7707,7 @@ def build_entries(
     merged_zh_overrides.update(manual_meanings)
     review_statuses = load_review_statuses()
     mnemonics = load_mnemonics()
+    verb_transitivity = load_verb_transitivity()
     known_issue_tags = known_issue_tags_by_key()
     by_key: Dict[tuple, dict] = {}
     seen: Dict[tuple, set] = {}
@@ -7685,6 +7729,7 @@ def build_entries(
         entry["candidate_levels"] = entry["seen_in_levels"]
         entry["source_refs"] = ";".join(f"{SOURCE_NAME}:{level.lower()}.csv" for level in levels)
         apply_trust_metadata(entry, manual_meanings, review_statuses, mnemonics, known_issue_tags)
+        apply_transitivity_metadata(entry, verb_transitivity)
         entries.append(entry)
     return sorted(entries, key=lambda item: (LEVEL_RANK[item["level"]], item["study_domain"], item["priority"], item["expression"]))
 
@@ -7789,7 +7834,7 @@ def write_merged_csv(entries: List[dict]) -> None:
     with target.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(entries)
+        writer.writerows({field: entry.get(field, "") for field in OUTPUT_FIELDS} for entry in entries)
 
 
 def clipped(entries: List[dict], limit: int = 140) -> List[dict]:
@@ -8016,16 +8061,28 @@ def lexical_family_label(entry: Mapping[str, str]) -> str:
     return ""
 
 
-def table_rows(entries: List[dict], include_pos_type: bool = True) -> str:
+def table_rows(entries: List[dict], include_pos_type: bool = True, include_transitivity: bool = False) -> str:
     if include_pos_type:
-        lines = ["| 日文 | 读音 | 中文 | 词性 | 类型 | 等级 | 优先级 |", "|---|---|---|---|---|---|---|"]
+        headers = ["日文", "读音", "中文", "词性", "类型"]
+        if include_transitivity:
+            headers.append("自他")
+        headers.extend(["等级", "优先级"])
+        lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
     else:
         lines = ["| 日文 | 读音 | 中文 | 等级 | 优先级 |", "|---|---|---|---|---|"]
     for entry in entries:
         if include_pos_type:
-            lines.append(
-                f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['pos_guess']} | {display_type(entry)} | {entry['level']} | {entry['priority']} |"
-            )
+            row = [
+                entry["expression"],
+                entry["reading"],
+                display_zh(entry),
+                entry["pos_guess"],
+                display_type(entry),
+            ]
+            if include_transitivity:
+                row.append(entry.get("transitivity", ""))
+            row.extend([entry["level"], entry["priority"]])
+            lines.append("| " + " | ".join(row) + " |")
         else:
             lines.append(
                 f"| {entry['expression']} | {entry['reading']} | {display_zh(entry)} | {entry['level']} | {entry['priority']} |"
@@ -8903,30 +8960,53 @@ def sort_entries(entries: List[dict]) -> List[dict]:
 
     family_counts: Counter[tuple[str, str, str]] = Counter()
     family_order: Dict[tuple[str, str, str], tuple] = {}
+    pair_counts: Counter[tuple[str, str, str]] = Counter()
+    pair_order: Dict[tuple[str, str, str], tuple] = {}
     for item in entries:
         family = lexical_family_label(item)
         if not family:
-            continue
-        scope = (item["study_domain"], item.get("semantic_group", ""), family)
-        family_counts[scope] += 1
-        candidate = base_key(item)
-        current = family_order.get(scope)
-        if current is None or candidate < current:
-            family_order[scope] = candidate
+            family = ""
+        if family:
+            scope = (item["study_domain"], item.get("semantic_group", ""), family)
+            family_counts[scope] += 1
+            candidate = base_key(item)
+            current = family_order.get(scope)
+            if current is None or candidate < current:
+                family_order[scope] = candidate
+        pair_id = item.get("transitivity_pair_id", "")
+        if pair_id:
+            pair_scope = (item["study_domain"], item.get("semantic_group", ""), pair_id)
+            pair_counts[pair_scope] += 1
+            candidate = base_key(item)
+            current = pair_order.get(pair_scope)
+            if current is None or candidate < current:
+                pair_order[pair_scope] = candidate
 
     def key(item: Mapping[str, str]) -> tuple:
+        pair_id = item.get("transitivity_pair_id", "")
+        pair_scope = (item["study_domain"], item.get("semantic_group", ""), pair_id)
+        active_pair = bool(pair_id and pair_counts[pair_scope] > 1)
         family = lexical_family_label(item)
         scope = (item["study_domain"], item.get("semantic_group", ""), family)
         active_family = bool(family and family_counts[scope] > 1)
         semantic_order = memory_sort_key(item)
         active_family = active_family and semantic_order == (99, 99, "")
+        pair_member_rank = (
+            int(item.get("_transitivity_pair_order") or "99")
+            if item.get("_transitivity_pair_order", "").isdigit()
+            else 99
+        )
         return (
             DOMAIN_ORDER.index(item["study_domain"]) if item["study_domain"] in DOMAIN_ORDER else 99,
             SEMANTIC_GROUP_RANK.get(item["study_domain"], {}).get(item.get("semantic_group", ""), 99),
-            semantic_order,
-            family_order[scope] if active_family else base_key(item),
+            pair_order[pair_scope] if active_pair and not active_family else semantic_order,
+            family_order[scope] if active_family else (pair_order[pair_scope] if active_pair else base_key(item)),
             0 if active_family else 1,
             family if active_family else "",
+            pair_order[pair_scope] if active_pair else base_key(item),
+            0 if active_pair else 1,
+            pair_id if active_pair else "",
+            pair_member_rank if active_pair else 99,
             base_key(item),
         )
 
@@ -8939,6 +9019,7 @@ def sort_entries(entries: List[dict]) -> List[dict]:
 AUDIT_CATEGORIES = (
     "translation",
     "classification",
+    "transitivity",
     "lexical_family",
     "markdown_structure",
     "known_issue",
@@ -9480,6 +9561,101 @@ def audit_taxonomy_group_sizes(entries: List[dict], issues: Dict[str, List[str]]
             issues["classification"].append(f"{key[0]} / {key[1]} has {count} entries, max_target {max_target}")
 
 
+def audit_verb_transitivity(
+    entries: List[dict],
+    issues: Dict[str, List[str]],
+    require_source_matches: bool = False,
+) -> None:
+    action_keys = {zh_key(entry["expression"], entry["reading"]) for entry in entries if is_action_verb_entry(entry)}
+    if not action_keys:
+        return
+    entries_by_key = {zh_key(entry["expression"], entry["reading"]): entry for entry in entries}
+    rows = load_verb_transitivity_rows()
+    seen: Counter[str] = Counter()
+    pair_rows: Dict[str, List[dict]] = {}
+    row_keys = set()
+
+    for index, row in enumerate(rows, 2):
+        expression = row.get("expression", "")
+        reading = row.get("reading", "")
+        key = zh_key(expression, reading)
+        if not expression or not reading:
+            issues["transitivity"].append(f"verb-transitivity.csv row {index} missing expression/reading")
+            continue
+        seen[key] += 1
+        row_keys.add(key)
+        label = row.get("transitivity", "")
+        if label not in TRANSITIVITY_LABELS:
+            issues["transitivity"].append(f"{expression}/{reading} has invalid transitivity: {label or '-'}")
+        row_is_relevant = key in action_keys or require_source_matches
+        if not row_is_relevant:
+            continue
+        if key not in action_keys:
+            issues["transitivity"].append(f"{expression}/{reading} transitivity row does not match an action verb")
+
+        pair_id = row.get("pair_id", "")
+        pair_order = row.get("pair_order", "")
+        pair_group = row.get("pair_group", "")
+        if pair_id:
+            pair_rows.setdefault(pair_id, []).append(row)
+            if pair_group not in SEMANTIC_GROUP_ORDER.get("动作动词", ()):
+                issues["transitivity"].append(f"{expression}/{reading} pair {pair_id} has invalid pair_group: {pair_group or '-'}")
+            if not pair_order.isdigit():
+                issues["transitivity"].append(f"{expression}/{reading} pair {pair_id} has invalid pair_order: {pair_order or '-'}")
+        elif pair_order or pair_group:
+            issues["transitivity"].append(f"{expression}/{reading} has pair_order/pair_group without pair_id")
+
+    for key, count in seen.items():
+        if key not in action_keys and not require_source_matches:
+            continue
+        if count > 1:
+            entry = entries_by_key.get(key, {})
+            label = entry_id(entry) if entry else key.replace("\t", "/")
+            issues["transitivity"].append(f"{label} has duplicate verb-transitivity rows")
+
+    for key in sorted(action_keys - row_keys):
+        entry = entries_by_key[key]
+        issues["transitivity"].append(f"{entry_id(entry)} missing verb-transitivity row")
+
+    for entry in entries:
+        if not is_action_verb_entry(entry):
+            continue
+        label = entry.get("transitivity", "")
+        if label not in TRANSITIVITY_LABELS:
+            issues["transitivity"].append(f"{entry_id(entry)} missing valid transitivity label")
+
+    for pair_id, grouped_rows in pair_rows.items():
+        if len(grouped_rows) < 2:
+            row = grouped_rows[0]
+            issues["transitivity"].append(f"{row.get('expression', '')}/{row.get('reading', '')} pair {pair_id} has no in-vocabulary counterpart")
+            continue
+        groups = {row.get("pair_group", "") for row in grouped_rows}
+        if len(groups) != 1:
+            issues["transitivity"].append(f"pair {pair_id} uses multiple pair_group values")
+        orders = [row.get("pair_order", "") for row in grouped_rows]
+        if len(orders) != len(set(orders)):
+            issues["transitivity"].append(f"pair {pair_id} has duplicate pair_order values")
+        labels = {row.get("transitivity", "") for row in grouped_rows}
+        if not (labels & {"自動", "自他"}) or not (labels & {"他動", "自他"}):
+            issues["transitivity"].append(f"pair {pair_id} does not contain both 自動-side and 他動-side entries")
+
+    entry_pairs: Dict[tuple[str, str, str], List[dict]] = {}
+    for entry in entries:
+        pair_id = entry.get("transitivity_pair_id", "")
+        if pair_id:
+            key = (entry.get("study_domain", ""), entry.get("semantic_group", ""), pair_id)
+            entry_pairs.setdefault(key, []).append(entry)
+    for (domain, group, pair_id), members in entry_pairs.items():
+        if len(members) < 2:
+            continue
+        ordered = sort_entries([entry for entry in entries if entry.get("study_domain") == domain and entry.get("semantic_group") == group])
+        positions = {(entry["expression"], entry["reading"]): index for index, entry in enumerate(ordered)}
+        member_positions = sorted(positions[(entry["expression"], entry["reading"])] for entry in members)
+        expected_positions = list(range(member_positions[0], member_positions[-1] + 1))
+        if member_positions != expected_positions:
+            issues["transitivity"].append(f"pair {pair_id} is not contiguous in {domain} / {group}")
+
+
 def audit_generated_markdown_files() -> Dict[str, List[str]]:
     issues = new_audit_issues()
     paths = list(VOCAB_DIR.glob("**/*.md")) + [ROOT / "06-vocab-kanji.md", DATA_DIR / "README.md"]
@@ -9529,6 +9705,7 @@ def audit_study_entries(entries: List[dict], require_known_issue_matches: bool =
         audit_entry_structure(entry, issues)
     audit_known_entry_issues(entries, issues, require_matches=require_known_issue_matches)
     audit_source_votes(entries, issues, require_matches=require_known_issue_matches)
+    audit_verb_transitivity(entries, issues, require_source_matches=require_known_issue_matches)
     audit_lexical_families(entries, issues)
     audit_taxonomy_group_sizes(entries, issues)
     return issues
@@ -9804,6 +9981,7 @@ def render_study_page(title: str, objective: str, entries: List[dict]) -> str:
     counts = Counter(entry["level"] for entry in entries)
     count_text = "、".join(f"{level}: {counts[level]}" for level in LEVELS if counts[level])
     groups = semantic_groups_for_entries(entries)
+    include_transitivity = any(is_action_verb_entry(entry) for entry in entries)
     lines = [
         f"# {title}",
         "",
@@ -9831,7 +10009,7 @@ def render_study_page(title: str, objective: str, entries: List[dict]) -> str:
                 "",
                 "#### 词表",
                 "",
-                table_rows(group_entries),
+                table_rows(group_entries, include_transitivity=include_transitivity),
                 "",
                 "#### 小测",
                 "",
@@ -9991,6 +10169,7 @@ def write_data_readme(entries: List[dict]) -> None:
         "- `known-issues.csv`：已知错误和防回归期望。",
         "- `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。",
         "- `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。",
+        "- `verb-transitivity.csv`：动作动词的自他标记和当前词库内自他动词对。",
         "- `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。",
         "- `jlpt-n3-n4-n5.csv`：合并、去重、分类、可信状态展开后的本地词库。",
         "- `../../vocab/index.md`：Markdown 词表总入口。",
@@ -10031,6 +10210,9 @@ def write_data_readme(entries: List[dict]) -> None:
             "| `pos_guess` | 兼容字段；规则推断的词性。 |",
             "| `pos` | 词典事实层字段；当前等同 `pos_guess`。 |",
             "| `inflection_type` | 动词、形容词、副词等的细分类型。 |",
+            "| `transitivity` | 动作动词自他标记：`自動`、`他動`、`自他`。 |",
+            "| `transitivity_pair_id` | 当前词库内自他动词对的稳定分组 ID。 |",
+            "| `transitivity_pair_group` | 自他动词对在 study 页归入的小类。 |",
             "| `study_domain` | 主背诵路径使用的统一主题。 |",
             "| `semantic_group` | study 页面内使用的二级语义小类。 |",
             "| `scene` | 保留的旧场景参考字段，不再作为 Markdown 主结构。 |",

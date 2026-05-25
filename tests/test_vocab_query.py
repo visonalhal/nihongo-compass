@@ -14,7 +14,8 @@ class VocabQueryTest(unittest.TestCase):
         entry = matches[0]
         self.assertEqual("散る", entry.row["expression"])
         self.assertGreater(entry.csv_line, 1)
-        self.assertIn("vocab/study/05-actions-verbs-part-1.md", vocab_query.generated_locations(entry))
+        generated_locations = vocab_query.generated_locations(entry)
+        self.assertTrue(any(path.startswith("vocab/study/05-actions-verbs-part-") for path in generated_locations))
         votes = [vote for vote in vocab_query.read_source_votes() if vocab_query.source_vote_matches_entry(vote, entry)]
         self.assertTrue(any(vote.row["source_level"] == "C" for vote in votes))
         self.assertTrue(any(vote.row["source_kind"] == "dict_fact" for vote in votes))

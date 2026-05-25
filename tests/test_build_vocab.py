@@ -4,6 +4,7 @@ import unittest
 import tempfile
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 import scripts.build_vocab as build_vocab
 from scripts.build_vocab import (
@@ -1407,7 +1408,7 @@ class BuildVocabTest(unittest.TestCase):
             "暮らし": ("生活；生活方式", "阅读抽象词/因果/变化/评价/比较", "社会人生"),
             "加味": ("调味；加入考虑", "动作动词", "制作工作"),
             "直る": ("修好；恢复正常", "动作动词", "手部操作"),
-            "建つ": ("建成；耸立", "动作动词", "自然变化"),
+            "建つ": ("建成；耸立", "动作动词", "社会行为"),
             "見つかる": ("找到；发现", "动作动词", "感知认知"),
             "売れる": ("畅销；卖得出去", "动作动词", "给予取得"),
             "決まる": ("决定；确定", "动作动词", "社会行为"),
@@ -1509,7 +1510,7 @@ class BuildVocabTest(unittest.TestCase):
             ("引く", "ひく"): ("拉；画线；减去", "动作动词", "手部操作"),
             ("掛ける", "かける"): ("戴上；挂；打电话", "动作动词", "出入放置"),
             ("撮る", "とる"): ("拍摄；照相", "动作动词", "手部操作"),
-            ("渡す", "わたす"): ("交给；递给；渡过", "动作动词", "给予取得"),
+            ("渡す", "わたす"): ("交给；递给；渡过", "动作动词", "移动到达"),
             ("終る", "おわる"): ("结束；完成", "动作动词", "变化开始结束"),
             ("乗る", "のる"): ("乘坐；上车；登上", "动作动词", "移动到达"),
             ("働く", "はたらく"): ("工作；劳动", "动作动词", "社会行为"),
@@ -1521,7 +1522,7 @@ class BuildVocabTest(unittest.TestCase):
             ("望む", "のぞむ"): ("希望；期望；眺望", "动作动词", "社会行为"),
             ("下りる", "おりる"): ("下来；下车", "动作动词", "移动到达"),
             ("変わる", "かわる"): ("变化；改变；不同", "动作动词", "变化开始结束"),
-            ("残る", "のこる"): ("留下；剩余", "动作动词", "自然变化"),
+            ("残る", "のこる"): ("留下；剩余", "动作动词", "出入放置"),
             ("聞こえる", "きこえる"): ("听得见；传来", "动作动词", "说话交流"),
             ("見つかる", "みつかる"): ("找到；发现", "动作动词", "感知认知"),
             ("負ける", "まける"): ("输；失败", "动作动词", "损坏消失"),
@@ -1531,14 +1532,14 @@ class BuildVocabTest(unittest.TestCase):
             ("取れる", "とれる"): ("脱落；取下", "动作动词", "移动到达"),
             ("埋まる", "うまる"): ("埋着；填满", "动作动词", "损坏消失"),
             ("当たる", "あたる"): ("命中；碰上；中奖", "动作动词", "手部操作"),
-            ("焼ける", "やける"): ("烧焦；烤熟；晒黑", "动作动词", "自然变化"),
-            ("落す", "おとす"): ("弄掉；丢失；落下", "动作动词", "损坏消失"),
-            ("育てる", "そだてる"): ("养育；培养；培育", "动作动词", "社会行为"),
+            ("焼ける", "やける"): ("烧焦；烤熟；晒黑", "动作动词", "加工整理"),
+            ("落す", "おとす"): ("弄掉；丢失；落下", "动作动词", "移动到达"),
+            ("育てる", "そだてる"): ("养育；培养；培育", "动作动词", "状态持续变化"),
             ("育つ", "そだつ"): ("成长；长大", "动作动词", "自然变化"),
             ("迎える", "むかえる"): ("迎接；欢迎；迎来", "动作动词", "社会行为"),
             ("狂う", "くるう"): ("发疯；出故障", "动作动词", "自然变化"),
-            ("交ざる", "まざる"): ("混合；掺杂", "动作动词", "自然变化"),
-            ("交じる", "まじる"): ("混合；掺杂", "动作动词", "自然变化"),
+            ("交ざる", "まざる"): ("混合；掺杂", "动作动词", "加工整理"),
+            ("交じる", "まじる"): ("混合；掺杂", "动作动词", "加工整理"),
             ("交ぜる", "まぜる"): ("混合；掺和", "动作动词", "手部操作"),
             ("代る", "かわる"): ("代替；更换", "动作动词", "出入放置"),
             ("反る", "かえる"): ("翘曲；弯曲", "动作动词", "损坏消失"),
@@ -1739,7 +1740,7 @@ class BuildVocabTest(unittest.TestCase):
             ("数", "かず"): ("数；数量", "时间/数字/交通/购物/餐饮", "数字数量", "名词"),
             ("数", "すう"): ("数；数量", "时间/数字/交通/购物/餐饮", "数字数量", "名词"),
             ("～目", "～め"): ("第……；第几个", "时间/数字/交通/购物/餐饮", "数字数量", "名词"),
-            ("開く", "あく"): ("开；打开", "动作动词", "自然变化", "动词"),
+            ("開く", "あく"): ("开；打开", "动作动词", "出入放置", "动词"),
             ("開く", "ひらく"): ("打开；召开", "动作动词", "手部操作", "动词"),
             ("治る", "なおる"): ("痊愈；恢复", "动作动词", "自然变化", "动词"),
             ("空く", "あく"): ("空；空出来", "动作动词", "自然变化", "动词"),
@@ -1747,7 +1748,7 @@ class BuildVocabTest(unittest.TestCase):
             ("いらいら", "いらいら"): ("烦躁；焦躁", "性质/状态/形容词/副词", "方式状态副词", "副词"),
             ("強まる", "つよまる"): ("变强；增强", "动作动词", "自然变化", "动词"),
             ("慌てる", "あわてる"): ("慌张；着急", "动作动词", "情绪反应", "动词"),
-            ("揃う", "そろう"): ("齐全；一致", "动作动词", "自然变化", "动词"),
+            ("揃う", "そろう"): ("齐全；一致", "动作动词", "加工整理", "动词"),
             ("清む", "すむ"): ("清澈；变清", "动作动词", "自然变化", "动词"),
             ("澄む", "すむ"): ("清澈；澄清", "动作动词", "自然变化", "动词"),
             ("現れる", "あらわれる"): ("出现；显现", "动作动词", "自然变化", "动词"),
@@ -2871,7 +2872,7 @@ class BuildVocabTest(unittest.TestCase):
             ("下がる", "さがる"): "移动到达",
             ("落ちる", "おちる"): "移动到达",
             ("掃く", "はく"): "手部操作",
-            ("降ろす", "おろす"): "手部操作",
+            ("降ろす", "おろす"): "移动到达",
             ("譲る", "ゆずる"): "给予取得",
             ("通じる", "つうじる"): "说话交流",
             ("生える", "はえる"): "自然变化",
@@ -2983,7 +2984,7 @@ class BuildVocabTest(unittest.TestCase):
             ("沸く", "わく"): "自然变化",
             ("湧く", "わく"): "自然变化",
             ("射す", "さす"): "自然变化",
-            ("付く", "つく"): "自然变化",
+            ("付く", "つく"): "加工整理",
             ("ぶつかる", "ぶつかる"): "损坏消失",
             ("放れる", "はなれる"): "损坏消失",
             ("裏切る", "うらぎる"): "社会行为",
@@ -4743,6 +4744,82 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(entry["dict_gloss"], entry["meaning_en"])
         self.assertEqual(entry["pos"], entry["pos_guess"])
 
+    def test_action_verb_transitivity_sidecar_is_applied_and_pairs_stay_adjacent(self):
+        entries = build_entries(build_vocab.load_raw_rows(), build_vocab.load_translation_cache(), build_vocab.load_zh_overrides())
+        by_key = {(entry["expression"], entry["reading"]): entry for entry in entries}
+
+        expected_pairs = [
+            (("開く", "あく"), ("開ける", "あける"), "出入放置"),
+            (("閉まる", "しまる"), ("閉める", "しめる"), "出入放置"),
+            (("動く", "うごく"), ("動かす", "うごかす"), "移动到达"),
+            (("集まる", "あつまる"), ("集める", "あつめる"), "移动到达"),
+        ]
+
+        for auto_key, transitive_key, group in expected_pairs:
+            with self.subTest(pair=(auto_key, transitive_key)):
+                auto_entry = by_key[auto_key]
+                transitive_entry = by_key[transitive_key]
+                self.assertEqual(auto_entry["transitivity"], "自動")
+                self.assertEqual(transitive_entry["transitivity"], "他動")
+                self.assertEqual(auto_entry["semantic_group"], group)
+                self.assertEqual(transitive_entry["semantic_group"], group)
+                ordered = sort_entries(
+                    [
+                        entry
+                        for entry in entries
+                        if entry["study_domain"] == "动作动词" and entry["semantic_group"] == group
+                    ]
+                )
+                positions = {(entry["expression"], entry["reading"]): index for index, entry in enumerate(ordered)}
+                self.assertEqual(positions[transitive_key], positions[auto_key] + 1)
+
+    def test_action_verb_transitivity_audit_rejects_missing_duplicate_and_orphan_pair_rows(self):
+        entries = [
+            self.minimal_entry("開く", "あく", "to open", "开；打开", "动作动词", "出入放置"),
+            self.minimal_entry("開ける", "あける", "to open", "打开", "动作动词", "出入放置"),
+        ]
+        for entry in entries:
+            entry["pos_guess"] = "动词"
+            entry["transitivity"] = ""
+            entry["transitivity_pair_id"] = ""
+            entry["transitivity_pair_group"] = ""
+
+        rows = [
+            {
+                "expression": "開く",
+                "reading": "あく",
+                "transitivity": "自動",
+                "pair_id": "aku-akeru",
+                "pair_order": "1",
+                "pair_group": "出入放置",
+            },
+            {
+                "expression": "開く",
+                "reading": "あく",
+                "transitivity": "自動",
+                "pair_id": "aku-akeru",
+                "pair_order": "1",
+                "pair_group": "出入放置",
+            },
+            {
+                "expression": "存在しない",
+                "reading": "そんざいしない",
+                "transitivity": "他動",
+                "pair_id": "orphan",
+                "pair_order": "1",
+                "pair_group": "出入放置",
+            },
+        ]
+
+        issues = build_vocab.new_audit_issues()
+        with patch.object(build_vocab, "load_verb_transitivity_rows", return_value=rows):
+            build_vocab.audit_verb_transitivity(entries, issues, require_source_matches=True)
+
+        self.assertTrue(any("duplicate" in issue for issue in issues["transitivity"]))
+        self.assertTrue(any("does not match an action verb" in issue for issue in issues["transitivity"]))
+        self.assertTrue(any("missing verb-transitivity row" in issue for issue in issues["transitivity"]))
+        self.assertTrue(any("has no in-vocabulary counterpart" in issue for issue in issues["transitivity"]))
+
     def test_output_fields_include_trust_model_layers(self):
         for field in [
             "candidate_levels",
@@ -4750,6 +4827,9 @@ class BuildVocabTest(unittest.TestCase):
             "dict_gloss",
             "pos",
             "exam_signal",
+            "transitivity",
+            "transitivity_pair_id",
+            "transitivity_pair_group",
             "mnemonic_zh",
             "confusion_note",
             "review_status",
@@ -4829,6 +4909,36 @@ class BuildVocabTest(unittest.TestCase):
         self.assertIn("| 勉強 | べんきょう (する) | 学习 | する名词 | する名词 | N4 | 2 |", markdown)
         self.assertIn("| 学校 | がっこう | 学校 | 名词 | - | N4 | 3 |", markdown)
         self.assertNotIn("to eat", markdown)
+
+    def test_action_study_page_adds_transitivity_column_only_for_action_verbs(self):
+        action_rows = {
+            "N5": [
+                {"expression": "開く", "reading": "あく", "meaning": "to open, to become open", "tags": "", "guid": "aku"},
+                {"expression": "開ける", "reading": "あける", "meaning": "to open (v.t.)", "tags": "", "guid": "akeru"},
+            ]
+        }
+        action_markdown = render_study_page(
+            "动作动词",
+            "按主题背。",
+            build_entries(action_rows, build_vocab.load_translation_cache(), build_vocab.load_zh_overrides()),
+        )
+
+        self.assertIn("| 日文 | 读音 | 中文 | 词性 | 类型 | 自他 | 等级 | 优先级 |", action_markdown)
+        self.assertIn("| 開く | あく | 开；打开 | 动词 | 五段动词 | 自動 | N5 | 1 |", action_markdown)
+        self.assertIn("| 開ける | あける | 打开 | 动词 | 一段动词 | 他動 | N5 | 1 |", action_markdown)
+
+        noun_rows = {
+            "N5": [
+                {"expression": "学校", "reading": "がっこう", "meaning": "school", "tags": "", "guid": "school"},
+            ]
+        }
+        noun_markdown = render_study_page(
+            "学校、考试、公司、职场、服务",
+            "按主题背。",
+            build_entries(noun_rows, build_vocab.load_translation_cache(), build_vocab.load_zh_overrides()),
+        )
+
+        self.assertNotIn("| 自他 |", noun_markdown)
 
     def test_study_page_adds_learning_notes_for_semantic_groups(self):
         rows_by_level = {

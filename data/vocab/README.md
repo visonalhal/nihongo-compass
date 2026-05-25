@@ -14,6 +14,7 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 - `known-issues.csv`：已知错误和防回归期望。
 - `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。
 - `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。
+- `verb-transitivity.csv`：动作动词的自他标记和当前词库内自他动词对。
 - `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。
 - `jlpt-n3-n4-n5.csv`：合并、去重、分类、可信状态展开后的本地词库。
 - `../../vocab/index.md`：Markdown 词表总入口。
@@ -61,6 +62,9 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 | `pos_guess` | 兼容字段；规则推断的词性。 |
 | `pos` | 词典事实层字段；当前等同 `pos_guess`。 |
 | `inflection_type` | 动词、形容词、副词等的细分类型。 |
+| `transitivity` | 动作动词自他标记：`自動`、`他動`、`自他`。 |
+| `transitivity_pair_id` | 当前词库内自他动词对的稳定分组 ID。 |
+| `transitivity_pair_group` | 自他动词对在 study 页归入的小类。 |
 | `study_domain` | 主背诵路径使用的统一主题。 |
 | `semantic_group` | study 页面内使用的二级语义小类。 |
 | `scene` | 保留的旧场景参考字段，不再作为 Markdown 主结构。 |
