@@ -934,8 +934,16 @@ class BuildVocabTest(unittest.TestCase):
             "N5": [
                 {"expression": "三", "reading": "さん", "meaning": "three", "tags": "", "guid": "three"},
                 {"expression": "一", "reading": "いち", "meaning": "one", "tags": "", "guid": "one"},
+                {"expression": "一つ", "reading": "ひとつ", "meaning": "one thing", "tags": "", "guid": "one-thing"},
                 {"expression": "ゼロ", "reading": "ゼロ", "meaning": "zero", "tags": "", "guid": "zero"},
                 {"expression": "二", "reading": "に", "meaning": "two", "tags": "", "guid": "two"},
+                {"expression": "二つ", "reading": "ふたつ", "meaning": "two things", "tags": "", "guid": "two-things"},
+                {"expression": "十", "reading": "じゅう", "meaning": "ten", "tags": "", "guid": "ten"},
+                {"expression": "十", "reading": "(〜を) とお", "meaning": "ten things", "tags": "", "guid": "ten-things"},
+                {"expression": "二十歳", "reading": "はたち", "meaning": "20 years old", "tags": "", "guid": "twenty-years-old"},
+                {"expression": "～歳", "reading": "～さい", "meaning": "~ years old", "tags": "", "guid": "age-suffix"},
+                {"expression": "グラム", "reading": "グラム", "meaning": "gram", "tags": "", "guid": "gram"},
+                {"expression": "半", "reading": "はん", "meaning": "half", "tags": "", "guid": "half"},
                 {"expression": "キロ; キロメートル", "reading": "キロ; キロメートル", "meaning": "(abbr.) kilo (kilometer)", "tags": "", "guid": "km"},
                 {"expression": "メートル", "reading": "メートル", "meaning": "meter", "tags": "", "guid": "meter"},
                 {"expression": "それ", "reading": "それ", "meaning": "that", "tags": "", "guid": "that"},
@@ -955,12 +963,32 @@ class BuildVocabTest(unittest.TestCase):
 
         entries = sort_entries(build_entries(rows_by_level))
         ordered = [entry["expression"] for entry in entries]
+        ordered_keys = [(entry["expression"], entry["reading"]) for entry in entries]
 
         def assert_subsequence(expected):
             positions = [ordered.index(expression) for expression in expected]
             self.assertEqual(positions, sorted(positions))
 
-        assert_subsequence(["ゼロ", "一", "二", "三", "メートル", "キロ; キロメートル"])
+        def assert_key_subsequence(expected):
+            positions = [ordered_keys.index(key) for key in expected]
+            self.assertEqual(positions, sorted(positions))
+
+        assert_key_subsequence([
+            ("ゼロ", "ゼロ"),
+            ("一", "いち"),
+            ("二", "に"),
+            ("三", "さん"),
+            ("十", "じゅう"),
+            ("一つ", "ひとつ"),
+            ("二つ", "ふたつ"),
+            ("十", "(〜を) とお"),
+            ("二十歳", "はたち"),
+            ("～歳", "～さい"),
+            ("グラム", "グラム"),
+            ("メートル", "メートル"),
+            ("キロ; キロメートル", "キロ; キロメートル"),
+            ("半", "はん"),
+        ])
         assert_subsequence(["これ", "それ", "あれ", "どれ", "上", "下"])
         assert_subsequence(["いい; よい", "悪い", "大きい", "小さい", "暑い", "寒い"])
 
