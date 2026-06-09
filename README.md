@@ -10,7 +10,7 @@
 - `03-verbs.md` - 动词活用全表
 - `04-particles.md` - 助词体系
 - `grammar/index.md` - N3 语法金字塔总览
-- `grammar/01-foundation.md` 到 `grammar/09-index-drills.md` - 第五章语法小章节
+- `grammar/01-foundation.md` 到 `grammar/10-small-particles.md` - 第五章语法小章节和专项复盘
 - `06-vocab-kanji.md` - 高频词汇和汉字
 - `07-reading.md` - 阅读题型和解题方法
 - `08-listening.md` - 听力场景和陷阱
@@ -20,7 +20,7 @@
 
 ## 使用方式
 
-建议先阅读 `00-roadmap.md` 建立整体路线，再用 `01-checklist.md` 做自测。基础薄弱时先补 `02-foundation.md` 到 `04-particles.md`，之后先看 `grammar/index.md` 的金字塔总览，再进入 `grammar/01-foundation.md` 到 `grammar/09-index-drills.md` 的语法小章节，最后推进词汇、阅读、听力和综合练习。
+建议先阅读 `00-roadmap.md` 建立整体路线，再用 `01-checklist.md` 做自测。基础薄弱时先补 `02-foundation.md` 到 `04-particles.md`，小助词薄弱时单独回看 `grammar/10-small-particles.md`。之后先看 `grammar/index.md` 的金字塔总览，再进入 `grammar/01-foundation.md` 到 `grammar/10-small-particles.md` 的语法小章节，最后推进词汇、阅读、听力和综合练习。
 
 ## 3. 使用 Checklist
 
