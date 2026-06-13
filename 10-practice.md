@@ -7,6 +7,7 @@
 | 动词活用 | 10 | 查 `て形`、`ない形`、可能、被动、使役被动 |
 | 助词和复合表达 | 10 | 查基础助词和 `について/によって` 等 |
 | 语法句型 | 10 | 查 N3 高频句型接续和语感 |
+| 语序专项 | 60 | 查 `文の組み立て`，重点训练固定框架、助词绑定、名词修饰块；题库见 [`practice/n3-word-order-bank.md`](practice/n3-word-order-bank.md) |
 | 阅读逻辑 | 7 | 查原因、转折、让步、接续词、指示词、态度 |
 | 听力判断 | 7 | 查最终决定、委婉表达、数字修正、接续词修正 |
 
@@ -99,6 +100,7 @@
 | 词汇分类专项 | `VOCAB-GROUP` 连续错 3 次 | 查 `study_domain/semantic_group/exam_signal`，必要时回 `data/vocab/taxonomy.csv`。 |
 | 语法接续专项 | `GRAMMAR-CONN` 连续错 3 次 | 回 `grammar/01-foundation.md` 和对应小章判断卡。 |
 | 语法语感专项 | `GRAMMAR-NUANCE` 连续错 3 次 | 写近义对比：为什么不是另一个选项。 |
+| 语序专项 | `GRAMMAR-WORD-ORDER` 连续错 3 次 | 做 [`practice/n3-word-order-bank.md`](practice/n3-word-order-bank.md)，每题只写固定框架、小块拆分、最终顺序。 |
 | 阅读逻辑专项 | `READING-LOGIC` 连续错 3 次 | 回 `07-reading.md` 指示词、接续词、作者态度训练卡。 |
 | 听力陷阱专项 | `LISTENING-TRAP` 连续错 3 次 | 回 `08-listening.md` 最终决定、数字修正、委婉拒绝训练卡。 |
 
