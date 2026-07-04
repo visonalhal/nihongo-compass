@@ -25,6 +25,7 @@ Study 页是学习路径，不是词典导出。发现一个错词时，应该�
 | 页面 | 用途 |
 |---|---|
 | [易混汉字和读音](review/kanji-reading-confusions.md) | 同音、近形、多读音线索。 |
+| [高频组合词根](review/high-frequency-compound-roots.md) | 高频复合动词和组合词按核心图像复盘。 |
 
 ## 主题分布
 
