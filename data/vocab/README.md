@@ -1,4 +1,4 @@
-# JLPT N3/N4/N5 本地词库
+# JLPT N2/N3/N4/N5 本地词库
 
 数据源：open-anki-jlpt-decks，MIT License。
 固定来源 commit：`1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0`。
@@ -7,18 +7,19 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 
 ## 文件
 
-- `raw/open-anki-jlpt-decks/n3.csv`、`n4.csv`、`n5.csv`：原始 CSV。
+- `raw/open-anki-jlpt-decks/n2.csv`、`n3.csv`、`n4.csv`、`n5.csv`：原始 CSV。
 - `manual-meanings.csv`：人工确认的中文释义覆盖表，只放人工校对或例外修正。
 - `review-status.csv`：人工校对状态、错误标签和考试识别信号。
+- `n2-quality-review.csv`：N2 全量词汇释义和分类审查表，覆盖正式 `study_domain` / `semantic_group`。
 - `mnemonics.csv`：记忆梗和易混说明，不进入 `meaning_zh`。
 - `known-issues.csv`：已知错误和防回归期望。
 - `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。
 - `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。
 - `verb-transitivity.csv`：动作动词的自他标记和当前词库内自他动词对。
 - `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。
-- `jlpt-n3-n4-n5.csv`：合并、去重、分类、可信状态展开后的本地词库。
+- `jlpt-n2-n3-n4-n5.csv`：合并、去重、分类、可信状态展开后的本地词库。
 - `../../vocab/index.md`：Markdown 词表总入口。
-- `../../vocab/study/`：融合 N3/N4/N5 后按主题拆分的主背诵页。
+- `../../vocab/study/`：融合 N2/N3/N4/N5 后按主题拆分的主背诵页。
 - `../../vocab/all.md`：合并后的全量 Markdown 总表。
 - `../../vocab/reference/`：按词性和活用类型分组的查表页。
 - `../../vocab/review/`：专项复盘页。
@@ -27,30 +28,31 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 
 ## 统计
 
-- 合并去重后：3524 词。
+- 合并去重后：5333 词。
 - N5: 718 词。
 - N4: 666 词。
 - N3: 2140 词。
+- N2: 1809 词。
 
 ## 主题分布
 
 | 主题 | 数量 |
 |---|---|
-| 生活/身体/家庭/住所 | 207 |
-| 人际/沟通/情绪/态度 | 272 |
-| 学校/考试/公司/职场/服务 | 283 |
-| 时间/数字/交通/购物/餐饮 | 385 |
-| 动作动词 | 719 |
-| 性质/状态/形容词/副词 | 378 |
-| 阅读抽象词/因果/变化/评价/比较 | 721 |
-| 自然/动物/天气/物品 | 403 |
-| 方位/数量/助数词 | 156 |
+| 生活/身体/家庭/住所 | 281 |
+| 人际/沟通/情绪/态度 | 448 |
+| 学校/考试/公司/职场/服务 | 360 |
+| 时间/数字/交通/购物/餐饮 | 597 |
+| 动作动词 | 952 |
+| 性质/状态/形容词/副词 | 450 |
+| 阅读抽象词/因果/变化/评价/比较 | 1219 |
+| 自然/动物/天气/物品 | 789 |
+| 方位/数量/助数词 | 237 |
 
 ## 字段说明
 
 | 字段 | 含义 |
 |---|---|
-| `level` | 去重后的最低等级，N5 优先于 N4，N4 优先于 N3。 |
+| `level` | 去重后的最低等级，N5 优先于 N4，N4 优先于 N3，N3 优先于 N2。 |
 | `seen_in_levels` | 原始来源里出现过的等级。 |
 | `candidate_levels` | 来源层字段；保留所有候选等级，当前等同 `seen_in_levels`。 |
 | `source` | 去重后采用的主来源。 |
@@ -98,3 +100,4 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 - `mnemonic_zh` 只回答“怎么用荒唐但有效的方式记住它”。
 - `confusion_note` 记录易混词、搭配、接续和自他动词边界。
 - 新人工释义写入 `manual-meanings.csv`，不要再把 `zh-overrides.csv` 当人工主表。
+- N2 全量质量审查写入 `n2-quality-review.csv`；只有 `meaning_status=reviewed` 且 `classification_status=reviewed` 的 N2 行才会被标记为 `n2_vocab_quality:reviewed`。

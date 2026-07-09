@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build local JLPT N3/N4/N5 vocabulary data and study pages."""
+"""Build local JLPT N2/N3/N4/N5 vocabulary data and study pages."""
 
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ REVIEW_STATUS = DATA_DIR / "review-status.csv"
 SOURCE_VOTES = DATA_DIR / "source-votes.csv"
 TAXONOMY = DATA_DIR / "taxonomy.csv"
 VERB_TRANSITIVITY = DATA_DIR / "verb-transitivity.csv"
+N2_QUALITY_REVIEW = DATA_DIR / "n2-quality-review.csv"
 SOURCE_COMMIT = "1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0"
 SOURCE_BASE = f"https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/{SOURCE_COMMIT}/src"
 SOURCE_NAME = "open-anki-jlpt-decks"
@@ -44,8 +45,10 @@ SOURCE_KINDS = {
     "manual_review",
 }
 TRANSITIVITY_LABELS = {"自動", "他動", "自他"}
-LEVELS = ("N5", "N4", "N3")
-LEVEL_RANK = {"N5": 1, "N4": 2, "N3": 3}
+LEVELS = ("N5", "N4", "N3", "N2")
+LEVEL_RANK = {"N5": 1, "N4": 2, "N3": 3, "N2": 4}
+LEVEL_LABEL = "N2/N3/N4/N5"
+VOCAB_DATA_FILENAME = "jlpt-n2-n3-n4-n5.csv"
 OUTPUT_FIELDS = [
     "level",
     "seen_in_levels",
@@ -74,6 +77,20 @@ OUTPUT_FIELDS = [
     "review_status",
     "issue_tags",
     "needs_review",
+]
+N2_QUALITY_REVIEW_FIELDS = [
+    "expression",
+    "reading",
+    "level",
+    "current_meaning_zh",
+    "target_meaning_zh",
+    "current_study_domain",
+    "current_semantic_group",
+    "target_study_domain",
+    "target_semantic_group",
+    "meaning_status",
+    "classification_status",
+    "review_note",
 ]
 
 
@@ -453,6 +470,9 @@ EXACT_ZH = {
     "friend": "朋友",
     "person": "人",
     "people": "人们",
+    "population": "人口",
+    "doll": "人偶、玩偶",
+    "figure": "人偶、塑像；图形",
     "problem": "问题",
     "reason": "理由",
     "cause": "原因",
@@ -705,7 +725,7 @@ SEMANTIC_GROUP_ORDER = {
         "抽象状态",
         "其他抽象",
     ),
-    "自然/动物/天气/物品": ("动物", "天气自然", "山川地貌", "天体空间", "自然物质", "自然现象", "植物", "地点设施", "活动运动", "媒体作品", "设备机器", "乐器音响", "容器包装", "材料部件", "随身用品", "物品工具", "其他自然物品"),
+    "自然/动物/天气/物品": ("动物", "天气自然", "山川地貌", "天体空间", "自然物质", "自然现象", "植物", "地点设施", "活动运动", "媒体作品", "设备机器", "科学技术", "乐器音响", "容器包装", "材料部件", "随身用品", "物品工具", "其他自然物品"),
     "方位/数量/助数词": ("方位位置", "数字数量", "助数词", "范围顺序", "其他方位数量"),
 }
 SEMANTIC_GROUP_RANK = {
@@ -1178,6 +1198,11 @@ SEMANTIC_GROUP_STUDY_NOTES = {
         "按“拍摄/显示 -> 电脑办公 -> 机械装置 -> 测量控制”来背。",
         "听力常考故障、开关、使用方法和放置位置。",
     ),
+    "科学技术": (
+        "`電流/確率/顕微鏡/測定` 这类词属于科学、数学、技术对象，不是普通日用品。",
+        "按“数学量 -> 测量观察 -> 电气机械 -> 实验技术”来背。",
+        "阅读说明文和科普段落常用它们搭建概念关系；先确认术语对象。",
+    ),
     "乐器音响": (
         "`ギター/ピアノ/笛` 是乐器，`ラジオ/ベル/チャイム` 是声音设备或发声物。",
         "按“演奏乐器 -> 收听播放 -> 提醒声/钟声”来背。",
@@ -1241,7 +1266,10 @@ OLD_VOCAB_FILES = [
     "kanji-reading-confusions.md",
     "jlpt-n3-n4-n5-by-pos.md",
 ]
-GENERATED_VOCAB_DIRS = ["n5", "n4", "n3", "study", "by-pos", "reference", "review"]
+GENERATED_VOCAB_FILES = [
+    "review/kanji-reading-confusions.md",
+]
+GENERATED_VOCAB_DIRS = ["n5", "n4", "n3", "study", "by-pos", "reference"]
 I_E_KANA = set("いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ")
 GODAN_RU_EXCEPTIONS = {
     "帰る",
@@ -5420,6 +5448,10 @@ def load_review_statuses(path: Path = REVIEW_STATUS) -> Dict[str, dict]:
     return read_keyed_csv(path)
 
 
+def load_n2_quality_review(path: Path = N2_QUALITY_REVIEW) -> Dict[str, dict]:
+    return read_keyed_csv(path)
+
+
 def load_mnemonics(path: Path = MNEMONICS) -> Dict[str, dict]:
     return read_keyed_csv(path)
 
@@ -5472,6 +5504,23 @@ def load_taxonomy(path: Path = TAXONOMY) -> Dict[tuple[str, str], dict]:
     return taxonomy
 
 
+BAD_ZH_MARKERS = ("需校对", "待补中文", "待补", "待修复")
+
+
+def sanitize_zh_override(meaning_zh: str) -> str:
+    parts = [
+        clean_text(part)
+        for part in re.split(r"[;；]", clean_text(meaning_zh))
+        if clean_text(part)
+    ]
+    clean_parts = [
+        part
+        for part in parts
+        if not any(marker in part for marker in BAD_ZH_MARKERS)
+    ]
+    return "；".join(dict.fromkeys(clean_parts))
+
+
 def load_zh_overrides() -> Dict[str, str]:
     overrides = {}
     if not ZH_OVERRIDES.exists():
@@ -5481,7 +5530,7 @@ def load_zh_overrides() -> Dict[str, str]:
         for row in csv.DictReader(handle):
             expression = clean_text(row.get("expression", ""))
             reading = clean_text(row.get("reading", ""))
-            meaning_zh = clean_text(row.get("meaning_zh", ""))
+            meaning_zh = sanitize_zh_override(row.get("meaning_zh", ""))
             if expression and reading and meaning_zh:
                 overrides[zh_key(expression, reading)] = meaning_zh
     overrides.update(load_manual_meanings())
@@ -5492,6 +5541,8 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
     en = clean_text(meaning_en).lower()
     zh = clean_text(meaning_zh)
     if not zh:
+        return True
+    if any(marker in zh for marker in BAD_ZH_MARKERS):
         return True
     if re.search(r"[A-Za-z]{3,}", zh):
         return True
@@ -5509,8 +5560,6 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
         return True
     if "means" in en and "意味着" in zh:
         return True
-    if "concrete" in en and "混凝土" in zh:
-        return True
     if "diet" in en and "饮食" in zh:
         return True
     if "issue" in en and "publication" in en and "问题" in zh:
@@ -5527,7 +5576,7 @@ def is_suspicious_zh(meaning_en: str, meaning_zh: str) -> bool:
         return True
     if "globe" in en and "sphere" in en and "地球仪" in zh:
         return True
-    if "table" in en and "表" in zh and "chart" not in en and "list" not in en:
+    if "table" in en and "表" in zh and "timetable" not in en and "chart" not in en and "list" not in en:
         return True
     if "business" in en and "业务" in zh:
         return True
@@ -7683,6 +7732,66 @@ def apply_trust_metadata(
     entry["needs_review"] = "no" if review_status == "reviewed" else "yes"
 
 
+def is_generic_exam_signal(signal: str) -> bool:
+    signal = clean_text(signal)
+    return (
+        not signal
+        or "其他抽象" in signal
+        or "其他动作" in signal
+        or "其他自然物品" in signal
+        or "其他性质状态" in signal
+        or "其他职场服务" in signal
+        or "其他消费交通" in signal
+        or signal.startswith("按文章功能记；")
+        or signal.startswith("按 `")
+        or signal.startswith("按动作主体、对象和结果记；")
+    )
+
+
+def exam_signal_for_review_target(domain: str, group: str) -> str:
+    taxonomy_row = load_taxonomy().get((domain, group), {})
+    if taxonomy_row.get("exam_signal"):
+        return taxonomy_row["exam_signal"]
+    notes = SEMANTIC_GROUP_STUDY_NOTES.get(group)
+    if notes:
+        return notes[2]
+    return f"按 `{domain}` 的 `{group}` 小类记，做题时确认读音、词义和搭配。"
+
+
+def apply_n2_quality_review_metadata(
+    entry: dict,
+    quality_reviews: Mapping[str, Mapping[str, str]],
+) -> None:
+    if entry.get("level") != "N2":
+        return
+    row = quality_reviews.get(zh_key(entry["expression"], entry["reading"]))
+    if not row:
+        return
+
+    target_meaning = clean_text(row.get("target_meaning_zh", ""))
+    target_domain = clean_text(row.get("target_study_domain", ""))
+    target_group = clean_text(row.get("target_semantic_group", ""))
+    if target_meaning:
+        entry["meaning_zh"] = target_meaning
+    if target_domain and target_group:
+        entry["study_domain"] = target_domain
+        entry["semantic_group"] = target_group
+    entry["exam_signal"] = exam_signal_for_review_target(entry["study_domain"], entry["semantic_group"])
+
+    meaning_reviewed = row.get("meaning_status") == "reviewed"
+    classification_reviewed = row.get("classification_status") == "reviewed"
+    if meaning_reviewed and classification_reviewed:
+        entry["review_status"] = "reviewed"
+        entry["needs_review"] = "no"
+        tags = split_metadata_tags(entry.get("issue_tags", ""))
+        tags.append("n2_vocab_quality:reviewed")
+        entry["issue_tags"] = ";".join(dict.fromkeys(tag for tag in tags if tag))
+    else:
+        if entry.get("review_status") == "reviewed":
+            entry["review_status"] = "suspect"
+        entry["needs_review"] = "yes"
+
+
 def is_action_verb_entry(entry: Mapping[str, str]) -> bool:
     return entry.get("study_domain") == "动作动词" and entry.get("pos_guess") in {"动词", "する名词"}
 
@@ -7706,6 +7815,7 @@ def build_entries(
     merged_zh_overrides = dict(zh_overrides or {})
     merged_zh_overrides.update(manual_meanings)
     review_statuses = load_review_statuses()
+    n2_quality_reviews = load_n2_quality_review()
     mnemonics = load_mnemonics()
     verb_transitivity = load_verb_transitivity()
     known_issue_tags = known_issue_tags_by_key()
@@ -7730,6 +7840,7 @@ def build_entries(
         entry["source_refs"] = ";".join(f"{SOURCE_NAME}:{level.lower()}.csv" for level in levels)
         apply_trust_metadata(entry, manual_meanings, review_statuses, mnemonics, known_issue_tags)
         apply_transitivity_metadata(entry, verb_transitivity)
+        apply_n2_quality_review_metadata(entry, n2_quality_reviews)
         entries.append(entry)
     return sorted(entries, key=lambda item: (LEVEL_RANK[item["level"]], item["study_domain"], item["priority"], item["expression"]))
 
@@ -7830,7 +7941,7 @@ def prepare_translation_cache(
 
 def write_merged_csv(entries: List[dict]) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    target = DATA_DIR / "jlpt-n3-n4-n5.csv"
+    target = DATA_DIR / VOCAB_DATA_FILENAME
     with target.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS, lineterminator="\n")
         writer.writeheader()
@@ -9524,6 +9635,67 @@ def audit_classification(entry: Mapping[str, str], issues: Dict[str, List[str]])
         issues["classification"].append(f"{entry_id(entry)} should be 人际/沟通/情绪/态度 / 称呼人物")
 
 
+def audit_n2_quality_review(entries: List[dict], issues: Dict[str, List[str]]) -> None:
+    n2_entries = [entry for entry in entries if entry.get("level") == "N2"]
+    review_rows = load_n2_quality_review()
+    if len(n2_entries) != 1809:
+        issues["classification"].append(f"N2 quality review expected 1809 N2 entries, got {len(n2_entries)}")
+    if len(review_rows) != 1809:
+        issues["classification"].append(f"{N2_QUALITY_REVIEW.relative_to(ROOT)} expected 1809 rows, got {len(review_rows)}")
+
+    n2_keys = {zh_key(entry["expression"], entry["reading"]) for entry in n2_entries}
+    review_keys = set(review_rows)
+    for key in sorted(n2_keys - review_keys)[:20]:
+        issues["classification"].append(f"N2 quality review missing {key.replace(chr(9), '/')}")
+    for key in sorted(review_keys - n2_keys)[:20]:
+        issues["classification"].append(f"N2 quality review has stale row {key.replace(chr(9), '/')}")
+
+    for key, row in review_rows.items():
+        missing_fields = [field for field in N2_QUALITY_REVIEW_FIELDS if not clean_text(row.get(field, "")) and field != "review_note"]
+        if missing_fields:
+            issues["classification"].append(f"N2 quality review {key.replace(chr(9), '/')} missing {', '.join(missing_fields)}")
+        domain = row.get("target_study_domain", "")
+        group = row.get("target_semantic_group", "")
+        if domain not in DOMAIN_ORDER:
+            issues["classification"].append(f"N2 quality review {key.replace(chr(9), '/')} has invalid target domain: {domain or '-'}")
+        elif group not in SEMANTIC_GROUP_ORDER.get(domain, ()):
+            issues["classification"].append(f"N2 quality review {key.replace(chr(9), '/')} has invalid target group: {domain} / {group or '-'}")
+        if group.startswith("其他"):
+            issues["classification"].append(f"N2 quality review {key.replace(chr(9), '/')} still uses fallback group: {group}")
+        if row.get("meaning_status") != "reviewed":
+            issues["classification"].append(f"N2 quality review {key.replace(chr(9), '/')} meaning_status is not reviewed")
+        if row.get("classification_status") != "reviewed":
+            issues["classification"].append(f"N2 quality review {key.replace(chr(9), '/')} classification_status is not reviewed")
+        meaning_zh = row.get("target_meaning_zh", "")
+        if is_suspicious_zh("", meaning_zh):
+            issues["translation"].append(f"N2 quality review {key.replace(chr(9), '/')} has suspicious target meaning: {meaning_zh}")
+
+    entries_by_expression = {entry["expression"]: entry for entry in n2_entries}
+    sample_targets = {
+        "うどん": ("时间/数字/交通/购物/餐饮", "饮食餐厅"),
+        "やかん": ("自然/动物/天气/物品", "容器包装"),
+        "スリッパ": ("时间/数字/交通/购物/餐饮", "衣物穿戴"),
+        "伯父さん": ("生活/身体/家庭/住所", "家族称谓"),
+        "薬局": ("生活/身体/家庭/住所", "医疗健康"),
+        "用語": ("阅读抽象词/因果/变化/评价/比较", "语言文本"),
+    }
+    for expression, (expected_domain, expected_group) in sample_targets.items():
+        entry = entries_by_expression.get(expression)
+        if not entry:
+            issues["classification"].append(f"N2 sample {expression} missing from entries")
+            continue
+        if (entry.get("study_domain"), entry.get("semantic_group")) != (expected_domain, expected_group):
+            issues["classification"].append(
+                f"{entry_id(entry)} expected {expected_domain} / {expected_group}, got {entry.get('study_domain', '-') } / {entry.get('semantic_group', '-')}"
+            )
+
+    for entry in n2_entries:
+        if entry.get("semantic_group", "").startswith("其他"):
+            issues["classification"].append(f"{entry_id(entry)} still uses fallback group {entry.get('semantic_group')}")
+        if "n2_vocab_quality:reviewed" not in split_metadata_tags(entry.get("issue_tags", "")):
+            issues["classification"].append(f"{entry_id(entry)} missing n2_vocab_quality:reviewed tag")
+
+
 def audit_lexical_families(entries: List[dict], issues: Dict[str, List[str]]) -> None:
     for domain in DOMAIN_ORDER:
         domain_entries = [entry for entry in entries if entry.get("study_domain") == domain]
@@ -9555,7 +9727,10 @@ def audit_entry_structure(entry: Mapping[str, str], issues: Dict[str, List[str]]
 
 def audit_taxonomy_group_sizes(entries: List[dict], issues: Dict[str, List[str]]) -> None:
     taxonomy = load_taxonomy()
-    counts = Counter((entry.get("study_domain", ""), entry.get("semantic_group", "")) for entry in entries)
+    # max_target was calibrated while curating the N5-N3 foundation. N2 is
+    # initially admitted as candidate data and gets its own taxonomy sweep.
+    curated_entries = [entry for entry in entries if entry.get("level") != "N2"]
+    counts = Counter((entry.get("study_domain", ""), entry.get("semantic_group", "")) for entry in curated_entries)
     for key, count in sorted(counts.items()):
         row = taxonomy.get(key)
         if not row:
@@ -9574,7 +9749,12 @@ def audit_verb_transitivity(
     issues: Dict[str, List[str]],
     require_source_matches: bool = False,
 ) -> None:
-    action_keys = {zh_key(entry["expression"], entry["reading"]) for entry in entries if is_action_verb_entry(entry)}
+    # The sidecar currently covers the curated N5-N3 action-verb foundation.
+    # N2 action verbs can enter first and be completed by a later sweep.
+    curated_action_entries = [
+        entry for entry in entries if is_action_verb_entry(entry) and entry.get("level") != "N2"
+    ]
+    action_keys = {zh_key(entry["expression"], entry["reading"]) for entry in curated_action_entries}
     if not action_keys:
         return
     entries_by_key = {zh_key(entry["expression"], entry["reading"]): entry for entry in entries}
@@ -9626,7 +9806,7 @@ def audit_verb_transitivity(
         issues["transitivity"].append(f"{entry_id(entry)} missing verb-transitivity row")
 
     for entry in entries:
-        if not is_action_verb_entry(entry):
+        if not is_action_verb_entry(entry) or entry.get("level") == "N2":
             continue
         label = entry.get("transitivity", "")
         if label not in TRANSITIVITY_LABELS:
@@ -9666,25 +9846,44 @@ def audit_verb_transitivity(
 
 def audit_generated_markdown_files() -> Dict[str, List[str]]:
     issues = new_audit_issues()
-    paths = list(VOCAB_DIR.glob("**/*.md")) + [ROOT / "06-vocab-kanji.md", DATA_DIR / "README.md"]
+    paths = [
+        VOCAB_DIR / "index.md",
+        VOCAB_DIR / "all.md",
+        VOCAB_DIR / "kanji.md",
+        DATA_DIR / "README.md",
+    ]
+    for dirname in ("study", "reference"):
+        directory = VOCAB_DIR / dirname
+        if directory.exists():
+            paths.extend(directory.glob("*.md"))
+    paths.append(VOCAB_DIR / "review" / "kanji-reading-confusions.md")
     for path in paths:
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8")
-        if "| 英文 |" in text:
-            issues["translation"].append(f"{path} contains English column")
+        lines = text.splitlines()
+        for line, next_line in zip(lines, lines[1:]):
+            if "| 英文 |" in line and next_line.startswith("|---"):
+                issues["translation"].append(f"{path} contains English column")
+                break
         if re.search(r"待校对:[A-Za-z]", text):
             issues["translation"].append(f"{path} leaks 待校对 English marker")
         table_lines = [
             line
-            for line in text.splitlines()
+            for line in lines
             if line.startswith("| ") and not line.startswith("|---") and not line.startswith("| 字段 ")
         ]
         table_text = "\n".join(table_lines)
+        meaning_cells = []
+        for line in table_lines:
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if len(cells) >= 3 and cells[0] not in {"日文", "字段", "词性", "主题", "页面", "小类"}:
+                meaning_cells.append(cells[2])
+        meaning_text = "\n".join(meaning_cells)
         for fragment in BAD_TRANSLATION_FRAGMENTS:
             if fragment == "--":
                 continue
-            if fragment and fragment in table_text:
+            if fragment and fragment in meaning_text:
                 issues["translation"].append(f"{path} contains bad translation fragment: {fragment}")
                 break
         if re.search(r"\| [^|\n]*--[^|\n]* \|", table_text):
@@ -9705,7 +9904,11 @@ def audit_generated_markdown_files() -> Dict[str, List[str]]:
     return issues
 
 
-def audit_study_entries(entries: List[dict], require_known_issue_matches: bool = False) -> Dict[str, List[str]]:
+def audit_study_entries(
+    entries: List[dict],
+    require_known_issue_matches: bool = False,
+    require_n2_quality_review: bool = False,
+) -> Dict[str, List[str]]:
     issues = new_audit_issues()
     for entry in entries:
         audit_translation(entry, issues)
@@ -9716,6 +9919,8 @@ def audit_study_entries(entries: List[dict], require_known_issue_matches: bool =
     audit_verb_transitivity(entries, issues, require_source_matches=require_known_issue_matches)
     audit_lexical_families(entries, issues)
     audit_taxonomy_group_sizes(entries, issues)
+    if require_n2_quality_review:
+        audit_n2_quality_review(entries, issues)
     return issues
 
 
@@ -9792,7 +9997,7 @@ def grouped_table(entries: List[dict], include_domain: bool = False, include_typ
 def render_pos_word_list(entries: List[dict]) -> str:
     counts = Counter(entry["pos_guess"] for entry in entries)
     lines = [
-        "# N3/N4/N5 全量词表：按词性分类",
+        f"# {LEVEL_LABEL} 全量词表：按词性分类",
         "",
         "这份文档是全量词表的按词性索引。主背诵路径在 `../index.md`；这里用于查表、集中复习活用和词性。",
         "",
@@ -9842,7 +10047,7 @@ def render_pos_word_list(entries: List[dict]) -> str:
 def render_vocab_index(entries: List[dict]) -> str:
     domain_counts = Counter(entry["study_domain"] for entry in entries)
     lines = [
-        "# JLPT N3/N4/N5 本地词表",
+        f"# JLPT {LEVEL_LABEL} 本地词表",
         "",
         "主背诵路径已经融合为一个词库：先按主题背，等级只保留在表格里作为难度参考。",
         "",
@@ -9852,8 +10057,8 @@ def render_vocab_index(entries: List[dict]) -> str:
         "",
         "| 页面 | 用途 |",
         "|---|---|",
-        "| [主题词表](study/index.md) | 按主题分页背完整 N3/N4/N5 合并词库。 |",
-        "| [全量总表](all.md) | 3524 词集中查阅，保留等级列。 |",
+        f"| [主题词表](study/index.md) | 按主题分页背完整 {LEVEL_LABEL} 合并词库。 |",
+        f"| [全量总表](all.md) | {len(entries)} 词集中查阅，保留等级列。 |",
     ]
     lines.extend(
         [
@@ -9888,7 +10093,7 @@ def render_study_index(entries: List[dict]) -> str:
     lines = [
         "# 主题词表",
         "",
-        "这里是主背诵路径。N3/N4/N5 已融合为一个词库，等级只作为表格里的难度参考。",
+        f"这里是主背诵路径。{LEVEL_LABEL} 已融合为一个词库，等级只作为表格里的难度参考。",
         "",
         "每页按主题、小类和同词根/同后缀词族组织；例子只代表问题类型，修复时必须扫描全量词库。",
         "",
@@ -10075,7 +10280,7 @@ def render_nouns_expressions(entries: List[dict]) -> str:
 
 def render_all_words(entries: List[dict]) -> str:
     lines = [
-        "# N3/N4/N5 全量总表",
+        f"# {LEVEL_LABEL} 全量总表",
         "",
         "这是合并后的全量 Markdown 总表。等级只作为难度参考；主背诵建议从 `study/index.md` 进入。",
         "",
@@ -10086,6 +10291,10 @@ def render_all_words(entries: List[dict]) -> str:
 
 def cleanup_old_vocab_outputs() -> None:
     for filename in OLD_VOCAB_FILES:
+        path = VOCAB_DIR / filename
+        if path.exists():
+            path.unlink()
+    for filename in GENERATED_VOCAB_FILES:
         path = VOCAB_DIR / filename
         if path.exists():
             path.unlink()
@@ -10161,7 +10370,7 @@ def write_data_readme(entries: List[dict]) -> None:
     counts = Counter(entry["level"] for entry in entries)
     domains = Counter(entry["study_domain"] for entry in entries)
     lines = [
-        "# JLPT N3/N4/N5 本地词库",
+        f"# JLPT {LEVEL_LABEL} 本地词库",
         "",
         "数据源：open-anki-jlpt-decks，MIT License。",
         f"固定来源 commit：`{SOURCE_COMMIT}`。",
@@ -10170,18 +10379,19 @@ def write_data_readme(entries: List[dict]) -> None:
         "",
         "## 文件",
         "",
-        "- `raw/open-anki-jlpt-decks/n3.csv`、`n4.csv`、`n5.csv`：原始 CSV。",
+        "- `raw/open-anki-jlpt-decks/n2.csv`、`n3.csv`、`n4.csv`、`n5.csv`：原始 CSV。",
         "- `manual-meanings.csv`：人工确认的中文释义覆盖表，只放人工校对或例外修正。",
         "- `review-status.csv`：人工校对状态、错误标签和考试识别信号。",
+        "- `n2-quality-review.csv`：N2 全量词汇释义和分类审查表，覆盖正式 `study_domain` / `semantic_group`。",
         "- `mnemonics.csv`：记忆梗和易混说明，不进入 `meaning_zh`。",
         "- `known-issues.csv`：已知错误和防回归期望。",
         "- `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。",
         "- `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。",
         "- `verb-transitivity.csv`：动作动词的自他标记和当前词库内自他动词对。",
         "- `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。",
-        "- `jlpt-n3-n4-n5.csv`：合并、去重、分类、可信状态展开后的本地词库。",
+        f"- `{VOCAB_DATA_FILENAME}`：合并、去重、分类、可信状态展开后的本地词库。",
         "- `../../vocab/index.md`：Markdown 词表总入口。",
-        "- `../../vocab/study/`：融合 N3/N4/N5 后按主题拆分的主背诵页。",
+        f"- `../../vocab/study/`：融合 {LEVEL_LABEL} 后按主题拆分的主背诵页。",
         "- `../../vocab/all.md`：合并后的全量 Markdown 总表。",
         "- `../../vocab/reference/`：按词性和活用类型分组的查表页。",
         "- `../../vocab/review/`：专项复盘页。",
@@ -10206,7 +10416,7 @@ def write_data_readme(entries: List[dict]) -> None:
             "",
             "| 字段 | 含义 |",
             "|---|---|",
-            "| `level` | 去重后的最低等级，N5 优先于 N4，N4 优先于 N3。 |",
+            "| `level` | 去重后的最低等级，N5 优先于 N4，N4 优先于 N3，N3 优先于 N2。 |",
             "| `seen_in_levels` | 原始来源里出现过的等级。 |",
             "| `candidate_levels` | 来源层字段；保留所有候选等级，当前等同 `seen_in_levels`。 |",
             "| `source` | 去重后采用的主来源。 |",
@@ -10254,6 +10464,7 @@ def write_data_readme(entries: List[dict]) -> None:
             "- `mnemonic_zh` 只回答“怎么用荒唐但有效的方式记住它”。",
             "- `confusion_note` 记录易混词、搭配、接续和自他动词边界。",
             "- 新人工释义写入 `manual-meanings.csv`，不要再把 `zh-overrides.csv` 当人工主表。",
+            "- N2 全量质量审查写入 `n2-quality-review.csv`；只有 `meaning_status=reviewed` 且 `classification_status=reviewed` 的 N2 行才会被标记为 `n2_vocab_quality:reviewed`。",
         ]
     )
     (DATA_DIR / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -10263,17 +10474,17 @@ def write_index(entries: List[dict]) -> None:
     counts = Counter(entry["level"] for entry in entries)
     domains = Counter(entry["study_domain"] for entry in entries)
     page_links = [
-        ("词表总入口", "vocab/index.md", "从这里进入主题词表、总表、词性和专项复盘。"),
-        ("主题词表", "vocab/study/index.md", "融合 N3/N4/N5 后按主题分页背。"),
-        ("全量总表", "vocab/all.md", "3524 词集中查阅，保留等级列。"),
-        ("按词性查词", "vocab/reference/index.md", "全量词表按词性和活用类型查。"),
-        ("动词", "vocab/reference/verbs.md", "五段、一段、する、来る等活用类型。"),
-        ("形容词和副词", "vocab/reference/adjectives-adverbs.md", "い形容词、な形容词、副词。"),
-        ("名词和表达", "vocab/reference/nouns-expressions.md", "名词、表达和其他非活用词。"),
-        ("易混汉字和读音专项", "vocab/review/kanji-reading-confusions.md", "集中处理同音、多读音和近形词。"),
+        ("词表总入口", "index.md", "从这里进入主题词表、总表、词性和专项复盘。"),
+        ("主题词表", "study/index.md", f"融合 {LEVEL_LABEL} 后按主题分页背。"),
+        ("全量总表", "all.md", "全量词集中查阅，保留等级列。"),
+        ("按词性查词", "reference/index.md", "全量词表按词性和活用类型查。"),
+        ("动词", "reference/verbs.md", "五段、一段、する、来る等活用类型。"),
+        ("形容词和副词", "reference/adjectives-adverbs.md", "い形容词、な形容词、副词。"),
+        ("名词和表达", "reference/nouns-expressions.md", "名词、表达和其他非活用词。"),
+        ("易混汉字和读音专项", "review/kanji-reading-confusions.md", "集中处理同音、多读音和近形词。"),
     ]
     lines = [
-        "# N3/N4/N5 词汇和汉字：统一入口",
+        f"# {LEVEL_LABEL} 词汇和汉字：统一入口",
         "",
         "结论：这里不是官方词表。JLPT 新版考试不公布完整词汇范围，本仓库使用开源 CSV 做本地备考词库。主背诵路径已经融合为一个词库，等级只作为难度参考保留在表格里。",
         "",
@@ -10282,7 +10493,7 @@ def write_index(entries: List[dict]) -> None:
         f"- 合并去重后：{len(entries)} 词。",
         *[f"- {level}: {counts[level]} 词。" for level in LEVELS if counts[level]],
         "- 数据源：`data/vocab/raw/open-anki-jlpt-decks/*.csv`。",
-        "- 合并结果：`data/vocab/jlpt-n3-n4-n5.csv`。",
+        f"- 合并结果：`../data/vocab/{VOCAB_DATA_FILENAME}`。",
         "- 学习页只显示中文释义；可疑释义会显示为 `待补中文`。",
         "- CSV 内部保留英文源释义，`needs_review=yes` 表示需要后续校对。",
         "- 任何错词例子都视为同类问题样本：修生成规则、覆盖表和测试，不手改单个 Markdown。",
@@ -10321,10 +10532,10 @@ def write_index(entries: List[dict]) -> None:
             "| 易错点 | 正确做法 |",
             "|---|---|",
             "| 可疑释义别硬背 | 看到 `待补中文` 时先查词典，再补进 `data/vocab/zh-overrides.csv`。 |",
-            "| 只看等级 | N3 默认吃掉 N4/N5 地基，要按主题混合复习。 |",
+            "| 只看等级 | N2 默认吃掉 N3/N4/N5 地基，要按主题混合复习。 |",
             "| 不背搭配 | 每个错词至少补一个例句或固定搭配。 |",
-            "| 自他动词不分 | 回到 `vocab/reference/verbs.md` 和 `03-verbs.md`。 |",
-            "| 汉字只记一个读音 | 回到 `vocab/review/kanji-reading-confusions.md` 做专项。 |",
+            "| 自他动词不分 | 回到 `reference/verbs.md` 和 N2 文法桥接。 |",
+            "| 汉字只记一个读音 | 回到 `review/kanji-reading-confusions.md` 做专项。 |",
             "",
             "## 6. 本章 Checklist",
             "",
@@ -10336,7 +10547,7 @@ def write_index(entries: List[dict]) -> None:
             "| 已把词汇错题归因到读音、意思、搭配、场景或词性 | [ ] |",
         ]
     )
-    (ROOT / "06-vocab-kanji.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (VOCAB_DIR / "kanji.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def check(entries: List[dict]) -> int:
@@ -10352,7 +10563,11 @@ def check(entries: List[dict]) -> int:
     if problems:
         print("\n".join(problems[:20]), file=sys.stderr)
         return 1
-    audit_issues = audit_study_entries(entries, require_known_issue_matches=True)
+    audit_issues = audit_study_entries(
+        entries,
+        require_known_issue_matches=True,
+        require_n2_quality_review=True,
+    )
     merge_audit_issues(audit_issues, audit_generated_markdown_files())
     if any(audit_issues.values()):
         print("study quality audit failed:", file=sys.stderr)

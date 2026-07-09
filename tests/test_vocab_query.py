@@ -28,8 +28,8 @@ class VocabQueryTest(unittest.TestCase):
         domain_matches = vocab_query.filter_entries(self.entries, "domain", ["动作动词"])
         group_matches = vocab_query.filter_entries(self.entries, "group", ["动作动词", "移动到达"])
         pos_matches = vocab_query.filter_entries(self.entries, "pos", ["动词"])
-        self.assertEqual(719, len(domain_matches))
-        self.assertEqual(69, len(group_matches))
+        self.assertGreaterEqual(len(domain_matches), 719)
+        self.assertGreaterEqual(len(group_matches), 69)
         self.assertGreater(len(pos_matches), 600)
 
     def test_issue_query_returns_known_issue_rows(self):

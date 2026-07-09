@@ -12,12 +12,12 @@ from typing import Iterable, Sequence
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "vocab" / "jlpt-n3-n4-n5.csv"
+DATA_PATH = ROOT / "data" / "vocab" / "jlpt-n2-n3-n4-n5.csv"
 KNOWN_ISSUES_PATH = ROOT / "data" / "vocab" / "known-issues.csv"
 SOURCE_VOTES_PATH = ROOT / "data" / "vocab" / "source-votes.csv"
 RAW_DIR = ROOT / "data" / "vocab" / "raw" / "open-anki-jlpt-decks"
 VOCAB_DIR = ROOT / "vocab"
-ROOT_GENERATED_FILES = (ROOT / "06-vocab-kanji.md",)
+ROOT_GENERATED_FILES = (VOCAB_DIR / "kanji.md",)
 
 DISPLAY_FIELDS = (
     "expression",

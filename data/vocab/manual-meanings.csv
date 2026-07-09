@@ -1,19 +1,214 @@
 expression,reading,meaning_zh,review_status,source_note
-居る,いる,有；在,reviewed,第02轮人工确认存在动词
-散る,ちる,散落；凋谢,reviewed,第02轮修正机器误译
-映る,うつる,映出；反映；拍出来,reviewed,第02轮修正机器误译
-沿う,そう,沿着；遵循；符合,reviewed,第02轮修正机器误译
-検査,けんさ,检查；考试,reviewed,第02轮修正主题归类
-急行,きゅうこう,急行；快车,reviewed,第15轮巡检修正交通词误译
-汽車,きしゃ,火车；蒸汽火车,reviewed,第15轮巡检修正交通词误译
-下り,くだり,下行；下行列车,reviewed,第15轮巡检修正交通词误译
-列車,れっしゃ,列车；火车,reviewed,第15轮巡检修正交通词误译
-上,じょう,上等；上卷；上级,reviewed,第15轮巡检修正同形异读误译
+あふれる,あふれる,溢出；充满,reviewed,第05轮N2学习页人工确认核心义
+あぶる,あぶる,烤；炙烤,reviewed,第05轮N2学习页人工确认核心义
+あれこれ,あれこれ,这个那个；种种事情,reviewed,第05轮N2学习页人工确认核心义
+いってきます,いってきます,我出门了；我去去就回,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+いってまいります,いってまいります,我出门了；我去去就回（谦逊/郑重）,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+かしこまりました,かしこまりました,明白了；遵命,reviewed,第05轮N2学习页人工确认核心义
+かじる,かじる,咬；啃,reviewed,第05轮N2学习页人工确认核心义
+からかう,からかう,取笑；逗弄,reviewed,第05轮N2学习页人工确认核心义
+くたびれる,くたびれる,疲惫；用旧,reviewed,第05轮N2学习页人工确认核心义
+くっつく,くっつく,粘上；贴近,reviewed,第05轮N2学习页人工确认核心义
+くっつける,くっつける,贴上；连接,reviewed,第05轮N2学习页人工确认核心义
+くるむ,くるむ,包；裹,reviewed,第05轮N2学习页人工确认核心义
+こしらえる,こしらえる,制作；准备,reviewed,第05轮N2学习页人工确认核心义
+しびれる,しびれる,麻木；发麻,reviewed,第05轮N2学习页人工确认核心义
+しぼむ,しぼむ,枯萎；瘪下去,reviewed,第05轮N2学习页人工确认核心义
+しゃがむ,しゃがむ,蹲下,reviewed,第05轮N2学习页人工确认核心义
+しゃぶる,しゃぶる,吮吸；含着嚼,reviewed,第05轮N2学习页人工确认核心义
+ずらす,ずらす,错开；推迟；挪动,reviewed,第05轮N2学习页人工确认核心义
+そのため,そのため,因此；为此,reviewed,第05轮N2学习页人工确认核心义
+ためらう,ためらう,犹豫,reviewed,第05轮N2学习页人工确认核心义
+ちぎる,ちぎる,撕碎；摘下,reviewed,第05轮N2学习页人工确认核心义
+つまずく,つまずく,绊倒；受挫,reviewed,第05轮N2学习页人工确认核心义
+ともかく,ともかく,总之；无论如何,reviewed,第05轮N2学习页人工确认核心义
+どうせ,どうせ,反正；无论如何,reviewed,第05轮N2学习页人工确认核心义
+なにしろ,なにしろ,毕竟；无论如何,reviewed,第05轮N2学习页人工确认核心义
+なんとなく,なんとなく,不知为何；总觉得,reviewed,第05轮N2学习页人工确认核心义
+なんとも,なんとも,无法形容；怎么也不,reviewed,第05轮N2学习页人工确认核心义
+はきはき,はきはき,清楚爽快地,reviewed,第05轮N2学习页人工确认核心义
+ふざける,ふざける,开玩笑；胡闹,reviewed,第05轮N2学习页人工确认核心义
+ぶらさげる,ぶらさげる,悬挂；吊着,reviewed,第05轮N2学习页人工确认核心义
+まく,まく,缠绕；卷起；卷,reviewed,N2接入修正机器误译
+まざる,まざる,混合；掺杂；交往,reviewed,N2接入修正机器误译
+まじる,まじる,混合；夹杂；加入,reviewed,N2接入修正机器误译
+またぐ,またぐ,跨过；跨坐,reviewed,第05轮N2学习页人工确认核心义
+もたれる,もたれる,倚靠；凭靠,reviewed,第05轮N2学习页人工确认核心义
+やっつける,やっつける,打败；收拾掉,reviewed,第05轮N2学习页人工确认核心义
+よこす,よこす,寄来；交给,reviewed,第05轮N2学习页人工确认核心义
+コンクリート,コンクリート,混凝土,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+ダブル,ダブル,双倍；双重,reviewed,第05轮N2学习页人工确认核心义
+テーマ,テーマ,主题；题目,reviewed,第05轮N2学习页人工确认核心义
+バック,バック,背后；后退；背景；包；倒车,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+モダン,モダン,现代的；时髦的,reviewed,第05轮N2学习页人工确认核心义
+一斉,いっせい,同时；一齐,reviewed,第05轮N2学习页人工确认核心义
+一旦,いったん,一旦；暂且,reviewed,第05轮N2学习页人工确认核心义
+一流,いちりゅう,一流；顶尖；第一流,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
 上,うわ,上部；表面；外侧,reviewed,第15轮巡检修正同形异读误译
 上,かみ,上方；上游；上位,reviewed,第15轮巡检修正同形异读误译
-口,くち,嘴；开口；岗位名额,reviewed,第15轮巡检补足多义词义项
+上,じょう,上等；上卷；上级,reviewed,第15轮巡检修正同形异读误译
+下り,くだり,下行；下行列车,reviewed,第15轮巡检修正交通词误译
+不潔,ふけつ,不干净；肮脏,reviewed,第05轮N2学习页人工确认核心义
+不規則,ふきそく,不规则,reviewed,第05轮N2学习页人工确认核心义
 世話,せわする,照顾；关照,reviewed,第16轮巡检修正人际归类
-字,じ,字；文字,reviewed,第16轮巡检修正语言单位归类
-漢字,かんじ,汉字,reviewed,第16轮巡检修正语言单位归类
+両側,りょうがわ,两侧；双方,reviewed,第05轮N2学习页人工确认核心义
+中世,ちゅうせい,中世纪,reviewed,第05轮N2学习页人工确认核心义
+中年,ちゅうねん,中年,reviewed,第05轮N2学习页人工确认核心义
+主役,しゅやく,主角；主要角色,reviewed,第05轮N2学习页人工确认核心义
+主語,しゅご,主语,reviewed,第05轮N2学习页人工确认核心义
+交替,こうたい,交替；轮换,reviewed,第05轮N2学习页人工确认核心义
+交流,こうりゅう,交流；交往,reviewed,第05轮N2学习页人工确认核心义
 人物,じんぶつ,人物；人品；人才,reviewed,第16轮巡检修正人物归类
+仕上がる,しあがる,完成；做好,reviewed,N2接入修正机器误译
+但し,ただし,但是；不过,reviewed,第05轮N2学习页人工确认核心义
+何分,なにぶん,请；无论如何,reviewed,第05轮N2学习页人工确认核心义
+余る,あまる,剩余；过多,reviewed,第05轮N2学习页人工确认核心义
+例える,たとえる,比作；打比方,reviewed,第05轮N2学习页人工确认核心义
+便箋,びんせん,信纸,reviewed,第05轮N2学习页人工确认核心义
+係わる,かかわる,相关；参与,reviewed,第05轮N2学习页人工确认核心义
+信ずる,しんずる,相信,reviewed,第05轮N2学习页人工确认核心义
+倣う,ならう,模仿；效仿,reviewed,第05轮N2学习页人工确认核心义
+催促,さいそく,催促；催办,reviewed,第05轮N2学习页人工确认核心义
+傾く,かたむく,倾斜；倾向,reviewed,第05轮N2学习页人工确认核心义
+儲かる,もうかる,赚钱；有利润,reviewed,第05轮N2学习页人工确认核心义
+儲ける,もうける,赚钱；获得利益,reviewed,第05轮N2学习页人工确认核心义
+全般,ぜんぱん,全体；整体,reviewed,第05轮N2学习页人工确认核心义
+公務,こうむ,公务；公职事务,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+公表,こうひょう,公布；公开发表,reviewed,第05轮N2学习页人工确认核心义
+兼ねる,かねる,兼任；兼有；难以,reviewed,第05轮N2学习页人工确认核心义
+凍える,こごえる,冻僵；冷得发抖,reviewed,第05轮N2学习页人工确认核心义
+凹む,へこむ,凹陷；消沉,reviewed,第05轮N2学习页人工确认核心义
+出張,しゅっちょう,出差,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+出来上がる,できあがる,完成；做好；准备好,reviewed,N2接入修正机器误译
+出迎える,でむかえる,迎接,reviewed,第05轮N2学习页人工确认核心义
+列車,れっしゃ,列车；火车,reviewed,第15轮巡检修正交通词误译
+初めに,はじめに,起初；首先,reviewed,第05轮N2学习页人工确认核心义
+判事,はんじ,法官,reviewed,第05轮N2学习页人工确认核心义
+刻む,きざむ,切细；雕刻；铭记,reviewed,第05轮N2学习页人工确认核心义
+剃る,そる,剃；刮,reviewed,第05轮N2学习页人工确认核心义
+削る,けずる,削；削减,reviewed,第05轮N2学习页人工确认核心义
+剥す,はがす,剥下；揭下,reviewed,第05轮N2学习页人工确认核心义
+努める,つとめる,努力；尽力,reviewed,第05轮N2学习页人工确认核心义
+効力,こうりょく,效力；效果,reviewed,第05轮N2学习页人工确认核心义
+動作,どうさ,动作；举动,reviewed,第05轮N2学习页人工确认核心义
+務める,つとめる,担任；服务,reviewed,第05轮N2学习页人工确认核心义
+匂う,におう,散发气味；闻起来,reviewed,第05轮N2学习页人工确认核心义
+区切る,くぎる,划分；分隔,reviewed,第05轮N2学习页人工确认核心义
+卑怯,ひきょう,卑鄙；怯懦,reviewed,第05轮N2学习页人工确认核心义
+占う,うらなう,占卜；预测,reviewed,第05轮N2学习页人工确认核心义
+原理,げんり,原理；原则,reviewed,第05轮N2学习页人工确认核心义
+反～,はん～,反对；反某事物,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+取り入れる,とりいれる,采纳；收进；收获,reviewed,第05轮N2学习页人工确认核心义
+取り出す,とりだす,取出；挑出,reviewed,第05轮N2学习页人工确认核心义
+取り消す,とりけす,取消；撤销,reviewed,第05轮N2学习页人工确认核心义
+受け持つ,うけもつ,负责；担任,reviewed,第05轮N2学习页人工确认核心义
+口,くち,嘴；开口；岗位名额,reviewed,第15轮巡检补足多义词义项
+各地,かくち,各地,reviewed,第05轮N2学习页人工确认核心义
+合同,ごうどう,联合；合并,reviewed,第05轮N2学习页人工确认核心义
+吊す,つるす,悬挂,reviewed,第05轮N2学习页人工确认核心义
+吊る,つる,吊；挂,reviewed,第05轮N2学习页人工确认核心义
+同格,どうかく,同等资格；同位,reviewed,第05轮N2学习页人工确认核心义
+味わう,あじわう,品尝；体会,reviewed,第05轮N2学习页人工确认核心义
+呼び出す,よびだす,叫出；传唤；打电话叫,reviewed,第05轮N2学习页人工确认核心义
+呼び掛ける,よびかける,呼吁；招呼,reviewed,第05轮N2学习页人工确认核心义
+命ずる,めいずる,命令；任命,reviewed,第05轮N2学习页人工确认核心义
+商店,しょうてん,商店；店铺,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+商業,しょうぎょう,商业；商贸,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+囁く,ささやく,低声说；耳语,reviewed,第05轮N2学习页人工确认核心义
+固まる,かたまる,变硬；固定；聚集,reviewed,第05轮N2学习页人工确认核心义
+地質,ちしつ,地质,reviewed,第05轮N2学习页人工确认核心义
+基準,きじゅん,标准；基准,reviewed,第05轮N2学习页人工确认核心义
+塞がる,ふさがる,堵住；占满,reviewed,第05轮N2学习页人工确认核心义
+塞ぐ,ふさぐ,堵住；挡住；使郁闷,reviewed,第05轮N2学习页人工确认核心义
+塵紙,ちりがみ,卫生纸；草纸,reviewed,第05轮N2学习页人工确认核心义
+増大,ぞうだい,增大；增加,reviewed,第05轮N2学习页人工确认核心义
+増減,ぞうげん,增减；波动,reviewed,第05轮N2学习页人工确认核心义
+売り切れる,うりきれる,售罄,reviewed,第05轮N2学习页人工确认核心义
+大して,たいして,并不太；不怎么,reviewed,第05轮N2学习页人工确认核心义
+大層,たいそう,非常；很,reviewed,第05轮N2学习页人工确认核心义
+妨げる,さまたげる,妨碍；阻止,reviewed,第05轮N2学习页人工确认核心义
+始めに,はじめに,首先；开始时,reviewed,第05轮N2学习页人工确认核心义
+威張る,いばる,摆架子；逞威风,reviewed,第05轮N2学习页人工确认核心义
+字,じ,字；文字,reviewed,第16轮巡检修正语言单位归类
+学級,がっきゅう,班级,reviewed,N2接入修正机器误译
+実る,みのる,结果实；成熟,reviewed,第05轮N2学习页人工确认核心义
+実例,じつれい,实例,reviewed,第05轮N2学习页人工确认核心义
+対立,たいりつ,对立；冲突,reviewed,第05轮N2学习页人工确认核心义
+小数,しょうすう,小数；分数,reviewed,第05轮N2学习页人工确认核心义
+尖る,とがる,变尖；尖锐,reviewed,第05轮N2学习页人工确认核心义
+居る,いる,有；在,reviewed,第02轮人工确认存在动词
+属する,ぞくする,属于；隶属,reviewed,第05轮N2学习页人工确认核心义
+崩す,くずす,拆毁；弄乱；换零钱,reviewed,第05轮N2学习页人工确认核心义
+崩れる,くずれる,崩塌；瓦解,reviewed,第05轮N2学习页人工确认核心义
+巡る,めぐる,围绕；巡回,reviewed,第05轮N2学习页人工确认核心义
+干す,ほす,晾干；晒；喝干,reviewed,第05轮N2学习页人工确认核心义
+引き止める,ひきとめる,挽留；阻止,reviewed,第05轮N2学习页人工确认核心义
+引っ掛かる,ひっかかる,被挂住；受骗,reviewed,第05轮N2学习页人工确认核心义
+引っ繰り返す,ひっくりかえす,翻过来；推翻,reviewed,第05轮N2学习页人工确认核心义
+引っ繰り返る,ひっくりかえる,翻倒；颠倒,reviewed,第05轮N2学习页人工确认核心义
+引っ込む,ひっこむ,退回；缩进,reviewed,第05轮N2学习页人工确认核心义
+引受る,ひきうける,承担；接受,reviewed,第05轮N2学习页人工确认核心义
+張り切る,はりきる,干劲十足,reviewed,第05轮N2学习页人工确认核心义
+彫る,ほる,雕刻,reviewed,第05轮N2学习页人工确认核心义
+役目,やくめ,职责；任务；作用,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+待ち合わせる,まちあわせる,约好见面,reviewed,第05轮N2学习页人工确认核心义
+心得る,こころえる,理解；懂得,reviewed,第05轮N2学习页人工确认核心义
+急行,きゅうこう,急行；快车,reviewed,第15轮巡检修正交通词误译
+打合せ,うちあわせ,事前商量；碰头会；商议,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+捜す,さがす,寻找；搜寻,reviewed,N2接入修正机器误译
+散る,ちる,散落；凋谢,reviewed,第02轮修正机器误译
 方々,かたがた,各位；诸位人士,reviewed,第16轮巡检修正同形异读归类
+映る,うつる,映出；反映；拍出来,reviewed,第02轮修正机器误译
+時間割,じかんわり,课程表；时间安排表,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+未満,みまん,不满；不足,reviewed,第05轮N2学习页人工确认核心义
+東西,とうざい,东西；东西方,reviewed,第05轮N2学习页人工确认核心义
+検査,けんさ,检查；考试,reviewed,第02轮修正主题归类
+標本,ひょうほん,标本；样本,reviewed,第05轮N2学习页人工确认核心义
+欄,らん,栏；专栏,reviewed,第05轮N2学习页人工确认核心义
+残らず,のこらず,全部；一个不剩,reviewed,第05轮N2学习页人工确认核心义
+比較的,ひかくてき,比较；相对地,reviewed,第05轮N2学习页人工确认核心义
+民謡,みんよう,民谣,reviewed,第05轮N2学习页人工确认核心义
+汽車,きしゃ,火车；蒸汽火车,reviewed,第15轮巡检修正交通词误译
+沿う,そう,沿着；遵循；符合,reviewed,第02轮修正机器误译
+法則,ほうそく,法则；规律,reviewed,第05轮N2学习页人工确认核心义
+洒落,しゃれ,玩笑；俏皮话,reviewed,第05轮N2学习页人工确认核心义
+活字,かつじ,铅字；印刷文字,reviewed,第05轮N2学习页人工确认核心义
+漢字,かんじ,汉字,reviewed,第16轮巡检修正语言单位归类
+炊事,すいじ,做饭；炊事,reviewed,第05轮N2学习页人工确认核心义
+用語,ようご,用语；术语,reviewed,第05轮N2学习页人工确认核心义
+発想,はっそう,构思；想法,reviewed,第05轮N2学习页人工确认核心义
+目下,めした,目前；现在,reviewed,第05轮N2学习页人工确认核心义
+目次,もくじ,目录,reviewed,第05轮N2学习页人工确认核心义
+直前,ちょくぜん,马上之前；正前方,reviewed,第05轮N2学习页人工确认核心义
+直流,ちょくりゅう,直流,reviewed,第05轮N2学习页人工确认核心义
+直角,ちょっかく,直角,reviewed,第05轮N2学习页人工确认核心义
+相違,そうい,差异；不同,reviewed,第05轮N2学习页人工确认核心义
+真っ先,まっさき,最先；最前,reviewed,第05轮N2学习页人工确认核心义
+短期,たんき,短期,reviewed,第05轮N2学习页人工确认核心义
+系統,けいとう,系统；体系；血统,reviewed,第05轮N2学习页人工确认核心义
+素質,そしつ,素质；资质,reviewed,第05轮N2学习页人工确认核心义
+落第,らくだい,不及格；留级；落榜,reviewed,N2接入修正机器误译
+貨物,かもつ,运输货品；运载品,reviewed,n2-full-completion: bad fragment replacement
+足る,たる,足够；值得；满足,reviewed,N2接入修正机器误译
+身分,みぶん,身份；地位,reviewed,N2接入修正机器误译
+通ずる,つうずる,通向；通行；通晓；相通,reviewed,N2接入修正机器误译
+非～,ひ～,非；不；反,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+高等,こうとう,高等；高级,reviewed,N2接入修正机器误译
+高級,こうきゅう,高级；高档,reviewed,N2接入修正机器误译
+～号,～ごう,第几号；号；期号；船名号,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～名,～めい,几名；人数,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～商,～しょう,某类商人；某类商号,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～問,～もん,几问；几道题,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～夜,～や,几夜；夜数,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～室,～しつ,几间房；某室,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～席,～せき,几席；座位数,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～戦,～せん,几战；比赛/战斗场次,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～業,～ぎょう,某行业；某业,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～泊,～はく,住几晚,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～着,～ちゃく,几件衣服；第几名到达,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～羽,～わ,几只鸟/兔,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～船,～せん,几艘船,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～艘,～そう,几艘船,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～足,～そく,几双鞋袜,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～通,～つう,几封；几份,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning
+～頭,～とう,几头动物,reviewed,n2-full-completion: manual fix for remaining suspicious N2 meaning

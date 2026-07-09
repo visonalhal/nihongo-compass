@@ -12,6 +12,8 @@ from scripts.build_vocab import (
     build_entries,
     check,
     display_zh,
+    load_n2_quality_review,
+    load_raw_rows,
     is_suspicious_zh,
     render_all_words,
     render_pos_word_list,
@@ -41,6 +43,9 @@ class BuildVocabTest(unittest.TestCase):
         if isinstance(first, str) and isinstance(second, str) and SEMANTIC_GROUP_PARENTS.get(first) == second:
             return
         super().assertEqual(first, second, msg)
+
+    def non_n2_entries(self, entries):
+        return [entry for entry in entries if entry.get("level") != "N2"]
 
     def minimal_entry(self, expression, reading, meaning_en, meaning_zh, study_domain, semantic_group):
         return {
@@ -88,6 +93,34 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["level"], "N5")
         self.assertEqual(entries[0]["seen_in_levels"], "N5,N3")
+
+    def test_includes_n2_after_existing_lower_levels(self):
+        rows_by_level = {
+            "N2": [
+                {
+                    "expression": "抽象",
+                    "reading": "ちゅうしょう",
+                    "meaning": "abstract",
+                    "tags": "JLPT JLPT_2",
+                    "guid": "n2-abstract",
+                }
+            ],
+            "N3": [
+                {
+                    "expression": "抽象",
+                    "reading": "ちゅうしょう",
+                    "meaning": "abstract",
+                    "tags": "JLPT JLPT_3",
+                    "guid": "n3-abstract",
+                }
+            ],
+        }
+
+        entries = build_entries(rows_by_level)
+
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["level"], "N3")
+        self.assertEqual(entries[0]["seen_in_levels"], "N3,N2")
 
     def test_assigns_scene_pos_and_reviewable_chinese_meaning(self):
         rows_by_level = {
@@ -245,7 +278,7 @@ class BuildVocabTest(unittest.TestCase):
 
         markdown = render_pos_word_list(entries)
 
-        self.assertIn("# N3/N4/N5 全量词表：按词性分类", markdown)
+        self.assertIn("# N2/N3/N4/N5 全量词表：按词性分类", markdown)
         self.assertIn("## 动词", markdown)
         self.assertIn("### 一段动词", markdown)
         self.assertIn("## 名词", markdown)
@@ -352,7 +385,7 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["～個"]["meaning_zh"], "个；小物品量词")
         self.assertEqual(by_expression["～人"]["meaning_zh"], "人；人数/国籍后缀")
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         self.assertNotIn("柜台", markdown)
         self.assertNotIn("运行", markdown)
         self.assertNotIn("回来", markdown)
@@ -535,7 +568,7 @@ class BuildVocabTest(unittest.TestCase):
         for expression, meaning_zh in expected.items():
             self.assertEqual(by_expression[expression]["meaning_zh"], meaning_zh)
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "问题",
             "论文；纸",
@@ -1292,7 +1325,7 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_expression["通学"]["study_domain"], "学校/考试/公司/职场/服务")
         self.assertEqual(by_expression["通学"]["semantic_group"], "考试作业")
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "真菌",
             "凝乳",
@@ -1453,7 +1486,7 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertEqual(entry["study_domain"], domain)
                 self.assertEqual(entry["semantic_group"], group)
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "待关闭",
             "待设置",
@@ -1505,7 +1538,8 @@ class BuildVocabTest(unittest.TestCase):
 
     def test_full_source_fallback_buckets_stay_under_second_round_thresholds(self):
         entries = build_entries(build_vocab.load_raw_rows(), build_vocab.load_translation_cache(), build_vocab.load_zh_overrides())
-        counts = Counter((entry["study_domain"], entry["semantic_group"]) for entry in entries)
+        curated_entries = [entry for entry in entries if entry.get("level") != "N2"]
+        counts = Counter((entry["study_domain"], entry["semantic_group"]) for entry in curated_entries)
 
         thresholds = {
             ("阅读抽象词/因果/变化/评价/比较", "其他抽象"): 0,
@@ -1612,7 +1646,7 @@ class BuildVocabTest(unittest.TestCase):
 
         self.assertEqual(by_key[("選手", "せんしゅ")]["pos_guess"], "名词")
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "要做；",
             "打开；拿、取",
@@ -2007,7 +2041,7 @@ class BuildVocabTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(by_key[key]["meaning_zh"], meaning_zh)
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "足够；足够了",
             "收集；聚集；组装",
@@ -2149,12 +2183,12 @@ class BuildVocabTest(unittest.TestCase):
 
         quality_fallback = [
             entry["expression"]
-            for entry in entries
+            for entry in self.non_n2_entries(entries)
             if entry["study_domain"] == "性质/状态/形容词/副词" and entry["semantic_group"] == "评价状态"
         ]
         self.assertEqual(quality_fallback, ["大きな", "大", "生", "空"])
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "总是；通常；时间",
             "变化；就这样",
@@ -2372,12 +2406,12 @@ class BuildVocabTest(unittest.TestCase):
 
         degree_manner_nouns = [
             entry["expression"]
-            for entry in entries
+            for entry in self.non_n2_entries(entries)
             if entry["study_domain"] == "阅读抽象词/因果/变化/评价/比较" and entry["semantic_group"] == "程度方式"
         ]
         self.assertLessEqual(len(degree_manner_nouns), 6)
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "当然；绝对；毫无疑问",
             "快速稳定地",
@@ -2475,12 +2509,12 @@ class BuildVocabTest(unittest.TestCase):
 
         abstract_space = [
             entry
-            for entry in entries
+            for entry in self.non_n2_entries(entries)
             if entry["study_domain"] == "阅读抽象词/因果/变化/评价/比较" and entry["semantic_group"] == "地点空间"
         ]
         self.assertLessEqual(len(abstract_space), 40)
 
-        markdown = table_rows(entries)
+        markdown = table_rows(self.non_n2_entries(entries))
         for bad_fragment in [
             "令人发指的；没办法",
             "路径；通过",
@@ -4161,7 +4195,7 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_key[("漢字", "かんじ")]["study_domain"], "阅读抽象词/因果/变化/评价/比较")
         self.assertEqual(by_key[("漢字", "かんじ")]["semantic_group"], "语言单位")
 
-        sorted_entries = sort_entries(entries)
+        sorted_entries = sort_entries(self.non_n2_entries(entries))
         ordered_materials = [
             entry["expression"]
             for entry in sorted_entries
@@ -4197,7 +4231,7 @@ class BuildVocabTest(unittest.TestCase):
         self.assertEqual(by_key[("白い", "しろい")]["semantic_group"], "い形容词")
         self.assertEqual(by_key[("赤い", "あかい")]["semantic_group"], "い形容词")
 
-        sorted_entries = sort_entries(entries)
+        sorted_entries = sort_entries(self.non_n2_entries(entries))
         ordered_colors = [
             entry["expression"]
             for entry in sorted_entries
@@ -4240,7 +4274,7 @@ class BuildVocabTest(unittest.TestCase):
         ordered_media = [
             entry["expression"]
             for entry in sorted_entries
-            if entry["study_domain"] == "自然/动物/天气/物品" and entry["semantic_group"] == "媒体作品"
+            if entry["level"] != "N2" and entry["study_domain"] == "自然/动物/天气/物品" and entry["semantic_group"] == "媒体作品"
         ]
         self.assertEqual(
             ordered_media,
@@ -4295,13 +4329,13 @@ class BuildVocabTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(by_key[key]["semantic_group"], "物品工具")
 
-        sorted_entries = sort_entries(entries)
+        sorted_entries = sort_entries(self.non_n2_entries(entries))
 
         def ordered(group):
             return [
                 entry["expression"]
                 for entry in sorted_entries
-                if entry["study_domain"] == "自然/动物/天气/物品" and entry["semantic_group"] == group
+                if entry["level"] != "N2" and entry["study_domain"] == "自然/动物/天气/物品" and entry["semantic_group"] == group
             ]
 
         self.assertEqual(ordered("设备机器")[:5], ["カメラ", "テレビ", "スクリーン", "テープレコーダー", "ファックス"])
@@ -4353,7 +4387,7 @@ class BuildVocabTest(unittest.TestCase):
             return [
                 entry["expression"]
                 for entry in sorted_entries
-                if entry["study_domain"] == "自然/动物/天气/物品" and entry["semantic_group"] == group
+                if entry["level"] != "N2" and entry["study_domain"] == "自然/动物/天气/物品" and entry["semantic_group"] == group
             ]
 
         self.assertEqual(ordered("天气自然")[:7], ["天気", "晴れ", "曇り", "雨", "雪", "風", "雲"])
@@ -4719,6 +4753,38 @@ class BuildVocabTest(unittest.TestCase):
         issues = audit_study_entries(entries)
 
         self.assertFalse(any(issues.values()), issues)
+
+    def test_n2_quality_review_covers_all_entries_and_overrides_formal_classification(self):
+        entries = build_entries(load_raw_rows())
+        n2_entries = [entry for entry in entries if entry["level"] == "N2"]
+        review_rows = load_n2_quality_review()
+
+        self.assertEqual(len(n2_entries), 1809)
+        self.assertEqual(len(review_rows), 1809)
+        entry_keys = {f"{entry['expression']}\t{entry['reading']}" for entry in n2_entries}
+        self.assertEqual(entry_keys, set(review_rows))
+        self.assertEqual([], [entry for entry in n2_entries if entry["semantic_group"].startswith("其他")])
+        self.assertTrue(all(row["meaning_status"] == "reviewed" for row in review_rows.values()))
+        self.assertTrue(all(row["classification_status"] == "reviewed" for row in review_rows.values()))
+
+        by_expression = {entry["expression"]: entry for entry in n2_entries}
+        expected_targets = {
+            "うどん": ("时间/数字/交通/购物/餐饮", "饮食餐厅"),
+            "やかん": ("自然/动物/天气/物品", "容器包装"),
+            "スリッパ": ("时间/数字/交通/购物/餐饮", "衣物穿戴"),
+            "伯父さん": ("生活/身体/家庭/住所", "家族称谓"),
+            "薬局": ("生活/身体/家庭/住所", "医疗健康"),
+            "用語": ("阅读抽象词/因果/变化/评价/比较", "语言文本"),
+            "電流": ("自然/动物/天气/物品", "科学技术"),
+        }
+        for expression, (domain, group) in expected_targets.items():
+            with self.subTest(expression=expression):
+                entry = by_expression[expression]
+                self.assertEqual(entry["study_domain"], domain)
+                self.assertEqual(entry["semantic_group"], group)
+                self.assertIn("n2_vocab_quality:reviewed", entry["issue_tags"])
+                self.assertEqual(entry["needs_review"], "no")
+                self.assertNotIn("其他", entry["exam_signal"])
 
     def test_known_issue_samples_are_resolved(self):
         entries = build_entries(build_vocab.load_raw_rows(), build_vocab.load_translation_cache(), build_vocab.load_zh_overrides())
@@ -5093,6 +5159,12 @@ class BuildVocabTest(unittest.TestCase):
                 old_level_dir = build_vocab.VOCAB_DIR / "n5"
                 old_level_dir.mkdir()
                 (old_level_dir / "README.md").write_text("old n5", encoding="utf-8")
+                manual_review = build_vocab.VOCAB_DIR / "review" / "high-frequency-compound-roots.md"
+                manual_review.parent.mkdir()
+                manual_review.write_text(
+                    "| 日文 | 读音 | 中文 |\n|---|---|---|\n| 取り戻す | とりもどす | 拿回来 |\n",
+                    encoding="utf-8",
+                )
 
                 build_vocab.write_study_pages(entries)
                 build_vocab.write_index(entries)
@@ -5102,6 +5174,11 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertTrue((build_vocab.VOCAB_DIR / "all.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "reference" / "verbs.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "review" / "kanji-reading-confusions.md").exists())
+                self.assertIn("拿回来", manual_review.read_text(encoding="utf-8"))
+                audit_messages = "\n".join(
+                    message for messages in build_vocab.audit_generated_markdown_files().values() for message in messages
+                )
+                self.assertNotIn("high-frequency-compound-roots", audit_messages)
                 self.assertFalse(old_scene.exists())
                 self.assertFalse(old_level_dir.exists())
 
@@ -5123,15 +5200,16 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertIn("| 日文 | 读音 | 中文 | 等级 | 主题 | 小类 | 优先级 |", direct_all)
                 self.assertNotIn("| 英文 |", direct_all)
 
-                index = (tmp / "06-vocab-kanji.md").read_text(encoding="utf-8")
-                self.assertIn("vocab/index.md", index)
-                self.assertIn("vocab/study/", index)
-                self.assertIn("vocab/all.md", index)
-                self.assertIn("vocab/reference/index.md", index)
+                index = (build_vocab.VOCAB_DIR / "kanji.md").read_text(encoding="utf-8")
+                self.assertIn("index.md", index)
+                self.assertIn("study/", index)
+                self.assertIn("all.md", index)
+                self.assertIn("reference/index.md", index)
                 self.assertNotIn("scene-school-work.md", index)
                 self.assertNotIn("vocab/n5/README.md", index)
                 self.assertNotIn("vocab/n4/README.md", index)
                 self.assertNotIn("vocab/n3/README.md", index)
+                self.assertNotIn("vocab/n2/README.md", index)
             finally:
                 build_vocab.VOCAB_DIR = original_vocab_dir
                 build_vocab.ROOT = original_root

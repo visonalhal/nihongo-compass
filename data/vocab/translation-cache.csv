@@ -1,5 +1,10 @@
 meaning_en,meaning_zh
+"""bullet train""",电车
+#1,#1
+&nbsp,&nbsp
+'i'm going,'我要去
 'it',‘它’
++-,+-
 -- colloquial form of ください,-- ください的口语形式
 -- extra-modest expression for いる --,-- いる 的超谦虚表达方式 --
 -- extra-modest expression for する --,-- する 的超谦虚表达方式 --
@@ -16,8 +21,12 @@ meaning_en,meaning_zh
 -like,类似
 -looked,看起来
 -looking,看起来
+13-string japanese zither,13弦日本古筝
+2 weeks before,2周前
 20 years old,20岁
 a bath,洗澡
+a bit,一点
+a bowl,一个碗
 a boxed lunch,盒饭
 a brake,刹车
 a certain...,某个……
@@ -25,12 +34,15 @@ a change,变化
 a class,课、班级
 a clock,一个时钟
 a complaint,抱怨
+a draw,平局
 a drawing,一张图
 a dream,一个梦
+a fashion model,时装模特
 a few,一些
 a few days ago,几天前
 a gift,一份礼物
 a glass,一杯
+a great deal,很多
 a habit,一个习惯
 a harvest,一次收获
 a japanese inn,一家日本旅馆
@@ -42,8 +54,11 @@ a little,一点
 a little ),一点）
 a little while ago,不久前
 a lock,一把锁
+a long time ago,时间
+a lot,很多
 a map,一张地图
 a moment,一会儿
+a monologue,独白
 a page,一页
 a painting,一幅画
 a parent,一位家长
@@ -52,47 +67,66 @@ a party,聚会
 a photograph,一张照片
 a picture,一张照片
 a pity,可惜
+a pot,一壶
 a present,一份礼物
 a problem,问题
 a region,一个地区
+a rest,休息一下
 a room,一个房间
 a school,学校
 a seat,一个座位
 a second time,时间
+a shop,商店
+a sigh,一声叹息
+a slut,一个荡妇
+a soliloquy,独白
 a song,一首歌
 a species,一个物种
 a telephone,一部电话
 a ticket,一张票
 a toy,一个玩具
+a transfer,转让
 a tumbler,一个不倒翁
 a twin,双胞胎
 a variety,各种
 a watch,一块手表
+a winter scarf,一条冬天的围巾
 a work,一部作品
 a.m.,上午
+abacus,算盘
 abbreviation,缩写
 abdomen,腹部
 ability,能力
 able,有能力的
 abnormality,异常
+abominable,可恶的
 about,关于
+about to do ~,即将要做的事~
 above,上面
 abridgment,删节
 abroad,国外
+abrupt,突然的
 abruptly,突然地
 absence,缺席
 absolutely,绝对
 absoluteness,绝对性
 absorption,吸收
+abstract,摘要
+absurd,荒谬的
 abundance,丰富
 abundant,丰富
 abuse,滥用
 academic background,学术背景
+academic conference,会议
 academic record,学业成绩
+acceleration,加速度
+accent,口音
 acceptance,接受
+accessories,配件
 accessory,配件
 accident,事故
 accidentally,不小心
+accompaniment for rice dishes,米饭的配菜
 accompanying,伴随
 according to ~,根据~
 accordingly,相应地
@@ -100,17 +134,22 @@ account,帐户
 accurate,准确
 accurately,准确地
 ache,疼痛
+achievements,成就
 acid,酸
 acidity,酸度
+acidity acidic,酸度 酸性
 acquaintance,相识
 across,跨越
 act,行动
 acting,表演
 action,行动
+action of making something,做某事的动作
 active,活跃的
+active participation,积极参与
 activity,活动
 actor,演员
 actress,女演员
+actual results,实际结果
 actual spot,实际地点
 actually,实际上
 addition,加法
@@ -118,78 +157,119 @@ addition and subtraction,加法和减法
 address,地址
 addressee,收件人
 adequate,足够的
+adjectival noun,形容词名词
+adjective,形容词
 adjournment,休会
 adjustment,调整
 administration,行政管理
 admiration,钦佩
 admission,入场
+admission-paid,入场费
+adoption,收养
 adorable,可爱的
 adult,成人
 adult age,成年年龄
 advance,提前
+advanced,先进的
+advanced level,高级
 advantage,优势
+advantage and disadvantage,优点和缺点
 advantageous,有利的
+advantages and disadvantages,优点和缺点
 adventure,冒险
+adverb,副词
 advertisement,广告
+advertising,广告
 affair,外遇
 affection,感情
+affiliated,附属的
 affirmation,肯定
 africa,非洲
 after all,毕竟
+after an interval of ~,间隔~后
+after death,死后
 after every ~,每次之后~
 after that,之后
 after this,在此之后
+after you,在你之后
 afternoon,下午
+afternoon refreshment,下午茶点
 afterwards,之后
 again,再次
 again and again,一次又一次
 age,年龄
 aged,老年的
+agency,代理机构
 agony,痛苦
 agreeable,令人愉快的
 agreement,协议
+agricultural chemicals,农用化学品
+agricultural community,农业社区
+agricultural produce,农产品
 agriculture,农业
 ah,啊
 ah!,啊！
 aid,援助
 aim,目标
+aimless wandering,漫无目的的徘徊
 air,空气
+air conditioner,空调
 air conditioning,空调
 airplane,飞机
 airport,机场
+alarm-clock,闹钟
 album,专辑
 alcohol,酒
+alcove,壁龛
+alighting,下车
 all,全部
 all at once,一下子
 all members,所有成员
+all of a sudden,突然
 all of you,你们所有人
+all of ~,全部~
+all one's power,全力以赴
 all right,好吧
 all the time,时间
+all the way,一路走来
+alliance,联盟
 allowance,津贴
 ally,盟友
 almost,几乎
 alone,独自一人
+along,沿着
 already,已经
 alteration,改变
+alternating current,交流电
+alternation,交替
 although,虽然
+altitude,海拔高度
 always,总是
+amateur,业余的
 ambassador,大使
 ambiance,气氛
+ambiguous,暧昧的
 ambition,野心
 amendment,修正案
 america,美国
 among,其中
 amount,金额
 amount of money,钱
+amount sold,销售量
 ample,充足
+amusement,娱乐
+amusement park,游乐园
 amusing,有趣的
+an actual thing,实际的事情
 an auspicious occasion!,一个吉祥的时刻！
 an encounter,一次邂逅
 an exam,考试
 an exit,一个出口
+an individual,一个人
 an instant,瞬间
 an introduction,简介
 analysis,分析
+ancestor,祖先
 ancient,古代的
 and,和
 and then,然后
@@ -204,36 +284,56 @@ announcer,播音员
 annoyance,烦恼
 annoying,烦人的
 annually,每年
+another cup,另一个杯子
+another place,另一个地方
+another time,时间
 answer,回答
+antagonism,对抗性
+antarctic,南极洲
+antenna,天线
+anti ~,反~
 anticipation,期待
 antithesis,对立面
+anti~,反~
 anxiety,焦虑
 any time,时间
 anyhow,无论如何
 anything of,任何东西
 anyway,无论如何
 anywhere,任何地方
+an~,安~
 apartment,公寓
 apology,道歉
 apparatus,仪器
 appeal,上诉
 appearance,外观
 appears,出现
+appendix,附录
 appetite,食欲
 applause,掌声
 application,应用
 applying,申请
+appointed day,指定日期
 appointment,预约
+apposition,并置
+appreciated,赞赏
+appreciation,鉴赏
 apprehension,忧虑
+apprentice,学徒
+approaching,接近
 appropriate,适当的
 approval,批准
 approximate,近似
 approximately,大约
+apron,围裙
+arable land,耕地
+arbitrarily,任意地
 archetypal,原型
 architecture,建筑学
 area,面积
 argument,论证
 arid,干旱的
+arithmetic,算术
 arm,手臂
 arms,武器
 army,军队
@@ -242,74 +342,111 @@ arrangement,安排
 arrest,逮捕
 arrival,到达
 art,艺术
+art and literature,艺术与文学
 art gallery,美术馆
 art museum,艺术博物馆
 article,文章
+artifice,诡计
 artificial,人工的
+artisan,工匠
+artist,艺术家
+as always,一如既往
+as before,和以前一样
 as ever,一如既往
+as far as possible,尽可能
 as i thought,果然；正如所想
 as it is,就这样
 as much as possible,尽量；尽可能
+as one would expect,正如人们所期望的
 as usual,像往常一样
+as was expected,正如预期的那样
 as yet,到目前为止
+as you know,如你所知
 as ~,作为~
+ascend,上升
+ascent,上升
 ash,灰烬
 ashamed,羞愧
+ashen,灰烬
 ashtray,烟灰缸
 asia,亚洲
 aspect,方面
 aspiration,愿望
 assembly,组装
+assembly hall,礼堂
 assent,同意
 assertion,断言
+assertive,自信的
 assessment,评估
 assets,资产
 assigning parts,分配零件
+assignment,作业
 assistance,援助
 assistant,助理
+assistant professor,教授
 associate,同事
 association,协会
 assumption,假设
+assumption of office,办公室
 assurance,保证
 astonishment,惊讶
 at a rapid pace,快速地
 at a time,时间
+at all,根本不
 at any cost,不惜一切代价
 at any rate,无论如何
 at any time,时间
 at best,充其量
 at ease,安心
+at great pains,煞费苦心
 at last,最后
 at least,至少
 at leisure,闲暇时
 at length,终于
+at night,晚上
 at once,立刻
+at one's feet,在某人的脚下
+at present,目前
 at that time,时间
 at the most,至多
+at the same time,时间
 at the time of ~,时间
+at work,在工作中
 athletics,田径运动
 atmosphere,气氛
+atmospheric pressure,大气压
+attached,附上
 attack,攻击
 attendance,出席率
 attendant,服务员
 attention,关注
 attire,着装
 attitude,态度
+audacious,大胆的
 audience,观众
 auditorium,礼堂
 aunt,阿姨
 author,作者
+authorities,当局
+autocracy,专制
 autograph,亲笔签名
 automatic,自动
+automatically,自动地
+automation,自动化
 automobile,汽车
+autonomy,自主权
 average,平均
 aviation,航空
 award,奖项
+away,离开
 awful,太糟糕了
+awfully anything,非常糟糕的任何事情
 baby,宝贝
 back,回来
+backdoor,后门
 bacterium,细菌
 bad,坏的
+bad luck,运气不好
 bad-smelling,难闻的
 bag,包
 baggage,行李
@@ -319,32 +456,52 @@ balance of money returned to the purchaser,钱
 ball,球
 ball-point pen,圆珠笔
 ballad,歌谣
+balloon,气球
 ballot,选票
+bamboo,竹子
 ban,禁令
 band,带子；乐队
+bandage,绷带
 bank,银行
+bankbook,存折
 bankruptcy,破产
+banquet,宴会
+banzai,万岁
+bar,酒吧
 bar owner,酒吧老板
+bar-room,酒吧间
 barber's,理发店
+base,基地
 basement,地下室
 basic,基本的
+basin,盆地
 basis,基础
 basket,篮子
 bass,低音
 bath,洗澡
+bathing suit,泳衣
+bathrobe,浴袍
 bathroom,浴室
+battery,电池
 battle,战斗
 bay,湾
 bazaar,集市
+be at a loss,不知所措
 be dejected,垂头丧气
+be filled with ~,充满~
+be finished,完成
+be full of ~,充满~
 be good at,擅长
 be hooked on,着迷
 beach,海滩
+beam,梁
 bean paste,豆沙
 beans,豆类
 beard,胡须
+beat,击败
 beautiful,美丽的
 beautiful person,美丽的人
+beauty of figure or form,形状或形式的美
 because,因为
 because of that,因为那个
 becomes,变成
@@ -352,105 +509,154 @@ bed,床
 beef,牛肉
 beer,啤酒
 before,之前
+before and after,之前和之后
 before long,不久之后
 before one knows,不知不觉中
+before ~,之前~
 beforehand,事先
 beginning,开始
 begins,开始
 behavior,行为
 behind,后面
 being,存在
+being affiliated,隶属
+being attached,被依附
 being deeply moved,感动
 being given,获得
+being more than,超过
+being on duty,正在值班
 being skilled in,擅长
 belief,信念
 bell,铃
 belly,肚子
+belly-button,肚脐
+belonging,归属感
+beloved,亲爱的
 below,下面
 belt for western clothes,西服腰带
 bench,长凳
 beneath,下面
+benefit,好处
 beside,在旁边
 besides,除此之外
 best,最好的
 best regards,最好的问候
+best work,最好的作品
 betrothal,订婚
 better,更好
 betterment,改善
+between,之间
+between meal snack,饭、零食
 beverage,饮料
 beyond,超越
 bicycle,自行车
 big,大的
 bill,账单
+bills,账单
+binding,绑定
+biography,传记
+birds,鸟
 birth,出生
 birth date,出生日期
 birth-place,出生地
 birthday,生日
+birthplace,出生地
 bitter,苦的
 black,黑色
 black tea,茶
 blackboard,黑板
+blackout,停电
 blanket,毯子
 blessedness,幸福
 blessing,祝福
+blindly,盲目地
+bloc,集团
 blockade,封锁
 blood,血
+blood pressure,血压
+blood transfusion,输血
 blood vessel,血管
+blouse,衬衫
 blue,蓝色
 board,董事会
 boarding house,寄宿处
 boast,夸耀
 boat,船
 body,身体
+boisterous,热闹的
 boldness,大胆
 bone,骨头
 bone fracture,骨折
+bonus,奖金
 book,书
+book of tickets,门票簿
 books,书籍
 bookshelf,书架
+bookshop,书店
 border,边界
 boring,无聊的
 borrowing,借用
+bosom buddy,知心好友
 both parties,双方
 both sides,双方
+both ~,两者都有~
 bother,打扰
+bother to do,懒得做
 bottle,瓶子
+bottled,瓶装的
+bottling,装瓶
 bottom,底部
 bound,束缚
 boundary,边界
+bounds,边界
 bow,弓
 bowl,碗
+bowl of rice with food on top,食物
 box,盒子
 box lunch,午餐盒
 boy,男孩
 boyfriend,男朋友
 boys,男孩
+brackets,括号
 brain,大脑
 brains,大脑
 branch,分行
 branch store,分店
+brash,傲慢
+brave,勇敢的
 bravery,勇敢
 bread,面包
 breadth,广度
 break,破裂；损坏
 breakdown,故障
 breakfast,早餐
+breakup,分手
 breast,乳房
 breath,呼吸
 breeding place,繁殖地
 breeze,微风
+brick,砖
 bride,新娘
 bridge,桥
+briefly,简要地
 bright,明亮
+bringing,带来
 broad,广泛
 broad daylight,光天化日之下
 broadcast program,广播节目
 broadcasting,广播
+broken heart,破碎的心
+broken piece,碎片
+brooch,胸针
+broom,扫帚
 brothers and sisters,兄弟姐妹
 brow,眉毛
 brown,棕色
+brush,刷子
 bubble,泡沫
+bucket,桶
 buddha,佛
+buddhist priest,和尚
 buddhist temple,佛寺
 buddy,伙伴
 budget,预算
@@ -466,88 +672,142 @@ bureaucracy,官僚主义
 bureaucrat,官僚
 burglar,窃贼
 burglary,盗窃
+burn,烧伤
 bus,巴士
 bus or tram stop,巴士或电车站
+busily,忙碌地
 business,业务
 business card,业务
+business firm,业务
 business meeting,会议、业务
 business shirt,业务
 business to take care of,业务
+business trip,业务
 bustling,熙熙攘攘
 busy,忙
 but,但是
 butter,黄油
 buttocks,臀部
 button,按钮
+buying and selling,买卖
 by all means,无论如何
 by chance,偶然
 by degrees,逐渐
+by far,到目前为止
+by itself,就其本身而言
+by nature,本质上
 by no means,绝不是
 by some chance,偶然；万一
 by the way,顺便说一下
+bye bye,再见
 cabin,小屋
+cabinet,柜子
 cabinet minister,内阁部长
 cafeteria,自助餐厅
 café,咖啡馆
 cage,笼子
 cake,蛋糕
+calamity,灾难
 calculation,计算
 calendar,日历
+calisthenics,健美操
 call,电话、打电话
+calligraphy,书法
 calling on someone who is ill,拜访生病的人
 calm,冷静
+calmness,冷静
+calorie,卡路里
 camera,相机
 camp,营地
+campus,校园
 can,可以
 canal,运河
+cancel,取消
 cancer,癌症
+candid,坦诚的
 candidacy,候选资格
+candle,蜡烛
 candy,糖果
+canned goods,罐头食品
+canning,罐头
+cannot be helped,无能为力
+canteen,食堂
 cap,帽
 capabilities,能力
+capability,能力
 capable,有能力的
+capacity,容量
+cape,海角
 capital,资本
 capital city,首都
 capitulation,投降
 captain,队长
+caption,标题
 capture,捕获
 car,汽车
+car shed,车棚
 card,卡
 care,照顾
+care-taking,照顾
 carefree,无忧无虑
 careful,小心
+careless,粗心的
 carelessly,不小心地
+caretaker,看门人
+cargo,货物
+carpenter,木匠
+carpet,地毯
+carriage,马车
 carry out,执行
+carrying,携带
 carrying out,执行
 carrying something,携带东西
 cartoon,卡通
+carving,雕刻
+carving knife,雕刻刀
 case,案例
 cash,现金
+cassette,盒式磁带
 castle,城堡
+casual,休闲的
 cat,猫
 cattle,牛
 cause,原因
 caution,小心
 cautious,谨慎
+cautiously,小心翼翼地
 cavity,空腔
+celebrated,庆祝
 celebration,庆祝活动
+cement,水泥
 center,中心
+centimeter,厘米
 central,中央
 century,世纪
 cereal,谷物
+ceremony,仪式
 certain,某些
 certainly,当然
 certainty,确定性
 certificate,证书
+cessation,停止
+chafe,摩擦
+chaff,谷壳
 chain,链条
+chain of islands,岛屿链
 chair,椅子
 chairman,主席
+chairperson,主席
+chalk,粉笔
 challenge,挑战
 championship,冠军
 chance,机会
 change,变化
+change of clothes,变化
 change schools,变化
+changing clothes,换衣服
 changing residence,改变居住地
+changing trains,换乘火车
 channels official or otherwise,官方或其他渠道
 chaos,混乱
 chapter,章
@@ -560,52 +820,71 @@ chattering,喋喋不休
 cheap,便宜的
 check,检查
 cheek,脸颊
+cheeky,厚脸皮的
 cheer,欢呼
 cheerful,开朗的
 cheerfulness,开朗
+cheers!,干杯！
 cheese,奶酪
+chemical,化学
 chemistry,化学
 cherry blossom,樱花
 cherry tree,樱桃树
 cherry-blossom viewing,赏樱花
 chest,胸部
+chest of drawers,抽屉柜
+chewing gum,口香糖
 chic,别致的
 chicken,鸡
 chicken meat,鸡肉
 chief,酋长
 child,孩子
+childcare,儿童保育
 childish,幼稚的
 children,儿童
 children's song,儿歌
 chime,钟声
+chimney,烟囱
 china,中国
 chinese character,汉字
+chinese character-japanese,汉字-日语
+chip,芯片
 choice,选择
 chopsticks,筷子
 chord,和弦
+chorus,合唱团
+christian era,基督教时代
 christmas,圣诞节
 church,教堂
 cigarettes,香烟
 cinema,电影院
 circle,圆圈
 circular,圆形
+circulation,循环
 circumference,周长
 circumstance,情况
 circumstances,情况
 citation,引文
 citizen,公民
 city,城市
+civilian,平民
 civilization,文明
 claim,索赔
+clamorous,吵闹的
 clan,氏族
 clapping hands,拍手
 class,课、班级
 classic,经典
+classics,经典
 classification,分类
 classroom,教室
 clause,条款
 clean,干净
+clean copy,干净的副本
 cleaning,清洁
+cleaning agent,清洁剂
+cleanness,清洁度
+cleanser,清洁剂
 clear,清晰
 clear weather,天气晴朗
 clearly,清楚地
@@ -616,41 +895,63 @@ clinic,诊所
 close,关闭
 close by,附近
 close friend,朋友
+close-fitting,贴身的
 closet,壁橱
 closing,关闭
+closure,关闭
 cloth,布
+cloth wrapper,包布
 clothes,衣服
+clothes store,服装店
 clothing,服装
+clothing and shelter,衣服和住所
 cloud,云
 cloudiness,浑浊
 cloudy weather,多云天气
+cluster,集群
 co-operation,合作
 co-worker,同事
 coach,教练
 coaching,辅导
 coal,煤
+coal mine,煤矿
+coal pit,煤坑
+coarse,粗的
 coast,海岸
 coat,外套
+cock,公鸡
+cocky,趾高气扬的
 code,代码
 coffee,咖啡
+cog-wheel,齿轮
 coin,硬币
 coins,硬币
 cold,冷
+cold storage,冷库
 collaboration,合作
+collar,衣领
 colleague,同事
 collecting,收集
 collection,收藏
+collection of ~,收藏~
 college,学院
 college student,学生
 collision,碰撞
 color,颜色
+colors,颜色
+column,专栏
+column of text,文本栏
+comb,梳子
+combination,组合
 come down,下来
 come from,来自
 come now,现在来
 comfort,舒适度
 comic,漫画
+coming and going,来来去去
 coming back,回来
 coming out,出来
+coming to japan,来日本
 command,命令
 commemoration,纪念
 commencement,开始
@@ -660,27 +961,41 @@ committee member,委员会成员
 commodity,商品
 common,常见的
 common sense,常识
+common service-sector greeting,通用服务部门问候语
 commonness,共性
+commonplace,司空见惯的
+communal,公共的
 communication,沟通
 communications,通讯
+communist ~,共产主义~
+community,社区
+commuter pass,月票
 commuting to school,学校
 commuting to work,上班通勤
 compact,紧凑
 companion,同伴
 company,公司
+company employee,公司
+comparatively,比较而言
 comparison,比较
 compensation,补偿
+competency,能力
 competition,竞争
+compilation,编译
+complaining in a small voice,小声抱怨
 complaint,抱怨
 complaints,抱怨
 complete,完成
+complete works,全集
 completely,完全
 completeness,完整性
 completion,完成
 complexity,复杂性
 complication,复杂情况
+component,组件
 composition,作文；作曲；构成
 comprehension,理解力
+compression,压缩
 computer,电脑
 comrade,同志
 concentration,浓度
@@ -690,9 +1005,14 @@ concert,音乐会
 conciliation,调解
 conclusion,结论
 concrete,混凝土
+concurrent,并发
+condensation,凝结
+condiment,调味品
 condition,条件
 conditions,条件
+condominium,公寓
 conduct,行为
+conductor,导体
 confectionery,糖果
 confections,糖果
 conference,会议
@@ -701,7 +1021,10 @@ confidence,信心
 confirmation,确认
 conflagration,大火
 conflict,冲突
+confluence,汇合
 conformity,顺应性
+confrontation,对抗
+confused,困惑
 confusion,混乱
 congestion,拥堵
 congratulation,祝贺
@@ -723,40 +1046,56 @@ considerable,相当大的
 considerably,相当
 considerably ),相当大）
 consideration,考虑
+consolidation,整合
+constantly,不断地
 constitution,宪法
 construction,建筑
+construction work,建筑工程
+consul,领事
 consultation,咨询；参考
 consumption,消费
 contact,联系方式
+contagion,传染
 container,容器
 contamination,污染
 content,内容
 contents,内容
 contest,竞赛
+context,上下文
 continent,大陆
 continuation,延续
+continue,继续
 continuing,继续
 continuity,连续性
+continuously,不断地
 contract,合同
+contradiction,矛盾
 contrast,对比
 contribution,贡献
 control,控制
 controversy,争议
 convenience,方便
 convenient,方便
+convenient suitable,方便 适合
 convention,公约
 conversation,谈话
+cook,厨师
 cooking,烹饪
 cool,凉爽；冷静
 cooling,冷却
 coolness,凉爽
 cooperation,合作
+copper,铜
 copper coin,铜币
+copy,复制
 cord,绳索
 core,核心
+cork,软木塞
 corn,玉米；谷物
 corner,角落
 corporation,公司
+corps,军团
+corpse,尸体
 correct,正确
 correction,修正
 correctly,正确地
@@ -764,56 +1103,107 @@ correspondence,信件
 corridor,走廊
 cosmos,宇宙
 cost,成本
+cost of ~,成本~
 cotton,棉
 couch,沙发
 cough,咳嗽
+count for sisters,算姐妹
+count for tatami,算榻榻米
+count for victory,算胜利
 countenance,面容
+counter for animals,动物柜台
+counter for article,文章计数器
 counter for books,书籍柜台
+counter for bullets,子弹计数器
+counter for clothes,衣服柜台
+counter for company,公司
 counter for cupfuls,杯子柜台
+counter for days,计数器天数
 counter for flat things,扁平物品柜台
+counter for games,游戏柜台
 counter for houses,房屋柜台
+counter for letters,信件柜台
 counter for long cylindrical things,长圆柱形物体计数器
 counter for loss,损失柜台
+counter for magazine,杂志柜台
+counter for nights,夜间柜台
 counter for occurrences,发生次数计数器
 counter for people,人柜台
+counter for questions,提问柜台
+counter for rabbits,兔子柜台
+counter for room,房间柜台
+counter for school,学校
+counter for school year,学校
+counter for scores,分数计数器
+counter for seats,座位柜台
+counter for ships,船舶柜台
+counter for shoes,鞋子柜台
 counter for small animals,小动物柜台
 counter for small items,小件物品柜台
+counter for staying,住宿柜台
 counter for stories of a building,建筑物层数柜台
 counter for vehicles,车辆柜台
+counter ~,柜台~
+counter-measure,对策
+counter-plan,反计划
+counter~,柜台~
 counting,计数
+countless number,无数
 country,国家
 country-wide,全国范围内
 countryside,乡村
+county,县
 couple,情侣
 courage,勇气
 course,课程
+course of study,学习
 court,法庭
 courteous,有礼貌的
 courtesy,礼貌
 cousin,表弟
+cover,封面
 cow,牛
+cowardice,胆怯
+crack,裂纹
+craftsman,工匠
+crater,火山口
 crazy,疯狂的
 cream,奶油
+creases,折痕
 creation,创作
 creature,生物
 credit,信用
+crescent moon,新月
 crime,犯罪
 criminal,罪犯
 criminal case,刑事案件
+criteria,标准
+criterion,标准
 critical,批评的
+critical condition,危急情况
 critical state,临界状态
 criticism,批评
+critique,批评
+crockery,陶器
 crop,作物
 crops,农作物
+cross,十字
 crossing,穿越
+crossover,交叉
+crossroads,十字路口
 crotch,胯部
+crowd,人群
 crowd of people,人群
+crown,皇冠
 crude,原油
 cruel,残酷的
 crush,暗恋
+cue,提示
 cuisine,美食
 culture,文化
+cunning,狡猾的
 cup,杯子
+cupboard,橱柜
 curd,凝乳
 curiosity,好奇心
 curious,好奇
@@ -821,13 +1211,26 @@ currency,货币
 current,当前
 curriculum,课程
 curry,咖喱
+curtailment,削减
 curtain,窗帘
+curve,曲线
+curve ball,曲线球
+cushion,坐垫
 custom,定制
 customary practice,惯例
 customer,顾客
+customs,海关
 cut,切
+cut-off,截止
 cute,可爱
+cutoff,截止
+cycle,循环
+cynicism,愤世嫉俗
 daddy,爸爸
+daily necessities,生活用品
+daily routine,日常生活
+daily work,日常工作
+dam,水坝
 damage,损坏
 damn it!,该死的！
 dampness,湿气
@@ -837,34 +1240,49 @@ dangerous,危险的
 dark,黑暗
 data,数据
 date,日期
+date and time,时间
+date of birth,出生日期
 dating,约会
 daughter,女儿
 daughter-in-law,儿媳妇
 dawn,黎明
 day,日
 day after tomorrow,后天
+day before yesterday,前天
 day of the week,一周中的某一天
 day off,休息日
+day trip,一日游
 daybreak,黎明
+daydream,白日梦
 days,天
 daytime,白天
 dazzling,令人眼花缭乱
 dead of night,夜深人静
 deadline,截止日期
+dealing with,处理
+dear,亲爱的
 death,死亡
 debt,债务
 debt of gratitude,感恩之债
 decease,死亡
+decent,体面的
+decimal,小数
 decision,决定
 declaration,声明
 decline,下降
+declining,下降
 decoration,装饰
 decrease,减少
 decree,法令
+deduction,扣除
 deep,深
+deep blue,深蓝色
+deep emotion,深沉的情感
 deep red,深红色
+deeply,深深地
 defeat,失败
 defect,缺陷
+defense,防御
 defiance,反抗
 deficiency,缺乏
 definite,明确的
@@ -873,34 +1291,44 @@ degree,程度
 dehydrated,脱水的
 delay,延迟
 delegation,代表团
+deletion,删除
 delicate,精致的
 delicious,好吃
 delinquency,违法行为
 delivery,交货
 demand,需求
 demo,演示
+democratic,民主的
 demon,恶魔
 demonstration,示范
 den,书房
 denial,否认
 denomination,教派
 dense,稠密的
+density,密度
 dentist,牙医
 department,部门
 department manager,部门经理
 department of a university,大学系
+department of a university undergraduate,大学本科系
 department store,百货商店
 departure,出发
 departure of a vehicle,车辆离开
 dependence,依赖
 depending on the circumstances,根据情况、也许
 deputy,副手
+derailment,出轨
+descendant,后裔
+descent,血统
 desert,沙漠
 design,设计
+designation,指定
 desire,欲望
+desired,想要的
 desk,书桌
 despair,绝望
 desperation,绝望
+despotism,专制主义
 dessert,甜点
 destruction,破坏
 detail,细节
@@ -911,29 +1339,48 @@ detergent,洗涤剂
 determination,决心
 detestable,可憎的
 detonation,爆炸
+detour,绕道
 deuce,平局
+develop,发展
 developing,发展中
 development,发展
 device,装置
 devil,恶魔
 dew,露水
+diagnosis,诊断
+diagonal,对角线
+diagram,图表
+dial,拨号
+dialect,方言
+dialogue,对话
+diameter,直径
 diamond,钻石
 diary,日记
+dictation,听写
 dictionary,词典
 diet,饮食
 difference,差异
 different,不同的
 differentiation,差异化
 difficult,困难
+difficult part,困难的部分
 difficult to do ~,很难做到~
 difficulty,难度
+diffusion,扩散
+digestion,消化
+digit,数字
+digression,题外话
 diligent,勤奋的
 dim,昏暗
+dimension,维度
 dining hall,食堂
 dining table,餐桌
 dinner,晚餐
 diplomacy,外交
 direct,直接
+direct connection,直接连接
+direct current,直流电
+directing arrow,方向箭头
 direction,方向
 directions,方向
 directly,直接
@@ -942,18 +1389,23 @@ dirty,肮脏的
 disability,残疾
 disadvantage,劣势
 disagreeable,不愉快的
+disappointing,令人失望的
 disappointment,失望
+disassembly,拆解
 discard,丢弃
 discharge,放电
+disciple,弟子
 discomfort,不适
 discontent,不满
 discontinuance,中止
+discount,折扣
 discourtesy,无礼
 discovery,发现
 discrepancy,差异
 discrimination,歧视
 discussion,讨论
 dish,菜
+disinfection,消毒
 dislike,不喜欢
 disorder,紊乱
 display,显示
@@ -961,6 +1413,7 @@ disposition,性格
 dispute,争议
 disregard,无视
 dissatisfaction,不满
+dissolution,解散
 distant,遥远的
 distinction,区别
 distinctly,明显地
@@ -968,9 +1421,13 @@ distress,苦恼
 distribution,分布
 district,区
 disturbance,干扰
+disturbed,不安的
+ditch,沟渠
 dividing,划分
 division,师
+division into equal parts,分成相等的部分
 divorce,离婚
+dizziness,头晕
 docile,温顺的
 doctor,医生
 doctor's office,办公室、医生
@@ -983,60 +1440,94 @@ dog,狗
 doing,做
 doing well,做得很好
 doll,娃娃
+don't mention it,别提了
 donation,捐赠
 door,门
 dormitory,宿舍
 dot,点
 double,双
 doubt,怀疑
+doubtful,可疑的
 dough,面团
 down,向下
 down-train,电车
 dozing,打瞌睡
+draft,草案
+drainage,排水
 drama,戏剧
+draw,画
 drawback,缺点
 drawer,抽屉
 drawing,绘图
+drawing from nature,取材于自然
+drawing nearer,越来越近
 dreadful,可怕的
 dress,连衣裙
 drink,喝
 drive,开车
 driver,司机
 driving,驾驶
+drop,掉落
+drop of water,一滴水
+dropping out of a class,课、班级
 dropping out of school,学校
 drowsy,昏昏欲睡的
+drugstore,药店
+drum,鼓
+drunkard,酒鬼
 dry,干燥
+dry cell,干电池
+dry cleaning,干洗
+dubious,可疑的
 dull,沉闷的
 dump,转储
+duplicate,重复的
 durable,耐用
 during,期间
 during the day,白天
 dust,灰尘
+dust cloth,防尘布
 duties,职责
 duty,职责
 dwelling,住宅
 e.g.,例如
 each,每个
 each other,彼此
+each time,时间
+each ~,每个~
 eagerly,热切地
+eagerness,渴望
 ear,耳朵
 early,早的
+earnestly,认真地
 earnestness,认真
 earth,地球
+earth's surface,地球表面
+earth-shattering,惊天动地
+earthenware,陶器
 earthquake,地震
 ease,轻松
 east,东
+east and west,东和西
+eastern half of japan,日本的东半部
 easy,容易
 easy to do ~,容易做~
+easy-going,随和
 eaves,屋檐
+echo,回声
 economics,经济学
 economizing,节约
+economizing ~,省钱~
 economy,经济
 edge,边缘
+editing,编辑
 edition,版本
+editorial,社论
 education,教育
 effect,影响
 effectual,有效的
+efficacy,功效
+efficiency,效率
 efficient,高效
 egg,鸡蛋
 egoism,利己主义
@@ -1044,30 +1535,50 @@ eight,八
 eight days,八天
 eight things,八件事
 eighth day of the month,该月的第八天
+either,要么
 elaborate,精心设计
+elbow,肘部
+eldest daughter,大女儿
+eldest son,大儿子
 election,选举
+electric current,电流
+electric fan,电风扇
 electric light,电灯
+electric power,电力
 electric train,电车
 electricity,电力
+electricity outage,停电
+electro-magnetic wave,电磁波
 electron,电子
 electronic,电子的
 elegance,优雅
+elegant,优雅的
 element,元素
+elementary level,初级水平
 elementary school,学校
+elementary school pupil,学校
+elements,元素
 elephant,大象
 elevator,电梯
+elimination,消除
+ellipse,椭圆形
+emancipation,解放
 embarrassed,尴尬
 embassy,大使馆
 emergency,紧急情况
 emergent,涌现的
 emotion,情感
+emperor of japan,日本天皇
 emphasis,强调
 employment,就业
 empty,空的
+empty ~,空~
 encounter,遭遇
 encouragement,鼓励
 encyclopedia,百科全书
 end,结束
+end of the month,月底
+end up ~,结束~
 endeavor,努力
 endurance,耐力
 enemy,敌人
@@ -1078,6 +1589,8 @@ engagement,参与度
 engine,发动机
 engineer,工程师
 english,英语
+english-japanese,英日
+engraving,雕刻
 enigma,谜
 enjoyable,令人愉快的
 enjoyment,享受
@@ -1089,8 +1602,10 @@ enthusiasm,热情
 entire,整个
 entirely,完全
 entirety,整体
+entraining,夹带
 entrance,入口
 entry,条目
+entry to a company,公司
 entry to school or university,学校
 envelope,信封
 enviable,令人羡慕的
@@ -1100,8 +1615,11 @@ environs,周围环境
 epoch,纪元
 equal,平等
 equality,平等
+equation,方程
+equator,赤道
 equilibrium,平衡
 equipment,设备
+er...,呃……
 era,时代
 eraser,橡皮擦
 errand,差事
@@ -1110,7 +1628,12 @@ error,错误
 eruption,喷发
 escalator,自动扶梯
 essay,论文
+essays,论文
 essential,必不可少的
+essentially,本质上
+essentials,必需品
+established price,价格
+establishment,设立
 esteem,尊重
 estimate,估计
 estimation,估计
@@ -1119,13 +1642,17 @@ eternally,永远地
 eternity,永恒
 etiquette,礼仪
 europe,欧洲
+europe and america,欧洲和美洲
 evaluation,评价
+evaporation,蒸发
 even,甚至
 even if,即使
 even number,偶数
 even though,即使
 evening,晚上
 evening meal,饭
+evening paper,晚报
+evening shower,晚上淋浴
 evenness,均匀度
 event,事件
 eventually,最终
@@ -1137,6 +1664,7 @@ every night,每天晚上
 every time,时间
 every week,每周
 every year,每年
+every ~,每一个~
 everybody,大家
 everyday,每天
 everyone,大家
@@ -1152,6 +1680,7 @@ exact calculation,精确计算
 exactly,正是
 exaggeration,夸张
 examination,考试
+examination of tickets,验票
 examination paper,试卷
 examination script,考试脚本
 example,例子
@@ -1160,16 +1689,24 @@ exceedingly,非常
 excellence,卓越
 excepting,除外
 exception,异常
+exceptional,异常的
 excess,多余的
+excessive,过度
 exchange,交换
 excitement,兴奋
 excuse,借口
 excuse me,对不起
+excuse me for disturbing you,抱歉打扰你了
+excuse me.,对不起。
 execution,执行；实行
 exercise,锻炼
 exertion,努力
+exhaustion,精疲力尽
 exhibition,展览
 existence,存在
+existence or nonexistence,存在或不存在
+exit and entrance,出口和入口
+expansion,扩张
 expectation,期望
 expenditure,支出
 expense,费用
@@ -1182,6 +1719,8 @@ explanation,解释
 explanatory note,解释性说明
 explosion,爆炸
 export,出口
+exposure to the sun,暴露在阳光下
+express,快递
 express train or bus,电车
 expression,表达
 expression of concern,表达关切
@@ -1189,15 +1728,20 @@ expression of gratitude,表达感激之情
 expression of gratitude before meals,饭前表达谢意
 expression of sympathy,表达同情
 exquisite,精致的
+extension,延伸
+extensive,广泛的
 extent,范围
 exterior,外观
+external,外部的
 extinction,灭绝
 extra,额外的
 extraordinary,非凡的
 extravagance,奢侈
+extreme,极端
 extremely,极其
 eye,眼睛
 eye glasses,眼镜
+eyelids,眼睑
 fabric,布料
 face,脸
 facial expression,面部表情
@@ -1205,6 +1749,7 @@ facilities,设施
 facing,面对
 fact,事实
 factory,工厂
+factory worker,工厂工人
 faculty,师资队伍
 fad,时尚
 failure,失败
@@ -1214,27 +1759,41 @@ fair,公平
 fairly,相当；还算
 fairly well,相当好
 fairness,公平
+fairy tale,童话故事
 faith,信仰
 fall,秋天
+fall colors,秋天的颜色
 fame,名声
 family,家人
 family name,家人
+famine,饥荒
 famous,著名的
+famous place,著名的地方
+famous product,名品
+famous ~,有名的~
+fanciful,幻想的
+fantasy,幻想
 far,远
 far away,远方
 fare,票价
 farewell,告别
+farm,农场
 farm family,家人
 farmer,农民
 farmers,农民
 fascination,着迷
+fashion,时尚
 fashion-conscious,时尚意识
 fashionable,时尚
 fast,快的
 fast asleep,熟睡
+fast-talking,语速快的
+fastener,紧固件
 fat,脂肪
 father,父亲
+father and mother,母亲、父亲
 fatigue,疲劳
+faucet,水龙头
 fault,故障
 faults,故障
 favor,青睐
@@ -1258,15 +1817,21 @@ female,女
 female senior-citizen,女性老年公民
 fence,栅栏
 festival,节日
+festival day,节日
+festival of the dead,亡灵节
+festivities,庆祝活动
 fever,发烧
 few,少的
+fiction,小说
 field,领域
 fifth day of the month,该月的第五天
 fight,战斗
 figure,图
+filial piety,孝顺
 filing,归档
 filling,填充
 filling in of forms,填写表格
+filling substance,填充物
 film,电影
 filthy,肮脏的
 finally,最后
@@ -1275,75 +1840,118 @@ finding,发现
 finding employment,找工作
 fine,很好
 finger,手指
+fingernail or toenail,手指甲或脚趾甲
+finished,完成
 finished goods,成品
 finishing,整理
+finishing place,终点
 fire,火
 fire department,消防部门
 fire fighting,消防
+fire station,车站
+fireworks,烟花
 firing,射击
 firm,坚定
 firmly,坚定地
 first,第一
+first 10 days of month,每月的前 10 天
+first 10 days of the month,该月的前 10 天
 first class,课、班级
 first day of the month,该月的第一天
+first of all,首先
 first volume,第一卷
+first ~,第一~
+first-rate,一流的
 firsthand,第一手资料
+fiscal year,财政年度
 fish,鱼
+fisheries,渔业
+fisherman,渔夫
 fishing,钓鱼
 fitness,健康；适合
 five,五
 five days,五天
 five things,五件事
 fixed,固定的
+fixed number of regular personnel,固定数量的正式人员
 fixed term,固定期限
 flag,旗帜
 flame,火焰
 flashy,华而不实的
+flask,烧瓶
 flatness,平整度
 flavor,味道
 flavoring,调味料
 flaw,缺陷
 flight,飞行
+flock,羊群
 floor,地板
 flour,面粉
 flower,花
+flower arrangement,插花
 flu,流感
+fluctuation,波动
+fluid,流体
+fluorescent lamp,荧光灯
 flushed,脸红了
 flushing,冲水
 flute,长笛
 flutter shock,动摇；震荡
 flying,飞行
 foam,泡沫
+focus,焦点
 focusing the mind,集中精神
 fog,雾
+folding fan,折扇
+folk song,民歌
+follow,关注
+following,正在关注
+following ~,正在关注~
 fondness,喜爱
 font,字体
 food,食物
 foodstuff,食品
 fool,傻瓜
 foot,脚
+footprint,足迹
 footwear,鞋类
 for a long time,时间
+for a moment,一会儿
 for a time,时间
 for certain,对于某些
 for example,例如
 for good,永远
+for one's self,为了自己
+for some reason or another,理由
+for that reason,理由
 for the first time,时间
 for the first time in a long time,时间
+for the present,就目前而言
+for the time being,时间
 for what reason,理由
+for you see,你看
+for ~,为~
 for ~ days,〜天
 force,力
+forcible,强制的
 forecast,预测
 forehead,额头
 foreign,外国的
 foreign country,外国
+foreign ~,外国的~
 foreigner,外国人
+foremost,最重要的
 forest,森林
 forever,永远
 fork,叉子
 form,形式
 formal,正式的
+formalities,手续
+formality,形式
+format,格式
+formation,形成
 former,前任
+formula,公式
 forte,强项
 fortunate,幸运的
 fortunately,幸运的是
@@ -1352,35 +1960,56 @@ foundation,基金会
 fountain,喷泉
 fountain pen,钢笔
 four,四
+four corners,四个角
 four days,四天
 four seasons,四个季节
 four things,四件事
 fourth day of the month,该月的第四天
+fraction,分数
+fragment,片段
 fragrance,香水
 frame,框架
+frank,弗兰克
 frankness,坦率
 frantic,疯狂的
 free,免费
 free of charge,免费
 free time,时间
 freedom,自由
+freezing,冻结
+freight,货运
+frequency,频率
 frequently,经常
 fresh,新鲜的
+fresh water,淡水
+friction,摩擦力
 friday,星期五
 friend,朋友
 friendship,友谊
 frightening,令人恐惧的
+frigid zone,寒带
 from now on,从现在开始
+from one to another,从一个到另一个
+from the start,从一开始
 front,前面
+front and back,正面和背面
+front cover,封面
 frost,霜
 fruit,水果
+fry pan,煎锅
+frying pan,煎锅
 full,满
+full house,满座
 full name,全名
 full-length,全长
+full-length systemic,全长系统性
+fully,完全
 fumes,烟雾
 fun,有趣
 function,功能
+fundamental truth,基本真理
 funds,资金
+funeral,葬礼
 fungo,真菌
 funny,有趣的
 fur,毛皮
@@ -1391,8 +2020,13 @@ futon,蒲团
 future,未来
 gains,收益
 game,游戏
+gang,帮派
+gap,差距
+garage,车库
 garbage,垃圾
 garden,花园
+garden shrubs,花园灌木
+gardening,园艺
 gargling,漱口
 gas,气体
 gas station,加油站
@@ -1401,18 +2035,29 @@ gate,门
 gathering,聚会
 gaudy,艳丽的
 gauge,仪表
+gear,齿轮
 gem,宝石
 gender,性别
+genealogy,家谱
 general,一般
+general remark,一般性评论
 generally,一般来说
 generation,一代
 generous,慷慨
 gentle,温柔的
 gently,轻轻地
+genuine,正品
 genuine article,正品
 geography,地理
+geological features,地质特征
 germ,胚芽
+get well soon,快点好起来
+getting closer,越来越近
 getting nervous,变得紧张
+getting off,下车
+getting out of bed,起床
+ghastly pale,惨白的
+giddiness,头晕
 gift,礼物
 gift of appreciation,感谢的礼物
 gigantic,巨大的
@@ -1421,33 +2066,54 @@ girlfriend,女朋友
 gist,要点
 gland,腺体
 glass,玻璃
+glaze,釉
+glitter,闪光
 globe,地球仪
 gloomy,阴沉的
+gloss,光泽度
 glove,手套
+glue,胶水
 go,去
 go by the way,顺便走走
+go on,继续
 goal,目标
 god,上帝
 going,去
 going first,首先
 going on to university,继续上大学
 going out,外出
+going to work,去上班
+going with,与
 gold,黄金
+goldfish,金鱼
 good,好的
 good day,美好的一天
+good evening,晚上好
 good fortune,好运
 good luck,祝你好运
+good morning,早上好
+good night,晚安
 good result,结果
+good weather,好天气
+good-bye,再见
+good-for-nothing,一无是处
 goods,货物
 goods or services without charge,免费的商品或服务
 gorgeous,华丽的
 gossip,八卦
 government,政府
+government office,办公室
+government official,政府官员
 government worker,政府工作人员
 governmental,政府的
+gradation,渐变
 grade,等级
+grade in school,学校
+grading,分级
+gradual,渐进的
 gradually,渐渐地
 graduate,毕业生
+graduate school,学校
 graduation,毕业
 grain,谷物
 gram,克
@@ -1457,51 +2123,76 @@ grandchild,孙子
 grandfather,祖父
 grandmother,祖母
 grapes,葡萄
+graph,图
 grass,草
 grated,磨碎的
+grateful,感恩的
 gratitude,感恩
+gratuity,小费
 grave,坟墓
+gravity,重力
 grease,油脂
 great,太棒了
 great battle,伟大的战斗
 great effort,很大的努力
+great efforts,巨大的努力
 great number of people,很多人
 great war,伟大的战争
+greater,更大
 greatly,很大程度上
 greatness,伟大
+greedy,贪婪的
 green,绿色
 greengrocer,蔬菜水果商
+greenhouse,温室
 greet,打招呼
+grey,灰色
+grievance,委屈
 grin,咧嘴笑
 grip,握力
 groceries,杂货
+gross,毛重
 ground,地面
 group,组
 growth,成长
+grumble,发牢骚
+grumbling,发牢骚
 guarantee,保证
+guard,守卫
 guess,猜测
 guest,客人
+guest room,客人
+guest seating,客人
 guidance,指导
 guitar,吉他
 gulf,海湾
+gum,口香糖
 gun,枪
+gutter,排水沟
 gymnastics,体操
 habit,习惯
+haiku poetry,俳句诗
 hail,冰雹
 hair,头发
 half,一半
+half-way,半路
 halfway,半途
 hamburger steak,汉堡牛排
 hand,手
 handkerchief,手帕
 handle,手柄
+handout,讲义
 handshake,握手
 handsome,英俊；帅
 handy,方便
+happening to know,碰巧知道
 happiness,幸福
 happy,高兴
+happy event,高兴
 harbor,港口
 hard,硬
+hard to do ~,很难做到~
+hardly,几乎不
 hardship,困难
 hardships,艰辛
 hare,野兔
@@ -1509,18 +2200,30 @@ harm,伤害
 harmony,和谐
 harvest,收获
 hat,帽子
+hateful,可恶的
+have a nice day,祝你有美好的一天
+have a wash,洗个澡
+having some knowledge of,有一定的了解
 hazard,危险
 he,他
 head,头
 headache,头痛
+heading,标题
 headmaster,校长
+headquarters,总部
 health,健康
+health preservation,健康
 heart,心
 heart-breaking,心碎
+heartily,衷心地
 heater,加热器
 heating,供暖
 heavy,重
+heavy ~,重~
+heavyweight,重量级
+hedge,对冲
 height,高度
+helicopter,直升机
 hello,你好
 hello?,你好？
 help,帮助
@@ -1528,57 +2231,86 @@ helper,帮手
 helping,帮助
 helpless,无助的
 helps,帮助
+hence,因此
 henceforth,从此以后
+herd,畜群
 here,这里
 here and there,这里和那里
+here i am,我在这里
 hereafter,此后
 hesitate,犹豫
+hiccough,打嗝
+hiccup,打嗝
 hide,隐藏
 high,高
+high and low,高和低
+high class,课、班级
+high executive,高级行政人员
 high gear,高速档
 high grade,高品位
 high price,价格
+high rise,高层
 high school,学校
 high school student,学校、学生
 high speed,高速
+high ~,高~
 highest,最高
+hike,远足
 hiking,徒步旅行
 hill,山
 hindrance,障碍
+hint,提示
 hip,臀部
 hiragana,平假名
 history,历史
+history of ~,历史~
 hit,击中
 hobby,爱好
 hold,保持
 hole,洞
 holiday,假期
+hollow,空心的
 home,家
 home -- polite word for 家 --,礼貌
+home town,家乡
 hometown,故乡
 homework,作业
+honest,诚实的
 honesty,诚实
 honor,荣誉
 honorable ~,尊贵的~
+honorific language,敬语
+honorific ~,敬语~
 hoop,箍
 hope,希望
 hopeless,无望的
 horizon,地平线
+horizontal,水平的
 horse,马
+horse racing,赛马
+horticulture,园艺
 hospital,医院
 hospitalization,住院治疗
+host,主机
 hostel,宿舍
 hot,热
 hot and spicy,麻辣烫
+hot spring,温泉
 hot water,热水
 hotel,酒店
 hour,小时
 house,房子
+house for rent,房子出租
+house number,门牌号
+house-cloth,家用布
+house-watching,看家
 household matters,家庭事务
 housewife,家庭主妇
 housework ),家务）
 housing,住房
+housing complex,住宅区
 how,如何
+how do you do,你好吗
 how many,多少
 how much,多少钱、多少
 how old,多大了
@@ -1587,7 +2319,9 @@ however much one may ~,不管多少~
 huge,巨大的
 hull,船体
 human being,人类
+human resources,人力资源
 human work,人类工作
+humanities,人文学科
 humanity,人性
 humble,谦虚的
 humble expression for もらう --,もらう的谦虚表达——
@@ -1595,21 +2329,33 @@ humble expression for 行く and 来る,行く和来る的谦虚表达
 humble form of 行く,行く的谦卑形式
 humid,潮湿
 humidity,湿度
+humility,谦虚
 humor,幽默
 hundred,一百
 hundred million,亿
 hunting,狩猎
+hurried,匆忙
 hurt,受伤
 husband,丈夫
 husband and wife,丈夫和妻子
 husk,外壳
 hut,小屋
+hydrogen,氢
+hygiene,卫生
 hypothesis,假设
 i,我
+i am glad to meet you,我很高兴认识你
+i am sorry,对不起
 i beg your pardon,对不起
 i now understand,我现在明白了
 i see,我明白了
+i'll go and come back,我会去然后回来
+i'm home!,我到家了！
 i'm sorry,对不起
+i'm sorry to hear that…,听到这个消息我很遗憾……
+i'm sorry.,对不起。
+i've been in your care,我一直在你的照顾下
+i've got it,我明白了
 ice,冰
 ice cream,冰淇淋
 idea,想法
@@ -1617,6 +2363,7 @@ ideal,理想的
 ideas,想法
 identical,相同的
 identity,身份
+idiom,成语
 idiot,白痴
 if,如果
 if at all possible,如果可能的话
@@ -1624,34 +2371,50 @@ if by any chance,如果有机会的话
 if i remember correctly,如果我没记错的话
 if possible,如果可能的话
 if possible…,如果可能的话……
+if so...,如果是这样的话...
+if that's the case...,如果是这样的话...
 ignore,忽略
 illness,疾病
 illumination,照明
 illustration,插图
 image,图像
+imaginary,想象的
 imagination,想象力
 imitation,模仿
 immediate,立即的
 immediately,立即
+immediately following,紧随其后
 immortality,不朽
 impartial,公正的
 impartiality,公正性
 impediment,障碍
+impertinent,无礼的
 impetus,动力
 implementation,实施
 impoliteness,不礼貌
 import,进口
 importance,重要性
 important,重要
+important point,重要
+importunate,纠缠不休
 impossible,不可能的
 impression,印象
 impressions,印象数
 improvement,改进
+impudent,无礼的
 in a few moments,一会儿
+in a line,在一条线上
+in a little while,一会儿
+in a row,连续
+in a short time,时间
 in a word,总之
+in accordance with ~,按照~
 in actuality,实际上
 in addition,另外
 in advance,提前
+in and out,进出
+in any case,无论如何
+in comparison,相比之下
 in everyday situations,在日常情况下
 in fact,事实上
 in front,在前面
@@ -1659,46 +2422,73 @@ in front of ~,前面~
 in general,一般而言
 in most cases,大多数情况下
 in need of,需要
+in order,按顺序
 in order to,为了
 in other words,换句话说
 in plenty,大量
 in recent years,近年来
 in round numbers,粗略地；约略
+in school,学校
 in short,简而言之
 in short …,简而言之……
 in succession,相继
 in that situation,在那种情况下
 in the future,未来
+in the middle,在中间
 in the middle of,在中间
 in the neighborhood,在附近
 in the past,过去
 in this way,这样
 in those days,那些日子里
+in turn,依次
 in what way,以什么方式
 inadvertently,不经意间
+inauguration,就职典礼
 incentive,激励
 incident,事件
 incident happening,事件；事情
 incidentally,顺便；偶然地
 inclination,倾向
+including osaka,包括大阪
+including tokyo,包括东京
 income,收入
+inconsistency,不一致
 inconvenience,不便
+incorporation,合并
 increase,增加
+increase and decrease,增加、减少
 increasingly,越来越多地
+incumbent,现任者
+indecent,不雅的
 indeed,确实
 independence,独立性
+index,指数
+index finger,食指
 indication,指示
+indices,指数
+indirect,间接
+indirectness,间接性
 indiscretion,轻率
 individual,个人的
+individually,单独地
+industrial arts,工艺美术
 industry,工业
 inevitable result,结果
+inexcusable,不可原谅的
 inexpensive,便宜的
+infancy,婴儿期
 infant,婴儿
+infantile,婴儿期的
 inferior,劣质的
+infinite,无限
+infinite number,无限数量
 influence,影响力
+informal summer kimono,非正式夏季和服
 information,信息
 infringement,侵权
 ingathering,采集
+ingenuity,独创性
+ingredient,成分
 ingredients,成分
 inhabitants,居民
 inheritance,继承
@@ -1711,68 +2501,109 @@ inn,客栈
 inner part,内部部分
 inquiry,询问
 insect,昆虫
+insecure,不安全感
 inside,里面
+inside ~,里面~
 insignificant,微不足道的
+insipid,平淡的
 insistence,坚持
+insistent,坚持的
 insolvency,破产
 inspection,检查
+inspiration,灵感
 installation,安装
 instance,实例
+instantly,立即
 instead,相反
 institution,机构
 instruction,指令
 instrument,仪器
 insufficiency,不足
+insufficient,不足
 insult,侮辱
+integer,整数
 integrity,诚信
+intellect,智力
 intelligence,智力
 intense,激烈的
+intensify,强化
 intention,意图
 interest,兴趣
 interesting,有趣的
+interim,临时的
 interior,室内
 intermission,中场休息
+internal medicine,药
 international,国际
 international student,学生
+internist clinic,内科诊所
 interpretation,解释
+interpretation interpreter,口译员
 interpreter,口译员
 interruption,中断
 intersection,交叉点
 interval,间隔
+interval space character,间隔空格字符
 interview,采访
 intimate,亲密的
+intimate friend,朋友
 intolerable,无法忍受的
+introduction,简介
 intrusion,闯入；打扰
 intuition,直觉
+invasion,入侵
 invention,发明
+investigate,调查
 investigation,调查
 invitation,邀请函
 iron,铁
+iron bridge,铁桥
+iron pot,铁锅
+irregularity,不规则性
+irresponsible utterance,不负责任的言论
 irritation,刺激
+is anyone here,有人在吗
 island,岛
 issue,问题
+it can't be helped,这是没办法的事
 it has been a long time,时间
+it is i who should say so,是我应该这么说
+it is not worth ~,不值得~
 it should be so,应该如此
 it takes,这需要
+it's all right,没关系
+it's inevitable,这是不可避免的
 it's ok,没关系
 itching,瘙痒
 itchy,发痒的
 item,项目
+itinerary,行程
 jacket,夹克
 jam,果酱
 japan,日本
+japanese cedar,日本柳杉
+japanese chess,日本象棋
+japanese clothes,日本衣服
 japanese harp,日本竖琴
+japanese sandals,日本凉鞋
 japanese socks,日本袜子
+japanese style,日式风格
 japanese traditional buckwheat noodle,日本传统荞麦面
 japanese traditional dress,日本传统服饰
+japanese-english,日英
 jeans,牛仔裤
 jet plane,喷气式飞机
 jewel,宝石
 job,工作
 job opening,职位空缺
+join,加入
+joke,笑话
 journal,日记
+journalist,记者
 journey,旅程
 joy,喜悦
+joyous,欢乐的
+judge,法官
 judgment,判断力
 judo,柔道
 juice,果汁
@@ -1781,26 +2612,44 @@ junior high school pupil,学校
 junior members of a group,团体的初级成员
 just,只是
 just a little,只是一点点
+just as one thought,正如一个人所想
+just before,就在之前
 just did ~,刚刚做了~
 just like,就像
 just ~,就~
 justice,正义
 juvenile,少年的
 juveniles,青少年
+kana,假名
+kana orthography,假名正字法
 kanji,汉字
+kanji compound,汉字复合体
 katakana,片假名
+keenly,敏锐地
 kernel,内核
 kerosene,煤油
+kettle,水壶
 kilo,公斤
 kimono,和服
 kind,种类；亲切
+kind of alcohol,酒
+kind of color,颜色种类
+kind of disease,一种疾病
+kind of field,某种领域
+kind of islands,岛屿的种类
+kind of ministry,事工的种类
+kind of path,一种路径
+kindergarten,幼儿园
 kindly,和善地
 kindness,仁慈
 kindred soul,相似的灵魂
 king,国王
 kitchen,厨房
+kitchen knife,菜刀
 knee,膝盖
 knife,刀
+knitting,针织
+knitting wool,毛线
 knob,旋钮
 knock,敲门
 knowing,知道
@@ -1809,33 +2658,53 @@ lab work,实验室工作
 label,标签
 labor,劳工
 laboratory,实验室
+ladder,梯子
+lady,女士
 lag,滞后
 lake,湖
+lamp oil,灯油
 lamplight,灯光
 land,土地
 landlord,房东
+landmark,地标
 landscape,风景
 language,语言
 language study,学习
 lap,圈
+lard,猪油
 large,大的
+large tree,大树
 last,最后
 last month,上个月
 last night,昨晚
+last stop,最后一站
 last week,上周
 last year,去年
 late,迟到了
 late afternoon,下午晚些时候
+late at night,深夜
 late coming,迟到
+late riser,晚起者
+late ~,迟到了~
 lately,最近
 lateness,迟到
 latest,最新的
+latitude,纬度
 laugh,笑
 laughter,笑声
 laundry,洗衣
+laundry service,洗衣服务
+lava,熔岩
+lavatory,厕所
 law,法律
 lawn,草坪
+lay stress on,强调
+layman,门外汉
+lead,铅
+leader,领导者
 leadership,领导力
+leading,领先
+leading part,主导部分
 leaf,叶
 learning,学习
 learning by heart,用心学习
@@ -1843,6 +2712,8 @@ least,至少
 leather,皮革
 leaving hospital,医院
 lecture,讲座
+lecture canceled,讲座取消
+lecturer,讲师
 left and right,左和右
 left hand side,左手边
 left-over,剩下的
@@ -1850,74 +2721,122 @@ leg,腿
 legend,传说
 legitimate,合法的
 leisure,休闲
+leisurely,悠闲地
 lending,贷款
 length,长度
 lengthy,冗长的
+lenient,宽大
+lens,镜头
 less than,小于
+let me see,让我看看
 letter,信
+letter from a reader,一位读者的来信
+letter to the editor,给编辑的信
 lettering,刻字
 level,水平
+level crossing,平交道口
+level of humidity,湿度水平
 liabilities,负债
+liberalization,自由化
+liberation,解放
 library,图书馆
 license,许可证
+lid,盖子
 lie,谎言
 lie on top of one another,重叠
 life,生活
+life span,寿命
+life story,人生故事
 life style,生活方式
 light,光
+light bulb,灯泡
+light pole,灯杆
+light ray,光线
 lighter,打火机
+lighthouse,灯塔
 like,喜欢
 like that,像这样
 like this,像这样
 like very much,非常喜欢
+likes and dislikes,喜欢和不喜欢
 liking,喜欢
 limit,限制
 limitation,限制
 limited express,特快
 limits,限制
+limp,跛行
 line,线
 lineage,血统
+link,链接
+lip,嘴唇
+lipstick,口红
+liquid,液体
 list,列表
+liter,升
+literary style,文学风格
 literature,文学
 litter,垃圾
 little,少的
 little by little,一点一点
+little finger,小指
 little while,一会儿
 liveliness,热闹
+lively,活泼
 living,生活
 living room,客厅
 living thing,生物
 loan,贷款
+loaning,贷款
+lobby,大堂
 locality,地点
 location,地点
+locker,储物柜
 locket,挂坠盒
+locomotive,机车
 lodging,住宿
+loitering,徘徊
 lonely,孤独
 lonesome,孤独的
 long,长
+long ago,很久以前
+long and short,长和短
+long live ~!,万岁~！
 long time period,时间
+long ~,长~
+long-awaited,期待已久的
+longitude,经度
+look,看看
 look at,看看
 looking after,照顾
+looks like ~,看起来像~
+loose,宽松的
 lose heart,失去信心
 loss,损失
+loss and gain,损失与收益
 lost article,丢失的文章
 lost child,丢失的孩子
+lost property,失物招领
 lot,很多
+loud,大声
 love,爱
 lovely,可爱的
 lover,情人
 low,低
+low ~,低~
 lowest,最低
 luck,运气
 luckily,幸运的是
 luggage,行李
 lukewarm,不冷不热的
+lumber,木材
+lump,肿块
 lunch,午餐
 lunch ),午餐）
 lunch break,午休
 lung,肺
 luxurious,豪华的
 luxury,奢华
+ma'am,女士
 machine,机器
 machinery,机械
 machines,机器
@@ -1925,26 +2844,35 @@ madam,女士
 made in ~,制造于~
 magazine,杂志
 magic,魔法
+magnet,磁铁
 magnetism,磁力
 magnification,放大倍数
 magnificent,宏伟的
+maid,女仆
 mail,邮件
 mailbox,邮箱
+mailing,邮寄
 main,主要
+main entrance,主入口
+main gate,正门
 main part,主要部分
 main point,要点
+main street,主要街道
 mainly,主要是
 maintenance,维护
 major,专业
 major subject,主要科目
 majority,多数
+make peace with,与和睦相处
 make-up,化妆
 male,男
 male senior citizen,男性老年人
 malicious,恶意的
 mama,妈妈
 man,男人
+man and wife,男人和妻子
 man made,人造的
+man-made,人造的
 management,管理
 mania,狂热
 manipulation,操纵
@@ -1954,34 +2882,52 @@ manners,礼仪
 manufacture,制造
 manufactured goods,制成品
 manufacturing,制造
+manuscript,手稿
 many,许多
+maple,枫树
+marathon,马拉松
 margin,保证金
+marine products,海产品
 mark,标记
 market,市场
 marketing,营销
+marking,标记
+marks,标记
 marriage,婚姻
 married couple,已婚夫妇
+mask,面具
 mass,质量
 mass communication,大众传播
 mass meeting,会议
 massage,按摩
 masses,群众
+massive,巨大的
 master,大师
 master ~,大师~
+masterpiece,杰作
+mat,垫子
 match,匹配
+matches,比赛
 material,材料
 materialization,物化
+materials,材料
 mathematics,数学
+matrix,矩阵
 matter,事
+matter for congratulation,值得祝贺的事情
+matter of taste,品味问题
+may i come in,我可以进来吗
 maybe,也许
 mayhem,混乱
 meal,饭
 meals,膳食
 mean,意思是
 meaning,意思
+meanness,卑鄙
 means,意味着
 meanwhile,同时
 measure,测量
+measurement,测量
 meat,肉
 mechanism,机制
 medal,奖章
@@ -1990,10 +2936,14 @@ medical examination,体检
 medical science,医学
 medical treatment,医疗
 medicine,药
+medieval times,中世纪时期
 medium,中等
+meek,温顺
 meet ~,见面~
 meeting,会议
+meeting hall,会议
 meeting place,会议
+melodious,悠扬的
 member,会员
 member of the diet,饮食的成员
 member of ~,成员~
@@ -2009,61 +2959,88 @@ menses,月经
 mental state,精神状态
 mental strain,精神紧张
 mentality,心态
+menu,菜单
 merchandise,商品
 merchant,商人
 mere,仅仅
 merely,仅仅是
+merge,合并
 merit,优点
+merry bright,快乐明亮
 message,留言
+messed up,搞砸了
+messrs.,先生们。
 metal,金属
 meter,米
 method,方法
 metropolitan,大都市的
 mic,麦克风
+microscope,显微镜
 mid-day,中午
 midday meal,饭
 middle,中
+middle ages,中世纪
+middle finger,中指
 middle school,学校
+middle-aged,中年人
+middle-aged gentleman,中年绅士
 middle-aged man,中年男子
 midnight,午夜
 midway,中途；半路
 migration,迁移
+mildew,发霉
 milk,牛奶
+milli-,毫
 mimicry,模仿
 mind,头脑
+mind and body,心灵和身体
+mineral,矿物
 minor,未成年人
 minus,减号
 minute,分钟分钟镜子不当行为守财奴悲惨的不幸味噌想念薄雾错误误会护城河移动电话模型中等现代修改水分模具时刻动量星期一和尚猴子月一年中的月份每月月几个月和几年心情月亮道德更多越来越多超过不止一个人应得的而且早上令人羞愧的蚊子大多数大部分大部分最近的大部分摩托车）山登山鼠标嘴移动运动电影电影院移动先生。先生。～夫人夫人。多发性硬化症。多发性硬化症。～更多泥杯子肌肉博物馆音乐乐器音乐表演一定不能做相互的我的地方我自己谜团裸体姓名即狭窄民族
 minutes,分钟镜子不当行为守财奴悲惨的不幸味噌想念薄雾错误误会护城河移动电话模型中等现代修改水分模具时刻动量星期一和尚猴子月一年中的月份每月月几个月和几年心情月亮道德更多越来越多超过不止一个人应得的而且早上令人羞愧的蚊子大多数大部分大部分最近的大部分摩托车）山登山鼠标嘴移动运动电影电影院移动先生。先生。～夫人夫人。多发性硬化症。多发性硬化症。～更多泥杯子肌肉博物馆音乐乐器音乐表演一定不能做相互的我的地方我自己谜团裸体姓名即狭窄民族
 mirror,镜子
+miscellaneous writings,杂文
 misconduct,不当行为
 miser,守财奴
 miserable,悲惨的
 misfortune,不幸
 miso,味噌
 miss,想念
+missed,错过了
 mist,薄雾
 mistake,错误
+mister,先生
 misunderstanding,误会
+mixing,混合
+mixture,混合物
 moat,护城河
 mobile telephone,移动电话
 model,模型
 moderate,中等
+modern,现代的
 modern times,现代
+modesty,谦虚
 modification,修改
 moisture,水分
 mold,模具
 moment,时刻
 momentum,动量
 monday,星期一
+monetary award,金钱奖励
 money,钱
 money and banking,钱
+money collection,钱
 money exchange,钱
+money order,钱
 monk,和尚
 monkey,猴子
+monorail,单轨铁路
 month,月
+month before last,前一个月
 month of year,一年中的月份
 monthly,每月
+monthly salary,月薪
 months,月
 months and years,几个月和几年
 mood,心情
@@ -2083,13 +3060,18 @@ most part,大部分
 most recent,最近的
 mostly,大部分
 mother,母亲
+motions,动议
+motive,动机
+motor,电机
 motorcycle ),摩托车）
 mountain,山
+mountain forest,山林
 mountain-climbing,登山
 mouse,鼠标
 mouth,嘴
 move,移动
 movement,移动
+movements,动作
 movie,电影
 movie theater,电影院
 moving,移动
@@ -2103,6 +3085,9 @@ much,许多
 much more,更多
 mud,泥
 mug,马克杯
+multiple,多个
+multiplication,乘法
+multistory apartment house,多层公寓楼
 muscle,肌肉
 museum,博物馆
 music,音乐
@@ -2113,22 +3098,32 @@ mutual,相互的
 my place,我的地方
 myself,我
 mystery,神秘
+myth,神话
+nail,钉子
 naked,裸
 name,姓名
 namely,即
+nap,打盹
 narrow,狭窄
 nation,民族
+nation of ~,的民族~
 nation-wide,全国范围内
 national,国家的
 national diet,国民饮食
+national holiday,国庆节
 national language,国语
 national or state border,国家或州边界
 nationality,国籍
 native japanese reading of a chinese character,日语中汉字的母语读法
 natural,自然的
+natural science,自然科学
 natural shape,自然形状
+naturally,自然地
 nature,自然
 naught,无
+nausea,恶心
+navel,肚脐
+navy blue,海军蓝
 near,附近
 near future,不久的将来
 nearby,附近
@@ -2137,17 +3132,24 @@ neat,整齐
 neatly,整齐地
 necessarily,必然
 necessary,必要
+necessities,必需品
 neck,脖子
+necklace,项链
 necktie,领带
 needle,针
 needy,有需要的
 negation,否定
 negative prefix,负前缀
+neglecting to stay in contact,忽视保持联系
+negligence,疏忽
 negotiation,谈判
 neighborhood,邻里
 nerve,神经
 nervousness,紧张
 nest,巢
+net,网
+neuter gender,中性
+neutral,中性的
 never,从不
 nevertheless,尽管如此
 new,新的
@@ -2167,7 +3169,11 @@ next year,明年
 next ~,下一个~
 nice,不错
 nicely,很好地
+niece,侄女
 night,晚上
+night train,电车
+night travel,旅行
+nighttime,夜间
 nil,无
 nine,九
 nine days,九天
@@ -2176,6 +3182,7 @@ ninth day of the month,该月的第九天
 no,不是、没有
 no charge,不收费
 no good,不好
+no marks,没有标记
 no matter,无论如何
 no matter how hard one may try,无论多么努力
 no matter how hard one tries,无论一个人多么努力
@@ -2183,55 +3190,80 @@ no matter what,无论如何
 no mistaking it,毫无疑问
 no need to worry,担心
 no smoking,禁止吸烟
+no vacancy,没有空房间
 no way!,没办法！
+no. 1 ~,不。 1~
+noble,高贵
 nodding off,打瞌睡
 noise,噪音
 noisy,吵闹的
 non,非
 non-attendance,缺席
 non-serious,不严肃的
+nonsense,废话
+non~,非~
 noon,中午
 noon recess,中午休息
 north,北
+north pole,北极
 nose,鼻子
+not a bit,一点也不
 not at all,一点也不
 not at home,不在家
 not much,不多
 not one bit,没有一点点
 not spacious,不宽敞
 not very,不太
+not writing or contacting for a while,有一段时间没有写信或联系
+not yet ~,还没有~
 note,注释
+note taking,做笔记
 notebook,笔记本
+notes,笔记
 nothing,什么都没有
 notice,通知
+notification,通知
+notion,概念
 nought,无
 noun,名词
 nourishment,营养
 novel,小说
 novelist,小说家
+novice,新手
 now,现在
 now ),现在）
 nowadays,如今
 nucleus,核
 nude,裸体
 number,数量
+number of times,次数
 number one,第一名
 number ~ sequence,数字~序列
 numeral,数字
 nurse,护士
 nursery rhyme,童谣
+nursing,护理
+nutrient,养分
 nutrition,营养
+nylon,尼龙
 obedient,听话的
 object,对象
 objective,目标
 obligation,义务
+oblique,斜的
+oblong,长方形
 observation,观察
 obstacle,障碍
 obstinacy,固执
+obstinate,固执的
 obvious,明显的
+occasion,场合
 occasionally,偶尔
+occassion,场合
 occupation,职业
+ocean,海洋
 odd,奇数
+odious,可憎的
 odor,气味
 of course,当然
 off the point,离题
@@ -2239,21 +3271,30 @@ offender,罪犯
 offensive,进攻性的
 office,办公室
 official,官方
+official announcement,官方公告
+official business,业务
 official papers,官方文件
+official tour,官方巡演
+offspring,后代
 often,经常
 ogre,食人魔
 oh!,哦！
 oil,油
 ok,好的
+okay,好的
 old,旧的、老的
 old age,晚年
 old days,旧时光
+old parts of town,城镇的老城区
 old people,老人们
 old person,老人
+old ~,老~
 older brother,哥哥
 older sister,姐姐
 omission,遗漏
+on and after,前后
 on purpose,故意的
+on the contrary,相反
 on the occasion of,之际
 on the other hand,另一方面
 on the way,在路上
@@ -2261,27 +3302,40 @@ on top of,在上面
 once,一次
 once more,再一次
 one,一
+one after another,一个又一个
 one another,彼此
 one by one,一一
 one day,有一天
+one doesn’t mind,一个人不介意
 one month,一个月
 one object,一个物体
 one of these days,这几天之一
 one person,一个人
 one thing,一件事
+one thing or another,一件事或另一件事
 one time,时间
 one way or another,以这样或那样的方式
 one word,一个字
+one ~,一~
 one's image,一个人的形象
 one's lifetime,一个人的一生
+one's lines,一个人的台词
+one's own home ),自己的家）
 one's senior,某人的前辈
 one's superior,某人的上级
 one's true colors,一个人的本来面目
+one's whereabouts,某人的行踪
+one-piece dress,一件式连衣裙
+one-way,单向
 oneself,自己
 only,仅
 only ~,只～
+open,打开
+open field,开放领域
 open sea,公海
+openhearted,心胸开阔
 opening,开幕
+opening of a meeting,会议
 operation,操作
 opinion,意见
 opportunity,机会
@@ -2289,10 +3343,12 @@ oppose,反对
 opposite,对面
 opposition,反对派
 opposition party,反对党
+optimistic,乐观的
 opus,作品
 or,或
 or else,不然
 or parliament,或议会
+orchestra,管弦乐队
 order,订单
 order of things,事情的顺序
 ordinarily,通常
@@ -2304,59 +3360,86 @@ organization,组织
 orient,东方
 origin,起源
 original,原创
+originally,本来
+ornament,装饰品
 ornamentation,装饰
 other,其他
 other side,另一边
 other than,除了
 otherwise,否则
+our ~,我们的~
 out,出
+out of ~,出~
+outdoors,户外
 outer,外层
 outflow,流出
 outing,郊游
+outline,概要
 outlook,展望
 outrageous,令人发指的
 outside,外面
+outside ~,外面~
 outskirts,郊区
+outspoken,直言不讳
+outward appearance,外观
 over,结束
 over there,在那儿
+over-,过度
 overall victory,全面胜利
 overcoat,大衣
 overcome,克服
+overhaul,检修
 overseas,海外
+oversleeping,睡过头
 oxidation,氧化
 oxygen,氧气
 p.m.,下午
+pace,步伐
 package,包
+packaging,包装
 packing,包装
+paddy field,稻田
 page,页面
 pagoda,宝塔
+pail,桶
 pain,疼痛
 painful,痛苦的
 paint,油漆
 painter,画家
 painting,绘画
+paints,油漆
 pair,一对
+pajamas,睡衣
 pal,朋友
+pale,苍白
 paling,巴陵
 pane,窗格
 papa,爸爸
 paper,纸
+paper money,钱
+paper sliding door,纸推拉门
 parasol,遮阳伞
 parcel,包裹
+pardon,原谅
+parenthesis,括号
 parents,父母
 parking,停车
 parking lot,停车场
 parliament,议会
+parlor,客厅
 part,部分
+part of word written in kana,用假名书写的单词的一部分
 part time,时间
 part-time job,时间
 partially,部分地
 participate in,参与
 participation,参与
 particle,粒子
+particular,特别的
 particularly,特别是
 parting,离别
 partner,合伙人
+parts,零件
 parts from,零件来自
 party,聚会
 pass,通过
@@ -2367,12 +3450,17 @@ passenger,乘客
 passes,通过
 passing,路过
 passion,激情
+passive,被动
 passport,护照
 past,过去
+past ~,过去~
+paste,粘贴
 pastime,消遣
+pasture land,牧场
 patch,小块地；补丁
 path,路径
 pathetic,可悲的
+pathway,路径
 patience,耐心
 patient,病人
 patiently,耐心地
@@ -2385,22 +3473,31 @@ peak,峰值
 peas,豌豆
 peasants,农民
 peculiarity,独特性
+pedestrian traffic,行人交通
+pelt,毛皮
 pen,笔
 penalty,处罚
 pencil,铅笔
+peninsula,半岛
+penmanship,书法
 people,人们
 pepper,胡椒
 percent,百分比
 percentage,百分比
 perception,知觉
+perfect score,满分
 perfection,完美
 perfectly,完美地
 performance,表现
 performer,表演者
+performing arts,表演艺术
+perfume,香水
 perhaps,也许
 period,期间
+peripheral,周边
 permission,许可
 permit,许可
+perpendicular,垂直
 perpetuity,永续性
 perseverance,毅力
 person,人
@@ -2408,21 +3505,31 @@ person ),人）
 person in charge,负责人
 person of higher status,地位较高的人
 person sent to pick up an arrival,派去接货的人
+person who does ~,这样做的人~
+person who has ~,有的人~
 person who is specialized in ~,专门从事~的人
 personal use,个人使用
 personality,个性
+personally,个人而言
+personnel management,人事管理
 persons,人
 perspiration,排汗
+pert,珀特
 pet,宠物
+petition,请愿书
 petrol,汽油
 petroleum,石油
+pharmacy,药房
 phase,阶段
 phd.,博士。
 phenomenon,现象
 philosophy,哲学
+phone extension,电话
+photographing,拍照
 phrase,短语
 phrases,短语
 physical education,体育教育
+physical exercises,体育锻炼
 physically strenuous,体力消耗大
 physician,医师
 physics,物理学
@@ -2431,15 +3538,22 @@ piano,钢琴
 pickpocket,扒手
 picnic,野餐
 picture,图片
+picture book,图画书
 piece,一块
+pillow,枕头
 pilot,飞行员
 pin,针
 pine tree,松树
+pink,粉红色
 pipe,管子
+piss,小便
+pistol,手枪
+pitch black,漆黑
 pitiable,可怜的
 pitiful,可怜的
 pity,可惜
 place,地方
+place name,地名
 place of origin,原产地
 place of residence,居住地
 place to leave off,离开的地方
@@ -2457,26 +3571,38 @@ play,玩
 player selected for a team,选手
 playhouse,剧场
 playing cards,扑克牌
+plaza,广场
 pleasant,愉快的
 please,请
 please do for me,请为我做
+please don't fuss over me,请不要为我大惊小怪
 please remember me,请记住我
+please sit down,请坐下
+please wait a moment,请稍等
 pleased to meet you,很高兴认识你
 pleasure,快乐
 plentiful,充足的
 plenty,足够
+pliers,钳子
 plot of land,地块
 plum,李子
+plural,复数
+plural persons,复数人
 plural suffix,复数后缀
 plus,加号
 ply,层数
 pocket,口袋
+pocket money,钱
+pod,吊舱
 poem,诗
 poet,诗人
 poetry,诗
 point,点
 point of view,观点
+point on a map,地图上的点
 pointed,尖的
+pointed end,尖头
+points,点
 poison,毒药
 pole,杆；柱；极
 police,警察
@@ -2484,16 +3610,21 @@ police box,警察岗亭
 police officer,警察
 police station,车站
 policeman,警察
+policing,治安
 policy,政策
 polite,礼貌
+political party,政党
 politics,政治
 poll,民意调查
 pollution,污染
 pond,池塘
 poor,穷
+popular song,流行歌曲
+popular use,流行使用
 popularity,人气
 population,人口
 porcelain,瓷器
+porcelain bowl,瓷碗
 pork,猪肉
 port,港口
 porter,搬运工
@@ -2503,15 +3634,21 @@ positive,积极的
 possible,可能
 post,帖子
 post office,邮局
+postage,邮费
 postal service,邮政服务
 postal stamps,邮政邮票
 postcard,明信片
+poster,海报
 postponement,推迟
 postposition,后置
 posture,姿势
 pot,锅
+potted plant,盆栽植物
 powder,粉末
 power,电源
+power of ~,的力量~
+power outage,停电
+power outlet,电源插座
 powerful,强大的
 practicable,可行的
 practical joke,恶作剧
@@ -2521,14 +3658,18 @@ precaution,预防措施
 preceding,前面的
 precious,珍贵的
 precipitous,陡峭的
+precise,精确的
 precisely,正是
+predicate,谓词
 prediction,预测
 prefectural governor,都道府县知事
+prefectural office,办公室
 prefecture,县
 preparation,准备
 preparation of lessons,备课
 prepare,准备
 presence,存在
+presence of absence consent or refusal,存在缺席同意或拒绝
 presence or absence,存在或不存在
 present,现在
 present condition,现状
@@ -2537,12 +3678,17 @@ presentation,演示
 preservation,保存
 president,总统
 president of a company,公司
+press for,催促
 pressing,紧急
+pressure,压力
+presumption,推定
 pretty,漂亮
 pretty much,差不多
 prevailing,盛行的
 prevention,预防
+prevention of crime,预防犯罪
 previous,上一个
+previous arrangement,先前的安排
 previously,以前
 price,价格
 prices,价格
@@ -2551,38 +3697,59 @@ priest,牧师
 primarily,主要是
 prime,素数
 prime minister,总理
+primeval,原始的
 prince,王子
+princess,公主
 principal,校长
 principle,原则
+print,打印
 printing,印刷
+printing type,印刷类型
+private,私人的
 private affairs,私人事务
 private business,业务
 private person,私人
+private railway,私营铁路
 privilege,特权
 prize,奖品
 proactive,主动的
+probability,概率
 probably,可能
 problem,问题
+procedure,程序
 proceeding to the capital,前往首都
+proceeds,收益
 process,过程
 processing,加工
+procession,游行
 proclamation,公告
 produce,生产；农产品
+producing area,产地
 production,生产
 professional,专业的
 professor,教授
 profits,利润
 profound,深刻
+program,节目
 progress,进展
 prohibition,禁止
 project,项目
+prolongation,延长
 promise,承诺
+promising,有前途的
 promoted bishop,晋升主教
 promotion,促销
+prompt,提示
+promptly,及时
+pronoun,代词
 pronunciation,发音
+pronunciation key,发音键
 proof,证明
+propaganda,宣传
+proper,适当的
 properly,正确地
 property,财产
+propitious,吉祥的
 proposal,提案
 proposition,命题
 propriety,礼节
@@ -2593,31 +3760,47 @@ prosperous,繁荣的
 protection,保护
 protection against,预防；防护
 proverb,谚语
+provided that,前提是
 province,省份
 provision,规定
 provisions,规定
 proxy,代理
 prudent,谨慎的
+public,公开的
+public business,业务
+public entertainment,公共娱乐
+public nuisance,公害
+public office,办公室
 public performance,公开表演
 public servant,公务员
 publication,出版
 publicity,宣传
+pun,双关语
 punctuality,准时；准确
+punctuation marks,标点符号
 punishment,惩罚
 pupil,瞳孔
+pure,纯粹的
+pure heart,纯洁的心
+pure white,纯白色
 purity,纯度
+purple color,紫色
 purpose,目的
+pushy,咄咄逼人的
+put to practical use,投入实际使用
 puzzle,拼图
 qualifications,资格
 quality,品质
 quantity,数量
 quarrel,争吵
 quarterly,每季
+quasi-adjective,准形容词
 queen,女王
 queer,酷儿
 query,查询
 question,问题
 questionnaire,问卷调查
+questions and answers,问题与解答
 queue,队列
 quick,快
 quickly,快点
@@ -2635,10 +3818,18 @@ radiant,容光焕发的
 radical,激进的
 radio,收音机
 radio cassette player,收音机
+radius,半径
+rag,抹布
+raid,突袭
 railroad,铁路
 railway,铁路
+railway crossing,铁路道口
 rain,雨
+rainbow,彩虹
+raincoat,雨衣
 rainy season,雨季
+random,随机的
+randomly,随机地
 range,范围
 rank,等级
 rapid,快速
@@ -2648,66 +3839,104 @@ rat,老鼠
 rate,率
 rather,相反
 ratio,比率
+rational,理性的
 rations,口粮
 raw,原始的
+raw materials,原料
+rays of the sun,太阳光线
+razor,剃须刀
+re ~,重新~
 reaching the mark,达到目标
+reactions,反应
 readily,轻易地
 readiness,准备状态
 reading,阅读
+ready,准备好了
 real,真实的
 reality,现实
 realization,实现
 really,真的
 rear,后部
+rear entrance,后门
+reasoanble,合理的
 reason,理由
+reasonable,合理的
 reasons,原因
+receipt,收据
+receiver,接收器
+receiving,接收
 recent,最近的
 recently,最近
+receptacle,容器
 reception,接待处
 reception desk,接待台
 reciprocal,相互的
+recklessly,鲁莽地
 reckoning,算账
 recognition,认可
 recollection,回忆
 recollections,回忆
 recommendation,推荐
+reconciliation,和解
 reconsideration,重新考虑
 record,记录
+recording,录音
 recovery,恢复
+recreation,休闲
+recruitment,招聘
+rectangle,长方形
 red,红色
 reduction,减少
 referee,裁判员
 reference,参考
 reference book,参考书
+refined,精致的
 reflection,反思
 refreshing,清爽
+refrigeration,冷藏
 refrigerator,冰箱
 refusal,拒绝
 regard,尊重
 region,地区
 register,收银台；收银机
+registered mail,挂号信
 regret,遗憾
 regrettable,遗憾的
 regular,常规的
+regular holiday,定期休息日
 regulation,监管
 rehabilitation,康复
+reinforce,强化
+reinforcement cheering,强化欢呼
 rejoicing,欢欣鼓舞
 relation,关系
 relationship,关系
 relative,亲戚
+relative ),相对）
+relatively,相对地
 relaxation,放松
+relay,继电器
+release,释放
 relevance,相关性
 reliability,可靠性
+reliable,可靠
 reliance,依赖
 relief,救济
 religion,宗教
+reluctant,不情愿的
 remaining,剩余
 remains,遗骸
+remarkable,非凡的
+remarkably,引人注目地
+remarks,备注
 remembrance,纪念
 reminiscence,回忆
+remodeling,改造
 rendezvous,约会
 rent,租金
+repair,修理
 repairing,修理
+repairs,修理
 reparation,赔偿
 repeatedly,反复地
 repentance,悔改
@@ -2722,8 +3951,10 @@ request,要求
 requirements,要求
 rescue,救援
 research,研究
+resentment,怨恨
 reservation,预约
 reserve,储备
+residence,居住地
 resident,居民
 residents,居民
 resignation,辞职
@@ -2745,6 +3976,7 @@ result,结果
 retinue,随从
 retirement,退休
 return,返回
+return ticket,回程票
 returning home,回国
 revenue,收入
 reverence,崇敬
@@ -2752,44 +3984,79 @@ reverse,反向
 reverse side,反面
 review,评论
 revision,修订
+rhythm,节奏
+ribbon,丝带
 rice,米饭
 rice bowl,饭碗
 rice field,稻田
+rice planting,水稻种植
 rice-plant,水稻
 rich,富有
 rich person,有钱人
 riddle,谜语
 ridge,山脊
 ridge (of roof,(屋顶的屋脊
+riding past,骑马过去
 right,对
+right angle,直角
 right hand side,右手边
 rigorous,严谨
 rim,轮缘
 ring,戒指
+ring finger,无名指
 rise,上升
 rising,上升
 risk,风险
+rite,仪式
+ritual,仪式
 rival,对手
 river,河
 road,路
+roadbed,路基
+roadside tree,路边树
 robbery,抢劫
 rock,摇滚
+rock-scissors-paper game,石头剪刀布游戏
 rocket,火箭
 rod,杆
 role,角色
+roman letters,罗马字母
+romanization,罗马化
 roof,屋顶
+roof tile,屋顶瓦
 rooftop,屋顶
 room,房间
+room to let,房间出租
 root,根
+rooting,生根
 rope,绳子
+rotation,旋转
+rough,粗糙
+rough copy,粗略复制
 roughly,大致
+roughness,粗糙度
 round,圆形
+round trip,往返
+rounding up,四舍五入
+route,路线
 row,行
+row of trees,一排树
 rowing boat,划艇
+rubber,橡胶
+rubbing,摩擦
+rude,粗鲁的
+rudiments,雏形
+rugged,坚固耐用
+ruggedness,坚固性
 ruin,废墟
 rule,规则
+ruler,尺子
+rules,规则
 rumor,谣言
+running,跑步
 rural,农村的
+rush hour,高峰时间
+rust,生锈
 saber,军刀
 sack,麻袋
 sad,悲伤
@@ -2799,25 +4066,37 @@ sail,帆
 sake,清酒
 salad,沙拉
 salary,工资
+salaryman,上班族
 sale,销售
+sales,销售
 salt,盐
 salty,咸的
 same,一样
 same mind,同样的想法
 same time,时间
+same ~,一样~
 sameness,相同性
+sample,样品
+samurai,武士
 sand,沙子
 sandal,凉鞋
 sandwich,三明治
+sanitation,卫生设施
+sarcasm,讽刺
 sash,腰带
 satellite,卫星
 satisfaction,满意
 saturday,星期六
 saucepan,平底锅
+saucy,俏皮的
 saving,储蓄
 savings,储蓄
+saw,锯
 saying,说
+scald,烫伤
+scales,鳞片
 scar,疤痕
+scarf,围巾
 scary,可怕的
 scene,场景
 scenery,风景
@@ -2825,40 +4104,63 @@ schedule,时间表
 scheme,方案
 scholar,学者
 scholarship,奖学金
+school,学校
 school building,学校
+school yard,学校
+schoolhouse,校舍
 science,科学
 scissors,剪刀
 scope,范围
 score,分数
+scrap,废料
+scratch,从头开始
 screen,屏幕
 screening,筛选
+screw,螺丝
+sculpture,雕塑
 sea,海
+sea bathing,海水浴
+seal,密封件
 search,搜索
 seashore,海滨
 season,季节
+season ticket,季票
 seasoning,调味料
 seat,座位
+seawater bath,海水浴
 second,秒；第二
 second day of the month,该月的第二天
+second helping,第二次帮助
+second third of a month,一个月的第二个三分之一
 second-hand,二手的
 secrecy,保密
 secret,秘密
+secretly,偷偷地
 section,部分
 section manager,部门经理
 security,安全
+see you,再见
+see you later',稍后见’
 see ~,看到啦~
 seed,种子
 seeing,看到
 seeing one off,送别
+seethe,沸腾
 segment,段
 seldom,很少
 selection,选择
 self,自我
+self-defense,自卫
+self-government,自治
 self-motion,自动运动
+self-study,学习
 self-support,自养
 selfishness,自私
 selling,卖
 semaphore,信号量
+seminar,研讨会
+send-off,送行
+senior,高级
 senior high school,学校
 senior members of a group,团体的高级成员
 sensation,感觉
@@ -2867,14 +4169,19 @@ sense of sight,视觉感
 senses,感官
 sensitivity,灵敏度
 sentence,句子
+sentence in english,英语句子
 sentiment,情绪
 separate housing,独立住房
+separately,分别
 separates,分开
 separation,分离
 sequel,续集
+sequence,序列
 sequence of events,事件的顺序
+series,系列
 series of digits,一系列数字
 serious,严重的
+serious condition,病情严重
 serious matter,严重的事情
 seriously ill,病重
 seriousness,认真；严肃
@@ -2884,29 +4191,44 @@ services,服务
 serving,服务
 set,一套；设置
 setting,设置
+setting sun,夕阳
+settled,定居
 settlement,结算
 seven,七
 seven days,七日
 seven things,七件事
 seventh day,第七天
+several ~,几个~
+severe,严重的
+sewage,污水
+sewerage,污水处理
+sewing,缝纫
+sewing machine,缝纫机
 sex,性别
 shade,阴影
 shadow,影子
 shallow,浅
+shameful,可耻的
+shameless,无耻的
 shape,形状
+shape of ~,形状~
+shapely,匀称的
 sharing with,与分享
 sharp,锋利的
 she,她
 shed,棚子
 sheer,纯粹的
+sheet,片材
 shell,外壳
 shellfish,贝类
 shelter,庇护所
 shelves,货架
 shield,盾牌
 shift,转变
+shinkansen,新干线
 shinto shrine,神社
 ship,船
+shipbuilding,造船业
 shirt,衬衫
 shock,震惊
 shoes,鞋子
@@ -2918,6 +4240,8 @@ shopping,购物
 shore,岸边
 short,短
 short ),短）
+short term,短期
+short ~,短~
 shortage,短缺
 shortly,不久
 shot,射击
@@ -2926,17 +4250,26 @@ shout of joy,欢呼
 shower,淋浴
 showy,艳丽的
 shrewd,精明的
+shrine visit,参拜神社
+shutdown,关机
+shutter,快门
 siblings,兄弟姐妹
 sickness,疾病
+sickness in the stomach,肚子
 side,侧面
+side by side,并排
+side dish,配菜
 side or facet,侧面或侧面
+siesta,午睡
 sigh,叹气
 sightseeing,观光；游览
 sign,标志
 signal,信号
 signature,签名
+signboard,招牌
 significance,意义
 significant,重要的
+silent,沉默的
 silk,丝绸
 silver,银
 similarity,相似性
@@ -2946,12 +4279,16 @@ simply,简单地
 simultaneous,同时
 since,自从
 since then,从那时起
+sincerely,真诚地
 sine,正弦
 sinews,筋
 sinful,有罪的
 singer,歌手
 single,单身
+singular,单数
+siren,塞壬
 sisters,姐妹们
+site,站点
 situation,情况
 six,六
 six days,六天
@@ -2960,6 +4297,8 @@ sixth day of month,每月的第六天
 size,尺寸
 skate,滑冰
 skating,滑冰
+sketching,素描
+sketchy,粗略的
 ski,滑雪
 skill,技能
 skillful,熟练的
@@ -2968,34 +4307,53 @@ skin,皮肤
 skirt,裙子
 sky,天空
 sleep,睡觉
+sleep-wear,睡衣
 sleeping in late,睡得很晚
 sleepless night,不眠之夜
 sleepy,困了
 sleeve,袖子
 slender,细长的
+sliced raw fish,生鱼片
 slide,幻灯片
+sliding screen,滑屏
+sliding storm door,滑动风暴门
+slightly ~,略~
+slim,苗条
+slippers,拖鞋
 slope,坡度
+slovenly,不修边幅地
 slow,慢的
 slowly,慢慢地
+sluggishly,缓慢地
+sly,狡猾的
 small,小的
 small bird,小鸟
 small change,变化
+small ~,小~
 smart,聪明的
 smartly dressed,穿着得体
 smell,气味
 smelly,臭的
 smile,微笑
 smile sweetly,甜甜地笑
+smiley,笑脸
 smoke,抽烟
+smoky,烟熏的
 smooth,光滑
 snack,零食
+sneeze,打喷嚏
 snow,雪
+snow storm,暴风雪
 so,所以
 so much,这么多
 so to speak,可以这么说
+so-so,马马虎虎
 so-to-speak,可以这么说
 soap,肥皂
 soba,荞麦面
+sober,清醒的
+social science,社会科学
+social sciences,社会科学
 socialization,社会化
 society,社会
 socks,袜子
@@ -3007,13 +4365,18 @@ softly,轻轻地
 software,软件
 soil,土壤
 sojourn,逗留
+sold out,卖完了
+sold-out,售罄
+soldier,士兵
 sole,鞋底
 solid,坚固
 solution,解决方案
 solve,解决
 some,一些
+some parts,一些部分
 some...,一些...
 somehow,不知何故
+somehow or other,以某种方式或其他方式
 someone,某人
 something,某事
 something forgotten,忘记的东西
@@ -3021,14 +4384,19 @@ sometime,某个时候
 sometimes,有时
 somewhat,有点
 somewhere,某处
+somewhere else,其他地方
 son,儿子
 song,歌曲
+song of ~,之歌~
 soon,很快
 sooner or later,迟早
+sophistication,复杂性
 sore,酸痛
 sorrow,悲伤
 sorrowful,悲伤的
 sorry,抱歉
+sorry to have kept you waiting,抱歉让您久等了
+sorry to trouble,抱歉打扰
 sorting,排序
 soul,灵魂
 sound,声音
@@ -3039,15 +4407,29 @@ soup,汤
 sour,酸的
 source,来源
 south,南
+south america,南美洲
+south and north,南和北
+south pole,南极
+south-western half of japan,日本的西南部
 souvenir,纪念品
 soy sauce,酱油
+spa,水疗中心
 space,空间
 spacious,宽敞
+spare,备用
+sparkle,闪闪发光
 spc,程控
+speaker,扬声器
+speaking to oneself,自言自语
 special,特别的
+special delivery,特快专递
+special product,特产
+special sale,特价销售
 special study,学习
 speciality,专业
+specific,具体的
 specification,规格
+specimen,标本
 spectacle,奇观
 spectator,旁观者
 speech,演讲
@@ -3059,34 +4441,47 @@ spontaneity,自发性
 spontaneous,自发的
 spoon,勺子
 sport,运动
+sports club,体育俱乐部
+spread,传播
 spring,春天
 sprout,发芽
 square,正方形
 stability,稳定性
 stage,舞台
+staggering,令人震惊的
 stair,楼梯
 stairs,楼梯
 stand,站
 standard,标准
 standpoint,立场
 star,明星
+starch,淀粉
 start,开始
+starting line,起跑线
 state,状态
 state of affairs,事态
 statement,声明
 station,车站
+stationery,文具
+statistics,统计
 statue,雕像
 stature,身材
 status,状态
 status quo,现状
 stay,留下来
 staying up all night,熬夜
+steadily,稳步地
 steady,稳定
 steak,牛排
+stealthily,偷偷地
+steam,蒸汽
 steep,陡峭
+steering wheel,方向盘
 step,步骤
 stereo,立体声
+stewardess,空姐
 stick,棍子
+sticky rice cake,糯米糕
 still,仍然
 still more,还有更多
 stimulation,刺激
@@ -3094,46 +4489,74 @@ stimulus,刺激
 stinginess,吝啬
 stinky,臭的
 stock,库存
+stock-farming,畜牧业
+stockings,丝袜
 stomach,肚子
 stone,石头
 stone monument bearing an inscription,刻有铭文的石碑
+stop,停止
+stopcock,旋塞阀
 stoppage,停顿
+stopper,塞子
+stopping,停止
+storage,存储
+storage room,储藏室
 store,商店
+storehouse,仓库
 storm,风暴
 story,故事
 straight,直
+straight line,直线
+straightforward,直截了当
 strange,奇怪的
+strange parts,奇怪的部分
 strangeness,陌生感
 stranger,陌生人
 stream,流
 street,街道
+street corner,街角
 strength,实力
+strengthen,加强
+strenuous,费力的
 stress,压力
 stressed point,受力点
 strict,严格
 strike,罢工
 string,字符串
+stripe,条纹
 stroll,漫步
 strong,强
+strong point,强项
 structure,结构
+stubbornly,固执地
 student,学生
 study,学习
+study by observation,学习
+study subject,学习
 studying abroad,出国留学
 stump,树桩
+stupid,愚蠢的
 style,风格
+stylish,时尚的
+subdued,压抑的
 subject,主题
 submission,提交
 substance,物质
 substitute,替代品
+substitution,替代
 subtle,微妙的
 subtract,减去
+subtraction,减法
 suburb,郊区
 subway,地铁
 success,成功
 succession,继承
+successively,先后
 such,这样的
+such and such,如此这般
 suction,吸力
 sudden,突然的
+sudden increase,增加
 suddenly,突然
 suffering,苦难
 suffix for familiar person,熟悉的人的后缀
@@ -3146,19 +4569,28 @@ suitcase,手提箱
 sultry,闷热的
 sum,总和
 sum total,总计
+summary,总结
 summer,夏天
+summer cottage,夏季小屋
 summer vacation,暑假
 summit,峰会
+sumo wrestling,相扑
 sun,太阳
 sunday,星期日
 sunlight,阳光
+sunny place,阳光明媚的地方
+sunrise,日出
+sunset,日落
 sunshine,阳光
 superficial,肤浅的
+superfluity,过剩
 superior quality,卓越品质
 superiority,优越性
 supermarket,超市
+superstition,迷信
 supervision,监督
 supper,晚餐
+supplement,补充
 supply,供应
 support,支持
 support system,支持系统
@@ -3166,17 +4598,24 @@ supporter,支持者
 supposition,假设
 supreme,至高无上的
 sure,当然
+sure enough,果然
 surely,当然
 surface,表面
+surface mail,平邮
+surgical department,外科
 surgical operation,外科手术
 surname,姓氏
 surplus,盈余
 surprise,惊喜
 surprising,令人惊讶的
+surprisingly,令人惊讶地
 surrender,投降
 surroundings,周围环境
 survey,调查
+surveying,测量
+survival,生存
 suspension,悬浮
+suspicious,可疑的
 sustain,维持
 swap,交换
 sweat,汗水
@@ -3190,18 +4629,37 @@ swimming pool,游泳池
 swirl,漩涡
 switch,开关
 sword,剑
+syllabary spelling,音节拼写
 symbol,符号
 symptoms,症状
+synopsis,概要
+synthetic,合成的
 system,系统
+tabi,分趾袜
 table,表
+table of contents,目录
+table salt,食盐
+tableware,餐具
 tail,尾巴
+take care of yourself,照顾好自己
+take care!,保重！
+take care',保重”
+taking,采取
+taking a train,电车
+taking an examination,参加考试
 taking into account,考虑到
+taking turns,轮流
+takings,收入
 tale,故事
 talent,人才
 talented man,才华横溢的人
 talk,谈话
 tall,高
+tallow,牛脂
+tambourine,手鼓
 tangible,有形的
+tank top,背心
+tap,点击
 tape,胶带
 tape recorder,录音机
 target,目标
@@ -3210,12 +4668,17 @@ tasks,任务
 taste,味道
 tasty,好吃
 tatami mat,榻榻米
+tatami room,榻榻米房
+tattered clothes,破烂的衣服
 tax,税
+tax exemption,免税
+taxation,税收
 taxi,出租车
 tea,茶
 teacher,老师
 teaching,教学
 teachings,教义
+teacup,茶杯
 team,团队
 tear,眼泪
 technician,技术员
@@ -3223,59 +4686,99 @@ technique,技术
 technology,技术
 tedium,乏味的
 telegram,电报
+telegraph pole,电线杆
+telephone pole,电话杆
+telescope,望远镜
 television,电视
 temper,脾气
+temperate zone,温带
 temperature,温度
+temple,寺庙
+tempo,节奏
 temporarily,暂时
+temporary,暂时的
 ten,十
 ten days,十天
 ten thousand,一万
+tend to do ~,倾向于做~
 tendency,趋势
 tender,柔软；嫩
 tender passion,温柔的激情
 tennis,网球
+tennis court,网球场
 tension,紧张
 tent,帐篷
+tentatively,暂定地
 tenth day of the month,该月的第十天
 term,术语
+termination,终止
+terminology,术语
+terminus,终点站
 terms,条款
 terrible,可怕的
+terribly,可怕地
 terrific,太棒了
+territory,领土
 terror,恐怖
 test,考试
 text,文本
 text book,教科书
 textbook,教科书
 thank you,谢谢你
+thank you for the meal,饭
+thank you for your hard work,谢谢你的辛勤工作
+thankful,感恩的
 thanking,感谢
 thanks,谢谢
 thanks or owing to,感谢或由于
+thanks to god,感谢上帝
+thanks to you,谢谢你
 that,那个
+that being the case...,既然如此……
 that is,那就是
 that one,那个
 that over there,在那儿
 that place,那个地方
 that sort of,那种
 that way,那样
+that's not good,那不好
 the aged,老年人
 the arts,艺术
+the base,基地
 the body,身体
+the bottom,底部
 the day before yesterday,前天
 the deceased,死者
 the earth,地球
+the east,东方
 the end of,结束
 the entire nation,全国人民
+the evening sun,傍晚的太阳
+the foot,脚
 the former,前者
+the house of ~,的房子~
+the japanese syllabary,五十音图
 the latter,后者
+the line is busy,线路占线
 the membership,会员资格
 the month after next,下个月
 the most,最
+the most ~,最~
+the name of mountain,山的名字
+the name of ship,船名
+the name of temple,寺庙名称
 the noes,诺斯
+the norm,常态
+the number of flat things,扁平物体的数量
+the orient,东方
 the other day,前几天
+the outside,外面
 the person himself,该人本人
 the person you are talking to,正在和你说话的人
 the professor's office,教授、办公室
+the public,公众
 the rest,其余的
+the same rank,相同等级
 the sixth sense,第六感
 the so-called,所谓的
 the splitting image of,的分裂图像
@@ -3287,6 +4790,7 @@ the whole body,整个身体
 the whole place,整个地方
 the world,世界
 theater,剧院
+theft,盗窃
 theme,主题
 then,然后
 theory,理论
@@ -3300,14 +4804,17 @@ these days,这些天
 thesis,论文
 they,他们
 thick,厚
+thickheaded,笨蛋
 thief,小偷
 thigh,大腿
 thin,薄
 thing,东西
 things,东西
+things done by women,女人做的事
 thinking,思考
 third day of the month,该月的第三天
 this,这个
+this and that,这个和那个
 this day,这一天
 this direction,这个方向
 this evening,今天晚上
@@ -3325,50 +4832,78 @@ this year,今年
 thoroughness,彻底性
 though,虽然
 thought,思想
+thoughtless,无思想的
 thoughts,想法
 thousand,千
 thread,线；线绳
 three,三
 three days,三天
+three days ago,三天前
 three things,三件事
 thriving,欣欣向荣
 throat,喉咙
+throb,悸动
 throughout life,一生
 throw away,扔掉
+throw open,扔开
+thumb,拇指
 thunder,雷声
 thursday,星期四
 ticket,票
 tidy,整洁
 tidying up,整理
 tie,领带
+tie game,平局游戏
+tie-up,捆绑
 tiger,老虎
 tight,紧
+tightly,紧紧地
 timber,木材
 time,时间
+time frame time limit,时间
+timetable,时间表
 tin,锡
+tip,小费
+tire,轮胎
 tiredness,疲倦
+tiresome,令人厌烦的
 tissue,组织
+tissue paper,薄纸
 title,标题
 to,到
 to a large extent,在很大程度上
+to a very great extent,在很大程度上
 to abandon,放弃
+to abbreviate,缩写
 to abide,遵守
 to accede to,加入
 to accept,接受
 to accompany,陪伴
+to accomplish,完成
+to accost,搭讪
+to accost a person,搭讪某人
 to account for,考虑到
 to accumulate,积累
 to accustom,习惯
+to act,采取行动
+to act violently,采取暴力行为
 to adapt,适应
 to add,添加
 to add to,添加到
 to address,解决
 to adhere,坚持
+to adhere to,坚持
 to adjoin,毗邻
+to admire,欣赏
+to adopt,采用
 to adorn,装饰
 to advance,前进
 to advocate,提倡
+to affect,影响
 to agonize,苦恼
+to aim,瞄准
+to aim at,瞄准
+to air,播出
 to allow,允许
 to alter,改变
 to answer,回答
@@ -3376,9 +4911,11 @@ to apologize,道歉
 to appeal,上诉
 to appear,出现
 to append,追加
+to apply,申请
 to apply for,申请
 to apply to,申请到
 to appoint,任命
+to approach,接近
 to approve,批准
 to argue,争论
 to arise,出现
@@ -3389,7 +4926,9 @@ to arrive at,到达
 to ascend,上升
 to ascertain,确定
 to ask,询问
+to ask after,询问之后
 to ask for,要求
+to assail,攻击
 to assault,攻击
 to assemble,组装
 to assign,分配
@@ -3398,44 +4937,64 @@ to attach,附加
 to attack,攻击
 to attempt,尝试
 to attend,参加
+to attend to,参加
 to avenge,报仇
 to avert,避免
 to avoid,避免
 to awaken,唤醒
 to award to,授予
 to bake,烘烤
+to balance,平衡
 to bark,吠叫
 to bathe,洗澡
 to battle,去战斗
 to be,成为
 to be able to,能够
+to be affectionate,充满感情
 to be afraid of,害怕
 to be apart,分开
+to be appalled,感到震惊
+to be applicable,适用
+to be arranged,待安排
 to be arrested,被逮捕
 to be astonished,感到惊讶
+to be at variance,出现分歧
 to be attached,附上
 to be audible,可以听到
 to be based on,以基于
+to be blasted,被炮轰
 to be blended with,与 混合
+to be blessed with,被祝福
+to be blocked,被阻止
 to be born,出生
 to be bothered,困扰
 to be broken,坏；损坏
 to be brought up,成长
 to be built,待建
+to be burdened with,背负着
 to be buried,被埋葬
+to be burned,被烧毁
+to be careful,要小心
 to be caught,被抓住
+to be caught in,被困在
+to be chilled,被冷藏
 to be closed,待关闭
 to be collected,待收集
 to be concerned about,关心
 to be connected to,要连接到
+to be conspicuous,引人注目
 to be continued,待续
+to be contracted,拟签约
+to be convinced that,确信
 to be cooked,被煮熟
 to be covered with,被覆盖
 to be crowded,拥挤
+to be curled,被卷曲
 to be damp,潮湿
 to be defeated,被击败
 to be dejected,沮丧
 to be delighted,感到高兴
+to be dented,被凹痕
 to be different,与众不同
 to be disconnected,断开连接
 to be discovered,待发现
@@ -3444,16 +5003,23 @@ to be effective,有效
 to be emaciated,消瘦
 to be empty,为空
 to be enough,足够了
+to be enveloped by,被包围
 to be equal,平等
 to be erected,待竖立
+to be familiar with,熟悉
 to be filled,待填补
 to be finished,待完成
 to be fixed,待修复
+to be flustered,心慌意乱
 to be folded,被折叠
 to be found,被发现
+to be fragrant,要香
+to be frozen,被冻结
 to be frozen over,被冻结
 to be full,吃饱
+to be full of vigor,充满活力
 to be furnished with,配备
+to be fussy,挑剔
 to be generated,待生成
 to be glad,感到高兴
 to be grounded on,立足于
@@ -3461,44 +5027,78 @@ to be handed down,被传承
 to be happy,高兴
 to be heard,听得见
 to be helpful,乐于助人
+to be hesitant,犹豫不决
 to be hidden,被隐藏
 to be hit,命中
 to be idle,闲着
 to be in a hurry,着急
+to be in disorder,混乱
+to be in excess,过量
+to be in harmony,和谐相处
+to be in high spirits,精神抖擞
 to be in order,井然有序
 to be in time for,时间
+to be indented,缩进
 to be inferior to,低于
+to be involved in,参与
 to be lacking,缺乏
 to be left,留下
+to be left over,留下来
 to be less crowded,不拥挤
+to be linked to,被链接到
 to be mixed,混合
 to be of use,有用的
+to be off,下车
 to be omitted,被省略
+to be one-sided,是一边倒的
 to be out,出去
+to be overly critical,过于挑剔
+to be overturned,被推翻
+to be packed,待包装
+to be partial,偏心
+to be passed around,被传递
 to be perplexed,感到困惑
 to be photographed,被拍照
 to be piled up,被堆积起来
 to be please,请
+to be plugged up,被堵塞
 to be popular,受欢迎
+to be prepared,做好准备
+to be profitable,能够盈利
 to be projected,待预计
 to be prolonged,延长
 to be propagated,待传播
+to be proud,感到自豪
 to be puzzled,感到困惑
+to be ready,准备好
 to be recorded,待记录
 to be reflected,予以反映
 to be related,有关联
 to be related to,与 相关
+to be resurrected,被复活
+to be reversed,被逆转
+to be revived,被复活
+to be rich in,富有
 to be roasted,被烤
+to be rough,粗鲁
+to be ruined,被毁掉
 to be sad,悲伤
 to be saved,得救
 to be set,待设置
 to be settled,待解决
 to be sharp,要敏锐
+to be shocked,感到震惊
+to be shut out,被拒之门外
+to be shut up,被闭嘴
 to be silent,保持沉默
 to be similar,相似
+to be smashed,被砸碎
 to be sold,待售
+to be sold out,即将售完
 to be started,待开始
+to be stormy,暴风雨
 to be stuck,被卡住
+to be stuck in,被困在
 to be substituted for,被替代
 to be successful,获得成功
 to be sufficient,足够
@@ -3510,22 +5110,30 @@ to be taken off,被脱下
 to be taught,受教
 to be the case,是这样的
 to be thirsty,口渴
+to be tied together,被绑在一起
+to be told,被告知
 to be transformed,变化
 to be transmitted,待传送
+to be transparent,做到透明
 to be troubled,感到困扰
+to be under impression that,印象是
+to be upset,心烦意乱
 to be useful,有用
 to be visible,可见
 to be warped,被扭曲
 to be washed away,被冲走
+to be wavy,呈波浪状
 to be wet,潮湿
 to be worried,担心
 to bear,承受
 to bear fruit,结出果实
 to beat,击败
 to become,成为
+to become a part of,成为其中的一部分
 to become aware of,意识到
 to become cloudy,变得多云
 to become complete,变得完整
+to become confused,变得困惑
 to become confused、to panic,慌张；惊慌
 to become cool,变得酷
 to become daylight,变成白昼
@@ -3534,34 +5142,52 @@ to become dirty,变脏
 to become domesticated,被驯化
 to become empty,空；空出来
 to become fatigued,变得疲倦
+to become firm,变得坚定
+to become inflated,变得膨胀
+to become known,出名
 to become late,迟到
+to become muddy,变得泥泞
+to become numb,变得麻木
 to become open,变得开放
+to become rusty,变得生锈
+to become sharp,变得敏锐
 to become tame,变得驯服
 to become transparent,变得透明
+to become used to seeing,习惯于看到
 to become visible,变得可见
+to become wet,变湿
 to begin,开始
 to begin with,首先
+to behave,表现得
+to behead,斩首
 to believe,相信
+to belong to,属于
 to bend,弯曲
 to bet,打赌
 to betray,背叛
 to bind,绑定
 to bite,咬
 to blame,归咎于
+to block,阻止
 to bloom,开花
 to blow,吹
 to board,登机
 to boil,煮沸
 to boost,促进
 to borrow,借
+to branch,到分支
 to branch off,分支
 to break,折断；破裂
 to break down,分解
 to breathe in,吸气
+to bridge,桥接
+to bring near,使靠近
 to bring to a conclusion,得出结论
+to bring together,聚集在一起
 to bring up,提出
 to broaden,扩大
 to brush,刷
+to brush gently,轻轻地刷
 to build,建造
 to build a fire,生火
 to bully,欺负
@@ -3570,31 +5196,48 @@ to burst,爆裂
 to bury,埋葬
 to buy,买
 to call,打电话
+to call out to,呼唤
+to calm down,冷静下来
+to cancel,取消
+to capture,捕捉
 to care about,关心
 to carry,携带
+to carry on back or shoulder,背在背上或肩上
+to carry on shoulder,扛在肩上
 to carry out,进行
+to carry through,进行
+to carve,雕刻
 to cast,铸造
 to cast away,抛弃
 to catch,抓住
 to catch sight of,看到
 to catch up,赶上
 to cause,原因
+to cave in,塌陷
 to cease,停止
 to celebrate,庆祝
 to chafe,惹恼
 to change,变化
+to change clothes,变化
 to chase,追逐
+to chase or run after someone,追赶或追赶某人
 to chat,聊天
 to chatter ),喋喋不休）
 to cheat,欺骗
 to check,检查
 to chew,咀嚼
+to chill,冷静下来
+to chisel,凿
 to choose,选择
+to circulate,流通
 to cite,引用
 to clamor,叫嚣
 to clear,清除
 to climb,攀登
 to close,关闭
+to close up,关闭
+to clutch,抓住
+to coerce,胁迫
 to coil,卷起来
 to collapse,崩溃
 to collect,收集
@@ -3605,23 +5248,32 @@ to come across,遇到
 to come after,来之后
 to come apart,分开
 to come back,回来
+to come down,下来
 to come from,来自
 to come into fashion,进入时尚界
+to come near,靠近
+to come next,接下来
 to come off,脱落
 to come out,出来
 to come to a halt,停下来
 to come to an end,结束
+to come to mind,浮现在脑海中
+to come under,归入
 to come untied,解开
+to comfort,安慰
 to command,命令
 to commit to memory,牢记于心
 to communicate,沟通
 to commute,通勤
 to compare,比较
+to compensate for,来补偿
 to compete,竞争
 to complain,抱怨
+to complete to arrange,完成 安排
 to comply with,遵守
 to conceal,隐藏
 to concern,关心
+to concern oneself in,关心
 to condemn,谴责
 to conduct,进行
 to confer,授予
@@ -3632,32 +5284,50 @@ to congeal,凝结
 to congratulate,祝贺
 to connect,连接
 to consider,考虑
+to console,安慰
+to construct,建造
 to consult with,咨询
 to contain,包含
+to contaminate,污染
+to contend to quarrel,争吵
+to contest,参加比赛
 to continue,继续
 to continue doing ~,继续做~
+to contribute,做出贡献
 to convey,传达
 to cook,做饭
 to cool,冷却
 to cool down,冷却下来
+to cool off,冷静下来
+to cool oneself,给自己降温
 to copy,复制
 to correct,纠正
 to count,数数
 to cover,覆盖
 to crack,破解
+to crawl,爬行
 to create,创造
+to creep,蠕动
 to criticize,批评
+to crook,欺骗
 to cross,穿越
 to cross over,跨越
+to cross to stretch over,穿过 伸展
+to crumble,崩溃
+to crumple,弄皱
 to cry,哭
 to cultivate,培养
+to curse,咒骂
 to curve,弯曲
 to cut,切割
+to cut down little by little,一点一点地减少
 to cut off,切断
 to cut oneself off,切断自己
+to cut up fine,切细
 to cut well,切得好
 to damage,损坏
 to dance,跳舞
+to date back,迄今为止
 to dawn,到黎明
 to deal with,处理
 to deceive,欺骗
@@ -3668,50 +5338,77 @@ to decrease,减少
 to deepen,加深
 to defeat,击败
 to defend,捍卫
+to deify,神化
+to delay,拖延
 to delete,删除
 to deliver,交付
+to deny,否认
 to depart,离开
 to depend on,依赖
 to depict,描绘
 to deposit,存款
 to deprive,剥夺
+to deprive of,剥夺
 to descend,下降
 to describe,描述
+to desiccate,使干燥
 to design,设计
 to desire,渴望
+to destroy,摧毁
+to detach,分离
 to detain,拘留
+to detest,厌恶
 to devise,设计
 to dial,拨打电话
 to die,去死
 to differ,不同
+to dig,挖
+to dilute,稀释
 to diminish,减少
 to disappear,消失
+to disconnect,断开连接
 to discover,发现
 to discuss,讨论
+to disgrace,羞辱
+to dishonour,羞辱
 to dislike,不喜欢
+to dislodge,驱逐
 to dismiss,解雇
 to disobey,不服从
 to dispatch,派遣
 to disperse,驱散
 to display,显示
+to dispose of,处置
 to dispute,争论
+to disrobe,脱掉衣服
 to dissolve,溶解
 to distribute,分发
 to distrust,不信任
+to disturb,打扰
+to dive,潜水
 to diverge from,偏离
+to diverge to separate,发散 分开
 to divide,划分
+to divide to disperse,分开 驱散
+to divine,占卜
 to do,要做
 to do for,为
 to do something over again,重新做某事
 to domesticate,驯化
+to donate to let someone drop by,捐款让某人过来
 to doubt,怀疑
 to drag,拖动
+to drag on,拖下去
 to drain,沥干
 to draw,画画
+to draw back,退缩
+to draw near,靠近
 to draw up,制定
 to drink,喝
+to drink up,喝光
 to drop,放下
 to dry,晾干
+to earn,赚取
 to earn income,赚取收入
 to eat,吃
 to elapse,过去
@@ -3719,19 +5416,28 @@ to eliminate,消除
 to embrace,拥抱
 to emphasize,强调
 to employ,雇用
+to emulate,效仿
 to encircle,包围
 to encounter,遇到
 to end,结束
 to end up ~,结束~
+to endure,忍受
+to engrave,雕刻
+to enhance,加强
 to enjoy,享受
 to enlarge,放大
+to enshrine,供奉
 to enter,进入
 to entrust to another,委托给另一个人
+to envy,羡慕
 to erase,擦除
 to erect,竖立
 to escape,逃跑
+to escort,护送
 to establish,建立
+to evade,逃避
 to examine,检查
+to excavate,挖掘
 to exceed,超过
 to excel,出类拔萃
 to except,除外
@@ -3747,15 +5453,18 @@ to express,表达
 to extend,延长
 to extract,提取
 to face,面对
+to fail,失败
 to fall,跌倒
 to fall behind,落后
 to fall down,跌倒
 to fall out,掉出来
 to fall over,摔倒
+to fan,扇动
 to fasten,紧固
 to fear,害怕
 to feed,喂养
 to feel,去感觉
+to feel bitter,感到苦涩
 to feel depressed,感到沮丧
 to fight,战斗
 to file,归档
@@ -3764,25 +5473,37 @@ to fill up,填满
 to find,找到
 to finish,完成
 to finish doing ~,做完~
+to finish off,结束
 to fish,钓鱼
 to fit,适合
 to fix,修复
+to flap,拍打
 to flatter,奉承
+to flay,剥皮
 to float,漂浮
+to flood,淹没
 to flow,流动
 to fly,飞翔
 to fly out,飞出去
 to fold,折叠
 to follow,跟随
 to forget,忘记
+to fork,分叉
+to forward,转发
 to freeze,冻结
+to frighten,吓唬
+to frolic,嬉闹
+to frost,结霜
 to fry,煎
 to furnish,提供
+to fuse,熔断
 to gain,获得
 to gain strength,获得力量
 to gain weight,增加体重
 to gamble,赌博
+to gambol,嬉戏
 to gather,聚集
+to gather to deliver,聚集交付
 to gather up,聚集起来
 to gaze at,凝视
 to get,得到
@@ -3791,21 +5512,28 @@ to get along,相处
 to get angry,生气
 to get around,四处走动
 to get better,变得更好
+to get between,之间
+to get cloudy,多云
 to get dark,天黑了
 to get down,下来
 to get drunk,喝醉
 to get dry,变干
 to get free,获得自由
+to get in,进入
+to get late,迟到
 to get lost,迷路
 to get off,下车
 to get on,上车
 to get on with,继续相处
 to get out of order,出故障
+to get out of place,离开原地
+to get ready to make uniform,准备制作制服
 to get strong,变得坚强
 to get time off,时间
 to get tired,累了
 to get tired of,厌倦
 to get to,到达
+to get together,聚在一起
 to get torn,被撕裂
 to get up,起床
 to get warm,取暖
@@ -3814,23 +5542,29 @@ to give,给予
 to give birth,分娩
 to give in,屈服
 to give into custody,拘留
+to give shelter to,庇护
 to give to,给予
 to give up,放弃
+to glare at,怒视
 to glitter,闪闪发光
 to go,去
 to go across,穿过
 to go against,反对
 to go around,四处走走
+to go astray,误入歧途
 to go away,走开
 to go back,回去
 to go back and forth,来回
 to go bad,变坏
+to go bankrupt,破产
 to go beyond,超越
+to go down,下去
 to go home,回家
 to go mad,发疯
 to go out,出去
 to go over,过去
 to go through,去经历
+to go through repeatedly,反复经历
 to go to bed,去睡觉
 to go to sleep,去睡觉
 to go towards,走向
@@ -3845,6 +5579,8 @@ to grow,成长
 to grow accustomed to,习惯
 to grow cold,变冷
 to grow hot,变热
+to grow thick,变厚
+to halt,停止
 to hand in,上交
 to hand over,移交
 to handle,处理
@@ -3853,15 +5589,20 @@ to hang out,出去玩
 to hang up,挂断电话
 to happen,发生
 to happen to encounter,碰巧遇到
+to happen to pass by,碰巧路过
 to harbor,港口
+to harden,硬化
 to harvest,收获
 to hasten,加快
 to hate,讨厌
 to have,拥有
 to have a break,休息一下
+to have a child,生孩子
+to have an eye on,关注
 to have difficulty,有困难
 to have recourse to,求助于
 to have someone stay,让某人留下来
+to have thorough knowledge,要有透彻的知识
 to heap up,堆起来
 to hear,听见
 to heat,加热
@@ -3874,17 +5615,28 @@ to hit,打
 to hit and attack,打击并攻击
 to hit upon,碰到
 to hold,持有
+to hold back,阻止
+to hold between,保持在之间
+to hold down,压住
+to hold in place,固定到位
 to hold or carry under or in the arms,抱在或抱在怀里或抱在怀里
 to hold something in the mouth,将某物含在嘴里
+to hold steady to cover,保持稳定以覆盖
+to honor,荣誉
 to hop,跳
 to howl,嚎叫
 to hug,拥抱
 to hurry,快点
+to illuminate,照亮
+to imitate,模仿
 to impair,损害
+to incline,倾斜
+to incline toward,倾向于
 to include,包括
 to increase,增加
 to indicate,表明
 to indulge in,沉迷于
+to inflate,充气
 to inform,告知
 to inquire,询问
 to insert,插入
@@ -3895,33 +5647,56 @@ to invite,邀请
 to join,加入
 to join in,加入
 to judge,判断
+to jump,跳
+to jump in,跳进去
 to jump out,跳出
 to keep,保留
+to keep an eye on,密切关注
+to keep back,阻止
+to keep close to,保持靠近
 to keep company with,公司
 to keep for,保留
+to keep in custody,拘留
 to keep up,跟上
 to kick,踢
 to kill,杀死
 to kindle,点燃
+to knit,编织
 to knock,敲
+to knock over,撞倒
 to know,知道
 to labor,劳动
 to lack,缺乏
 to laugh,笑
 to launch,启动
 to lay,铺设
+to lay in stock,库存
+to lay out,布置
 to lead,领导
 to lead to,导致
+to lean,倾斜
+to lean against,倚靠
+to lean on,依靠
+to leap,跳跃
+to leap in,跳入
 to learn,学习
 to leave,离开
+to leave a message,留言
 to leave to,离开到
+to leave untidy,留下不整洁
 to lend,借出
+to let come near,让靠近
 to let cool,让它冷却
+to let escape,让逃脱
+to let go,放手
 to let go down,放下
+to let loose,释放
 to let pass,让过去
+to let someone approach to bring near,让某人靠近
 to lift,举起
 to lift up,举起
 to like,喜欢
+to liken,比喻
 to limit,限制
 to line up,排队
 to link,链接
@@ -3930,14 +5705,19 @@ to listen,听
 to live,生活
 to live in,居住在
 to loathe,厌恶
+to lodge,寄宿
+to long for,渴望
 to look,看
 to look after,照顾
 to look attractive,看起来有吸引力
+to look down on something,看不起某事
 to look for,寻找
 to look in,看看
 to look out on,留意
+to look over again,再看一遍
 to look pretty,看起来漂亮
 to look up,查找
+to look up at,抬头看
 to lose,失去
 to lose interest in,失去兴趣
 to lose one's way,迷失方向
@@ -3946,55 +5726,78 @@ to lose something,失去某物
 to lose weight,减肥
 to love,去爱
 to lower,降低
+to lurch,蹒跚
 to lure,引诱
 to make,使
 to make a mistake,犯错误
 to make an application,提出申请
+to make change,变化
 to make dirty,弄脏
+to make even,使均匀
+to make fun of,取笑
 to make noise,制造噪音
+to make one understand,使人明白
 to make progress,取得进步
 to make sound,发出声音
 to make sure,以确保
 to make use of,利用
 to manage,管理
+to manufacture,制造
+to mark off,划掉
 to match,匹配
 to mature,成熟
 to measure,测量
 to meet,见面
+to meet at a prearranged place and time,时间
 to meet by chance,偶然相遇
 to melt,融化
+to melt into,融入
 to memorize,记住
 to mention,提及
+to mimic,模仿
+to mince,切碎
 to mind,介意
 to mingle with,与
+to miss,错过
 to mix,混合
 to moan,呻吟
 to moisten,润湿
 to mold sushi,塑造寿司
 to mount,安装
+to mourn,哀悼
 to mourn for,哀悼
 to move,移动
 to move to a new place of residence,搬到新的居住地
 to mow,割草
 to multiply,乘以
+to murder,谋杀
+to murmur,低语
 to need,需要
+to negate,否定
 to neglect,忽视
+to nod,点头
 to notice,注意到
 to notify,通知
 to obey,服从
+to obtain,获得
 to occur,发生
 to omit,省略
 to open,打开
 to oppose,反对
 to order,订购
+to outdistance,到超出距离
 to outstrip,超越
 to overflow,溢出
 to overlook,忽视
 to overtake,超越
+to overturn,推翻
 to owe,欠
 to own,拥有
 to pack,打包
 to paint,画画
+to pamper,纵容
+to panic,惊慌
+to parch,烤焦
 to part,分开
 to part from,离开
 to part with,与
@@ -4004,17 +5807,25 @@ to pass by one another,互相擦肩而过
 to pass through,通过
 to paste,粘贴
 to pay,支付
+to pay attention,注意
+to pay back,偿还
+to pay in,支付
 to peek in,偷看
 to peel,去皮
+to peel off,剥落
 to penalize,惩罚
 to permit,允许
 to persist,坚持
 to photograph,拍照
 to pick,挑选
+to pick out,挑选出来
 to pick up,拿起
 to pickle,腌制
 to piece together,拼凑起来
+to pierce,刺穿
 to pile up,堆积起来
+to pin down,确定
+to pinch,捏
 to pitch,投球
 to place,放置
 to place on,放置在
@@ -4022,7 +5833,9 @@ to plant,种植
 to plaster,打灰泥
 to play,玩
 to plot,绘制
+to plow,犁地
 to pluck,采摘
+to plunge into,投入
 to point,指向
 to poke,戳
 to polish,抛光
@@ -4034,11 +5847,14 @@ to pour,倒
 to praise,赞美
 to pray,祈祷
 to precipitate,沉淀
+to predict,预测
 to prefer,更喜欢
 to prepare,准备
+to prescribe,开处方
 to present,呈现
 to press,按
 to press down,按下
+to press to get a hold of,按下去抓住
 to prevent,防止
 to prick,刺痛
 to print,打印
@@ -4050,23 +5866,33 @@ to propagate,传播
 to protect,保护
 to publish,发布
 to pull,拉
+to pull out,拉出来
 to pump,泵送
 to punch,打拳
+to punctuate,标点
 to punish,惩罚
 to push,推动
 to put,放
 to put aside,搁置
 to put away,收起来
 to put back,放回去
+to put close,关闭
 to put in,放入
 to put in order,整理
+to put off,推迟
 to put on,穿上
+to put on clothes,穿衣服
+to put on top of another to repeat many times over,放在另一个上面重复多次
 to put side by side,并排放置
 to put something on another,将某物放在另一物上
+to put something out of the way,把某事放在一边
 to put things in order,把事情整理好
 to put together,放在一起
+to put up with,忍受
 to quake,震动
 to question,质疑
+to quieten down,安静下来
+to rage,发怒
 to raise,提高
 to raise hands,举手
 to rank next to,排在旁边
@@ -4077,12 +5903,16 @@ to read,读
 to recall,回忆起
 to recede,退去
 to receive,接收
+to receive on deposit,收到存款
 to recite,背诵
+to recline on,斜倚在
 to recognize,认识
 to recommend,推荐
 to recover from illness,痊愈
+to reduce,减少
 to refer a to b,将 a 转介给 b
 to reflect,反映
+to reform,改革
 to refrigerate,冷藏
 to refuse,拒绝
 to regret,后悔
@@ -4092,6 +5922,8 @@ to rely on,依靠
 to remain,留下来
 to remember,记住
 to remove,删除
+to rendezvous,去会合
+to repay,偿还
 to repeat,重复
 to replace,取代
 to reply,回复
@@ -4102,6 +5934,7 @@ to rescue from,来拯救
 to resemble,类似于
 to reserve,预订
 to reside,居住
+to resound,引起共鸣
 to respond,回应
 to rest,休息
 to restore,恢复
@@ -4112,33 +5945,48 @@ to retreat,撤退
 to return,返回
 to return something,归还某物
 to reveal,揭示
+to review,审查
+to revise,修改
 to revolve,旋转
 to ride in,乘坐
+to ridicule,嘲笑
 to ring,响铃
+to rip off,敲竹杠
+to ripen,成熟
 to rise,上升
+to rise to surface,上升到表面
 to risk,去冒险
+to roast,烤
 to rob,抢劫
 to roll,滚动
+to romp,嬉戏
 to rot,腐烂
 to rub,擦
 to run,运行
 to run after,追赶
 to run along,一起跑
 to run away,逃跑
+to run into,遇到
 to run to,跑到
 to rush,冲
 to rush out,冲出去
+to rust,生锈
+to saddle,给马鞍
 to save,保存
+to savor,品味
 to say,说
 to say nice things,说好话
 to scatter,驱散
+to scatter around,分散到周围
 to scold,责骂
 to scold angrily,生气地骂
 to scoop,舀
+to scorch,烧焦
 to scratch,刮伤
 to search,搜索
 to search for,寻找
 to see,看见
+to see off,送行
 to seek,寻求
 to seize,抓住
 to select,选择
@@ -4152,36 +6000,52 @@ to serve,服务
 to serve sake,侍酒
 to set,设置
 to set free,释放
+to set up,建立
+to settle down,安定下来
 to settle in,定居
 to sever,切断
+to sew,缝制
 to shake,摇动
+to shave,刮胡子
 to shed,脱落
 to shift,转移
 to shine,闪耀
+to shine on,照耀
 to shiver,发抖
 to shoot,拍摄
 to shorten,缩短
+to shoulder,肩负
 to shout,喊叫
 to show,展示
+to show respect,以表示尊重
 to shower,淋浴
+to shrink,缩小
+to shrivel,枯萎
 to shut,关闭
+to simmer,煨
+to simultaneously serve two or more functions,同时服务两个或多个功能
 to sing,唱歌
 to sink,下沉
 to sit,坐
 to sit down,坐下来
 to skin,去皮
 to skip over,跳过
+to slant,倾斜
 to sleep,睡觉
 to slide,滑动
 to slip,滑倒
+to smash,粉碎
 to smell,闻
 to smile,微笑
 to snap,捕捉
 to sniff,嗅闻
 to soak,浸泡
+to soil,到土壤
+to solidify,巩固
 to solve,解决
 to sound,发声
 to sow,播种
+to span,跨越
 to sparkle,闪闪发光
 to speak,说话
 to spend,花费
@@ -4190,23 +6054,38 @@ to spill,溢出
 to split,分裂
 to spoil,破坏
 to spread,传播
+to spread out,展开
 to spring up,涌现
 to sprinkle,洒
+to squat,蹲下
+to squeeze,挤压
 to stab,刺伤
 to stack,堆叠
+to stack up,堆叠起来
+to stain,弄脏
 to stamp,盖印
 to stand,站立
 to stand in a line,站成一排
+to stand out,脱颖而出
+to stand still,站着不动
 to stand up,站起来
+to stare,凝视
+to stare at,盯着
 to start,开始
 to start doing ~,开始做~
+to start talking,开始说话
 to start with,首先
+to starve,挨饿
 to state,陈述
 to stay,留下来
 to steal,偷
 to steam,蒸
+to steam to be hot and humid,蒸汽 变得又热又湿
 to step on,踩
+to step over,跨过去
+to stew,炖
 to stick,坚持
+to stick into,坚持
 to sting,刺痛
 to stir,搅拌
 to stir-fry,炒
@@ -4214,11 +6093,18 @@ to stop,停止
 to stop by,停下来
 to store,储存
 to store to pay,到店付款
+to straddle,跨骑
+to stray from subject,偏离主题
 to strengthen,加强
 to stretch,伸展
+to stride over,跨过去
 to strike,罢工
 to strike hard,严厉打击
+to strip off,脱掉
+to stroke,抚摸
 to study,学习
+to stuff,去塞东西
+to stumble,绊倒
 to subdue,制服
 to substitute,替代
 to succeed (someone in a business or inheritance,业务
@@ -4226,36 +6112,56 @@ to suck,吸吮
 to sue,起诉
 to suffer,受苦
 to suffer from,遭受
+to suggest,建议
 to suit,适合
 to sum up,总结一下
+to summon,召唤
 to supply,供应
 to surpass,超越
+to surprise,令人惊讶
 to surround,包围
 to survey,调查
+to suspend,暂停
+to swagger,招摇
 to sway,摇摆
+to swear,发誓
 to sweep,扫荡
+to swell,膨胀
 to swim,游泳
+to swing,摇摆
 to take,采取
+to take a percentage,取百分比
+to take care,照顾
+to take charge of,负责
 to take down,取下来
+to take in,接受
 to take off,起飞
 to take on board,登机
 to take out,拿出来
+to take over,接管
 to take the place of,代替
 to take up,采取
 to talk,说话
 to talk together,一起说话
 to tame,驯服
+to taper to a point,逐渐变细到一点
+to taste,品尝
 to teach,教导
 to tear,撕裂
+to tear off,撕下
 to tell,告诉
 to tempt,诱惑
 to test,考试
 to that degree,到那个程度
 to that extent,到那个程度
 to thaw,解冻
+to the best of one's ability,尽其所能
+to the end,到最后
+to the last,到最后
 to the utmost,最大限度地
 to think,想、认为
 to think of,想到
+to threaten,威胁
 to throw down,扔掉
 to throw up,呕吐
 to thrust,推力
@@ -4263,28 +6169,39 @@ to tide over,渡过难关
 to tidy up,整理
 to tie,打结
 to tighten,收紧
+to till,直到
+to topple over,翻倒
 to torment,折磨
 to touch,触摸
 to transfer,转移
 to translate,翻译
 to transport,运输
+to travel,旅行
 to traverse,遍历
 to tread on,踩在
 to treat,治疗
 to trick,欺骗
 to trim,修剪
+to trip,旅行
 to try,尝试
 to try hard,努力尝试
 to try one's best,尽力而为
+to tumble,翻滚
 to turn,转动
+to turn around,转身
+to turn back,回头
+to turn inside out,翻过来
 to turn off,关闭
 to turn off power,关闭电源
 to turn on,打开
+to turn one's face,翻脸
 to turn over,翻身
 to turn pages of a book,翻书页
 to turn towards,转向
 to turn traitor,叛徒
+to twist,扭曲
 to understand,去理解
+to undertake,承担
 to unfasten,解开
 to unplug,拔掉插头
 to urge to do,敦促做
@@ -4295,6 +6212,7 @@ to view,查看
 to violate,违反
 to visit,参观
 to vomit,呕吐
+to vow,发誓
 to wait,等
 to wake,醒来
 to wake up,醒来
@@ -4306,46 +6224,68 @@ to warm oneself,取暖
 to warm up,热身
 to warp,扭曲
 to wash,洗
+to waste,浪费
+to water down,淡化
 to wave,挥手
 to weaken,削弱
 to wear,穿
 to wear beard,留胡子
 to wear off,磨损
+to wear on,穿在
 to wear out,磨损
 to wear small items,佩戴小物品
 to weave,编织
 to weigh,称重
 to welcome,欢迎
 to wet,弄湿
+to whisper,窃窃私语
+to widen,扩大
+to wilt,枯萎
 to win,赢得胜利
 to wind,风
 to wipe,擦拭
 to wish,想要
 to wish for,想要
 to withdraw,撤回
+to wither,枯萎
 to work,工作
 to work out,锻炼身体
+to worship,崇拜
 to wrap,包裹
+to wrap up,结束
+to wring,拧干
+to wrinkle,起皱
 to write,写
+to yearn after,向往
+to yell,喊叫
+to yield a profit,产生利润
 tobacco,烟草
 today,今天
 together,在一起
 toilet,厕所
+toilet paper,卫生纸
 tolerably,可以忍受地
+toll,通行费
 tomb,坟墓
 tomorrow,明天
 ton,吨
 tone,语气
 tongue,舌头
 tonight,今晚
+too much,太多了
+too much ~,太多了~
 tool,工具
 tooth,牙齿
 tooth decay,蛀牙
+toothbrushing,刷牙
+toothpaste,牙膏
 top,顶部
 topic,主题
 total,总计
 total amount,总额
+total darkness,完全黑暗
 tough,强硬
+tour,游览
 tournament,锦标赛
 toward,朝向
 towel,毛巾
@@ -4356,6 +6296,7 @@ trace,痕迹
 track,轨道
 trade,贸易
 trader,交易员
+trading company,公司
 tradition,传统
 traditional event,传统活动
 traffic,交通
@@ -4366,7 +6307,10 @@ training,培训
 trait,特质
 transfer,转移
 translation,翻译
+transparency,透明度
+transport,运输
 transportation,交通
+transportation facilities,交通设施
 trash,垃圾
 travel,旅行
 tray,托盘
@@ -4374,9 +6318,17 @@ treasure,宝藏
 treating,款待
 treatment,治疗
 tree,树
+trees,树
 trend,趋势
+trendy hair bleaching,流行的头发漂白
+trespass,侵入
 trial,审判
+triangle,三角形
+triangular,三角形的
 trick,恶作剧；技巧
+trigger,触发器
+trillion,万亿
+trimmings,辅料
 trip,旅行
 triumph,胜利
 troops,部队
@@ -4387,14 +6339,19 @@ trousers,裤子
 truck,卡车
 true,真实
 true character,真实性格
+true strength,真正的实力
 truly,确实
 trust,信任
 truth,真相
+try,尝试
 tube,管
 tuesday,星期二
 tune,调
+tuning,调音
 tunnel,隧道
 turn,转
+turning,转动
+turnover,营业额
 tv,电视
 twentieth,第二十
 twenty days,二十天
@@ -4403,25 +6360,39 @@ twins,双胞胎
 twist,扭转
 two,两个
 two days,两天
+two days after tomorrow,后两天
+two days before yesterday,前两天
 two people,两个人
 two things,两件事
 type,类型
+type of business,业务
+type of paper,纸张类型
 typewriter,打字机
 typhoon,台风
 typically used by children or women --,通常由儿童或妇女使用——
+tyre,轮胎
 u.s.a.,美国
+udon noodles,乌冬面
+ugly,丑陋
 um...,嗯...
 umbrella,雨伞
 umpire,裁判员
 un,联合国
 unappetizing,令人倒胃口的
+unavoidable,不可避免的
 unbearable,难以忍受的
 uncle,叔叔
 unclean,不洁净的
+unconcern,漠不关心
 uncooked rice,未煮熟的米饭
 under,下
+under ~,下~
 underground,地下
 underground train,电车
+underground water,地下水
+underline,下划线
+underpants,内裤
+underscore,下划线
 understanding,理解
 undertaking,事业
 underwear,内衣
@@ -4429,54 +6400,82 @@ undoubtedly,毫无疑问
 uneasiness,不安
 unemployment,失业
 unendurable,难以忍受的
+unevenness,不均匀
 unexpected,意想不到的
 unexpectedly,出乎意料地
+unexplained disappearance,不明原因失踪
 unfair,不公平
 unfairness,不公平
 unfortunately,不幸的是
+unguarded moment,毫无防备的时刻
 unhappiness,不快乐
+unhappy,不高兴
+uniformity,均匀性
 unintentional,无心的
 union,联盟
 unique,独特的
 uniqueness,独特性
 unit,单位
+unity,团结
 universe,宇宙
 university,大学
 university student,学生
 unkind,不友善的
+unlucky,不幸的
 unmarried,未婚
+unmixed,未混合的
+unnecessary,不必要的
 unpleasant,不愉快的
+unpreparedness,毫无准备
 unprocessed,未加工的
 unreasonable,不合理的
 unrelated person,不相关的人
+unrequited love,单恋
 unskillful,不熟练的
+unsteadiness,不稳定
 unusual,不寻常的
 unworthy of,不值得
 up,向上
+up and down,上下
+up-train,电车
 upper,上层
+upper ~,上~
 uproar,喧嚣
+upside down,颠倒
 urban,城市的
+urge,敦促
 urgent,紧急的
+urine,尿液
 use,使用
 use ),使用）
+use of ~,使用~
 used,使用过的
+usefulness,有用性
 useless,无用的
 uselessness,无用
 usual,平常
 usually,通常
+utility,效用
 utilization,利用率
 vacancy,空缺
+vacant,空缺
 vacation,假期
+vacation home,度假屋
+vacuum,真空
 vague,模糊的
+valiant,勇敢的
 valid,有效
 valley,山谷
 valuable,有价值的
 value,价值
+vanguard,先锋队
 vapor,蒸气
 variation,变异
 varied,多种多样
 variety,品种
 various,各种
+various parts of the country,全国各地
+various ~,各种~
 vase,花瓶
 vast,广阔的
 vault,拱顶
@@ -4486,74 +6485,115 @@ vegetation,植被
 vehement,激烈的
 vehicle,车辆
 velocity,速度
+ventilation,通风
 venture,创业
 venue,场地
 verb,动词
 verbal message,口头信息
+verbose,冗长的
 verification,验证
+vertical,垂直
 very,非常
+very day,非常一天
 very good,非常好
 very hard,非常难
 very like-able,非常讨人喜欢
+very much,非常喜欢
 very soon,很快
 very young,很年轻
 vessel,容器
+veteran,老兵
 vexing,令人烦恼的
 via,通过
 vice,恶习
+vice ~,副~
 vicinity,附近
 victory,胜利
+victory or defeat,胜利或失败
 video tape,录像带
 view,查看
 vigor,活力
+vigorous,充满活力的
+villa,别墅
 village,村庄
 vinegar,醋
+vinyl,乙烯基
 violation,违规
 violent,暴力的
+violet,紫罗兰色
 violin,小提琴
 virtue,美德
 vision,愿景
 visit,访问
+visit to japan,访问日本
 visual point,视点
 vitality,活力
+vitamin,维生素
+vividly,生动地
 vocabulary,词汇
 voice,声音
+volcano,火山
 volition,意志
+volume,体积
 voting,投票
+voucher,优惠券
 voyage,航程
+vulgar,粗俗的
 wages,工资
 waist,腰
+waiting room,等候室
+waitress,女服务员
 walk,步行
 walkway,走道
 wall,墙
 wallet,钱包
 war,战争
+warehouse,仓库
 warm,温暖
 warmth,温暖
 warning,警告
 warranty,保修
+warrior,战士
+wash up,洗干净
 washing,洗涤
+washing material,洗涤材料
+waste,废物
 wasteful,浪费的
+wastepaper,废纸
 water,水
+water bottle,水瓶
+water fountain,喷泉
 water line,水线
+water outage,停水
 water service,供水服务
+water vapor,水蒸气
+water well,水井
+water's surface,水面
+waterfall,瀑布
+waterway,水路
 wave,波
 way,方式
 way of doing,做事的方式
+way of thinking ),思维方式）
 we,我们
 weak,弱
+weak point,弱点
 weakness,弱点
 wealthy,有钱的
 weapon,武器
 weather,天气
 weather forecast,天气预报
+web,网络
 wednesday,星期三
 week,周
+weekday,工作日
+weighing machine,称重机
 weight,重量
 welcome,欢迎
 well,嗯
 well then,那么好吧
 well then...,那么……
+well-mannered,有礼貌的
 west,西
 western countries,西方国家
 western-style clothes,西式服装
@@ -4563,26 +6603,37 @@ what kind of,什么样的
 what on earth?,到底是什么？
 what place,什么地方
 what sort of ~,什么样的~
+what?,什么？
 whatever,无论如何
 wheat,小麦
+wheel,轮子
 when,什么时候
 where,哪里
 which,哪个
 which one,哪一个
+which reminds me ..,这让我想起..
 which way,哪条路
 while,同时
+while talking,说话时
 while ~ing,当~ing时
 whiskey,威士忌
 whistle,口哨
 white,白色
+white or grey hair,白色或灰色头发
+whitespace,空白
 who,谁
 whole,整体
+whole country,全国
+whole energy,全部能量
 whole year,全年
+whole ~,整个~
 wholly,完全地
 why,为什么
+wick,灯芯
 wide,宽
 width,宽度
 wife,妻子
+wild,野生的
 will,会
 willfulness,任性
 win,赢
@@ -4597,37 +6648,60 @@ wisdom,智慧
 wise,明智的
 wish,愿望
 wit,机智
+with all one's strength,全力以赴
 with the exception of,除了
+with this,与这个
+with trouble,有麻烦
 with utmost effort,竭尽全力
+with ~,与~
 within,之内
 without,没有
 without change,变化
+without exception,无一例外
 without fail,毫无疑问
+witticism,俏皮话
 woman,女人
 woman 、女の人 ),女人、女の人)
 wonder,想知道
 wonderful,太棒了
 wood,木头
+wooden clogs,木鞋
 woods,树林
+wool,羊毛
 word,词
 word processor,文字处理器
+wording,措辞
 words,话
 work,工作
+workplace,工作场所
 world,世界
 worry,担心
+worship,崇拜
 worst,最糟糕的
 worth,价值；值得
 worth ~,值得~
+worthless,毫无价值的
 wound,伤口
 wrapping,包裹
+wrapping cloth,包布
+wreath,花环
+wrecked,失事的
+wretched,可怜的
+wrinkles,皱纹
+wrist,手腕
 writer,作家
+writing,写作
 writing brush,毛笔
+writing paper,书写纸
 wrong,错误的
+wrong guess,错误的猜测
 yacht,游艇
+yawn,打哈欠
 year,年
 year after next,后年
 year before last,前年
 year end,年底
+year in school,学校
 yearbook,年鉴
 yearly,每年
 years,年
@@ -4638,41 +6712,70 @@ yes or no,是或否
 yesterday,昨天
 yet,还
 you,你
+you are welcome,不客气
 young,年轻的
 young girl,年轻女孩
 young man,年轻人
+young person,年轻人
 younger brother,兄弟
 younger sister,姐妹
+youngest child,最小的孩子
 youth,青年
+youthful,青春的
 zeal,热心
 zen,禅宗
 zero,零
+zipper,拉链
+zone,区
 zoo,动物园
 ~ age,〜年龄
 ~ avenue,〜大街
+~ book,〜书
 ~ borough,〜行政区
+~ building,〜建筑
+~ car,〜汽车
 ~ ceremony,〜仪式
 ~ day of the month,~ 一个月中的某一天
 ~ degree,〜度
 ~ district,〜区
+~ entrance,〜入口处
+~ exit,〜退出
+~ garden,〜花园
+~ group,〜组
+~ hall,〜大厅
 ~ hours,〜小时
+~ issued,〜发布
+~ lineage,〜血统
 ~ meeting,会议
 ~ minutes,〜分钟
 ~ o'clock,〜 点钟
+~ opening,〜开幕
+~ part,〜部分
+~ player,〜玩家
 ~ point,～点
+~ port,〜港口
+~ prevention,〜预防
 ~ shop,商店
 ~ side,〜侧面
 ~ storied,～有故事的
 ~ street,〜街道
 ~ style,〜风格
+~ system,〜系统
 ~ too much,～太多了
 ~ ward,〜病房
 ~ weeks,〜周
 ~ years,〜年
 ~ years old,〜岁
+~'s family,家人
+~age,〜年龄
+~ish,〜差不多
 ~nd,第……
+~period,〜时期
 ~st,〜st
 ~th,〜第
 ~th best,〜最好的
+~th hour,~第一个小时
+~th period,~第 期
+~th place,〜第一个地方
 くる,くる
 聞く and 来る,闻く和来る

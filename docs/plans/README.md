@@ -1,6 +1,8 @@
-# N3 Compass 全局整改计划索引
+# Nihongo Compass 全局计划索引
 
 ## 结论
+
+当前项目名和主线是 **Nihongo N2 Compass**。00-16 轮是 N3 Compass 的历史整改序列；N2 阶段使用独立计划目录，不继续在旧轮次后面追加。
 
 先打技术基础，再改内容体系。原因很直接：当前最大风险不是资料少，而是数据、分类、生成、学习表达混在一起。没有查询、错误标签和分层验证，后续长任务一定漂移。
 
@@ -25,6 +27,8 @@
 | 12 | [错题闭环](12-error-log-loop.md) | 让错题反向驱动内容修正 |
 | 13 | [全量质量审计](13-full-quality-audit.md) | 防止系统自洽但学习失败 |
 | 14 | [稳定提交](14-stabilization.md) | 固化主线、提交、push |
+| 15 | [追加质量巡检](15-post-release-quality-sweeps.md) | 继续巡检翻译、分类和防回归 |
+| 16 | [动作动词页普通名词巡检](16-action-verb-pos-sweep.md) | 修复动作动词页中动作性名词的词性显示 |
 
 ## 当前进度
 
@@ -47,6 +51,21 @@
 | 14 | 已完成 | [14-stabilization.md](14-stabilization.md) checklist 全部完成 |
 | 15 | 已完成 | [15-post-release-quality-sweeps.md](15-post-release-quality-sweeps.md) checklist 全部完成 |
 | 16 | 已完成 | [16-action-verb-pos-sweep.md](16-action-verb-pos-sweep.md) checklist 全部完成 |
+
+## N2 重构计划
+
+N2 计划不接在第 17 轮后面。00-16 是 N3 Compass 的历史整改序列；N2 是新的备考项目阶段，使用独立编号，放在 [`n2/`](n2/README.md) 下。
+
+| N2 轮次 | 文档 | 状态 | 目标 |
+|---:|---|---|---|
+| 00 | [总纲](n2/00-master-plan.md) | 已完成 | 定义 N2 项目目标、目录边界和执行顺序 |
+| 01 | [N3 归档](n2/01-n3-archive.md) | 已完成 | 归档 N3 学习内容，不移动工程层 |
+| 02 | [N2 知识体系](n2/02-knowledge-architecture.md) | 已完成 | 建立文字词汇、语法、敬语三大知识主干 |
+| 03 | [考试执行系统](n2/03-exam-operations.md) | 已完成 | 承接阅读、听力、限时、模拟和疲劳复盘 |
+| 04 | [工程和数据层](n2/04-engineering-data.md) | 已完成 | 接入 N2 词表、升级脚本输出和测试边界 |
+| 05 | [稳定验收](n2/05-stabilization.md) | 已完成 | 完成断链、生成、测试和提交前验收 |
+
+N2 阶段先落计划，再执行迁移。任何一轮开始前先确认工作区状态；每轮只处理本轮范围；未通过本轮 checklist 不进入下一轮。
 
 ## 全局规则
 
