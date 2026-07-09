@@ -14,11 +14,11 @@
 
 新增或更新：
 
-- `knowledge/grammar/drills/index.md`
-- `knowledge/grammar/drills/choice.md`
-- `knowledge/grammar/drills/word-order.md`
-- `knowledge/grammar/drills/confusions.md`
-- `knowledge/grammar/drills/long-sentence.md`
+- `n2/knowledge/grammar/drills/index.md`
+- `n2/knowledge/grammar/drills/choice.md`
+- `n2/knowledge/grammar/drills/word-order.md`
+- `n2/knowledge/grammar/drills/confusions.md`
+- `n2/knowledge/grammar/drills/long-sentence.md`
 
 每题最少包含：
 
@@ -37,14 +37,14 @@
 - 至少 40 道语序题。
 - 至少 40 道近义辨析题。
 - 至少 20 道长句结构判断题。
-- 每题都能回流到一个 grammar 页面或 `exam/timing.md`。
+- 每题都能回流到一个 grammar 页面或 `n2/exam/timing.md`。
 - 每种题型至少抽检 10 题，错误率低于 5%。
 
 ## Validation
 
 ```bash
-find knowledge/grammar/drills -maxdepth 1 -type f | sort
-rg -n "题目：|答案：|为什么：|错误选项陷阱：|回流：" knowledge/grammar/drills
+find n2/knowledge/grammar/drills -maxdepth 1 -type f | sort
+rg -n "题目：|答案：|为什么：|错误选项陷阱：|回流：" n2/knowledge/grammar/drills
 python3 - <<'PY'
 from pathlib import Path
 targets={
@@ -55,7 +55,7 @@ targets={
 }
 issues=[]
 for name, minimum in targets.items():
-    text=(Path('knowledge/grammar/drills')/name).read_text(encoding='utf-8')
+    text=(Path('n2/knowledge/grammar/drills')/name).read_text(encoding='utf-8')
     count=text.count('题目：')
     if count < minimum:
         issues.append((name, count, minimum))
@@ -77,7 +77,7 @@ PY
 
 MVP Validated。
 
-已新增 `knowledge/grammar/drills/`，把 119 张 core 语法卡转成 180 道训练题：
+已新增 `n2/knowledge/grammar/drills/`，把 119 张 core 语法卡转成 180 道训练题：
 
 | 题型 | 文件 | 数量 |
 |---|---|---:|

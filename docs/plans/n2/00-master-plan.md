@@ -12,27 +12,27 @@
    - 主要风险：N2 体量增加后，逐字读、反复确认、后半场疲劳会放大失分。
 2. 采用新目录分层：
    ```text
-   knowledge/
+   n2/knowledge/
      moji-goi/
      grammar/
      keigo/
-   exam/
+   n2/exam/
      reading.md
      listening.md
      timing.md
      mock-tests.md
      error-log.md
-   archive/
-     n3-2026-07/
-   scripts/
-   data/
-   tests/
+   n3/
+   shared/
+     vocab/
+     community/
+     tools/
    docs/plans/
    ```
-3. 保留工程层独立：
-   - `scripts/` 继续放生成和查询脚本。
-   - `data/` 继续放源数据、人工覆盖、审计状态。
-   - `tests/` 继续放脚本和数据验证。
+3. 辅助系统收敛到 `shared/`：
+   - `shared/vocab/` 放词汇源数据、生成产物、脚本和测试。
+   - `shared/community/` 放社区元数据、抓取脚本和测试。
+   - `shared/tools/` 放跨域学习完成度工具和测试。
    - `docs/plans/` 继续放执行计划和验收记录。
 4. 不沿用 N3 的 `00-roadmap` 到 `11-error-log` 平铺方式作为长期结构。
 5. N2 阶段按本目录 `00-05` 执行，不接 N3 历史整改的 `17`。
@@ -44,7 +44,7 @@
 ```bash
 git status --short
 find docs/plans/n2 -maxdepth 1 -type f | sort
-rg -n "knowledge|exam|archive/n3-2026-07|scripts|data|tests" docs/plans/n2/*.md
+rg -n "n2/knowledge|n2/exam|n3|shared|docs/plans" docs/plans/n2/*.md
 ```
 
 ## 通过标准
@@ -58,11 +58,11 @@ rg -n "knowledge|exam|archive/n3-2026-07|scripts|data|tests" docs/plans/n2/*.md
 
 - [x] 已确认 N2 不接 N3 第 17 轮。
 - [x] 已确认 N2 目录分层。
-- [x] 已确认工程层不塞进学习内容目录。
+- [x] 已确认辅助系统不塞进学习内容目录。
 - [x] 已确认本轮只落计划，不执行迁移。
 
 ## 执行记录
 
-- 已创建 N2 根入口：`README.md`、`00-plan.md`、`01-dashboard.md`。
+- 已创建 N2 根入口：`README.md`、`n2/plan.md`、`n2/dashboard.md`。
 - 已确认 N2 使用独立计划序列：`docs/plans/n2/00-05`。
-- 已在根入口中明确 `knowledge/`、`exam/`、工程层和 N3 归档边界。
+- 已在根入口中明确 `n2/knowledge/`、`n2/exam/`、`shared/` 辅助系统和 N3 归档边界。

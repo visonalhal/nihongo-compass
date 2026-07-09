@@ -1,32 +1,31 @@
-# Nihongo N2 Compass
+# Nihongo Compass
 
-面向 2026 年 12 月 JLPT N2 的备考仓库。当前主线不再是 N3 直考复习，而是围绕 N2 建立三层系统：知识体系、考试执行、工程数据。
+日语 JLPT 备考资料库。根目录只做路由：学习内容按级别进入，跨级别数据和工具进入 `shared/`。
 
 ## 主入口
 
 | 入口 | 用途 |
 |---|---|
-| [N2 备考计划](00-plan.md) | 从 2026-07 到 2026-12 的阶段目标和执行顺序。 |
-| [N2 进度仪表盘](01-dashboard.md) | 每周更新知识、执行、模拟和风险状态。 |
-| [文字・語彙](knowledge/moji-goi/index.md) | 汉字读音、构词、抽象词、搭配和语域。 |
-| [文法](knowledge/grammar/index.md) | N2 语法体系、接续、语气、逻辑关系和语序拆块。 |
-| [N2 全量词汇](knowledge/moji-goi/n2-full/index.md) | 1809 个 N2 词的全量学习入口。 |
-| [N2 全量语法](knowledge/grammar/full/index.md) | 191 条 N2 语法的全量学习入口。 |
-| [敬語・待遇表現](knowledge/keigo/index.md) | 尊敬语、谦让语、丁宁语、职场和服务表达。 |
-| [考试执行](exam/timing.md) | 限时、阅读听力执行、模拟、疲劳和错题闭环。 |
-| [N3 归档](archive/n3-2026-07/ARCHIVE.md) | 已完成的 N3 备考材料。 |
+| [N2 当前主线](n2/README.md) | 面向 2026 年 12 月 JLPT N2 的学习计划、知识体系和考试执行。 |
+| [N3 归档](n3/ARCHIVE.md) | 已完成的 2026 年 7 月 N3 备考资料。 |
+| [共享词汇系统](shared/vocab/generated/kanji.md) | N2/N3/N4/N5 融合词表和汉字生成产物。 |
+| [词汇源数据](shared/vocab/data/README.md) | 正式词库、人工释义、分类、审计状态和来源证据。 |
+| [结构重构计划](docs/plans/restructure/README.md) | 本仓库从 N2 根目录重构为 Nihongo Compass 的执行计划。 |
+| [全局计划索引](docs/plans/README.md) | 历史计划、N2 计划和结构计划的总索引。 |
 
 ## 结构原则
 
-- `knowledge/` 放长期知识体系，不放模拟记录。
-- `exam/` 放考试执行方法、限时、模拟和错题。
-- `vocab/`、`data/vocab/`、`scripts/`、`tests/` 是词汇生成和验证系统，不手改生成产物绕过数据。
-- `archive/n3-2026-07/` 只作为 N3 历史资料，不作为 N2 主线继续编辑。
+- `n2/` 是当前主学习入口。
+- `n3/` 只作为历史归档查阅，不作为当前主线继续扩写。
+- `shared/vocab/` 是词汇数据、生成产物、脚本和测试。
+- `shared/community/` 是社区来源元数据，不直接等同正式词库。
+- `shared/tools/` 是跨语法、词汇和 N2 学习页的维护工具。
+- `docs/` 记录计划、证据和历史决策。
 
 ## 使用顺序
 
-1. 先看 [N2 备考计划](00-plan.md)，确认每个月的主攻点。
-2. 每周更新 [N2 进度仪表盘](01-dashboard.md)。
-3. 知识学习优先走 `knowledge/` 三条主线。
-4. 每周至少一次限时训练，记录到 `exam/`。
-5. 词汇或释义可疑时回到 `data/vocab/**` 和脚本验证，不直接改 `vocab/**`。
+1. 当前备考先看 [n2/README.md](n2/README.md)。
+2. 每周更新 [N2 dashboard](n2/dashboard.md)。
+3. 学习内容只从 `n2/knowledge/` 和 `n2/exam/` 进入。
+4. 词义、读音、分类或生成结果可疑时，回到 `shared/vocab/data/**` 和脚本验证。
+5. 旧 N3 内容只从 `n3/` 查回，不在归档里继续扩写。

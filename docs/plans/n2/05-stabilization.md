@@ -12,15 +12,15 @@
    git diff --stat
    ```
 2. 检查目录边界：
-   - `archive/n3-2026-07/` 能查回 N3 内容。
-   - `knowledge/` 是知识体系。
-   - `exam/` 是考试执行系统。
-   - `scripts/`、`data/`、`tests/`、`docs/plans/` 仍独立。
+   - `n3/` 能查回 N3 内容。
+   - `n2/knowledge/` 是知识体系。
+   - `n2/exam/` 是考试执行系统。
+   - `shared/` 承载词汇、社区元数据和跨域工具，`docs/plans/` 承载治理记录。
 3. 跑 Markdown 断链检查。
 4. 如果本轮之前改过脚本、数据或生成词表，运行：
    ```bash
    python3 -m unittest
-   python3 scripts/build_vocab.py --check
+   python3 shared/vocab/scripts/build_vocab.py --check
    ```
 5. 如果只改内容文档，至少运行断链检查和 `git diff --check`。
 6. 更新 README 和 N2 dashboard，让入口能说明新结构。
@@ -50,7 +50,7 @@ PY
 
 ```bash
 python3 -m unittest
-python3 scripts/build_vocab.py --check
+python3 shared/vocab/scripts/build_vocab.py --check
 ```
 
 ## 通过标准
@@ -73,10 +73,10 @@ python3 scripts/build_vocab.py --check
 
 目录边界：
 
-- `archive/n3-2026-07/` 保留 N3 学习内容、语法目录、专项练习和考前导出。
-- `knowledge/` 承载文字词汇、语法、敬语三条长期知识主线。
-- `exam/` 承载阅读、听力、限时、模拟、错题和疲劳复盘。
-- `scripts/`、`data/`、`tests/`、`docs/plans/` 继续作为工程和治理层独立存在。
+- `n3/` 保留 N3 学习内容、语法目录、专项练习和考前导出。
+- `n2/knowledge/` 承载文字词汇、语法、敬语三条长期知识主线。
+- `n2/exam/` 承载阅读、听力、限时、模拟、错题和疲劳复盘。
+- `shared/vocab/`、`shared/community/`、`shared/tools/` 和 `docs/plans/` 继续作为辅助系统和治理层存在。
 
 验证结果：
 
@@ -85,7 +85,7 @@ python3 -m unittest
 # Ran 107 tests in 455.063s
 # OK
 
-python3 scripts/build_vocab.py --check
+python3 shared/vocab/scripts/build_vocab.py --check
 # merged unique: 5333
 # N2: 1809
 ```
@@ -106,4 +106,4 @@ git diff --check
 注意：
 
 - `.obsidian/app.json` 和 `.obsidian/workspace.json` 是本轮前已有未提交修改，本轮不纳入处理。
-- `vocab/review/high-frequency-compound-roots.md` 曾被旧清理逻辑误删，已恢复到仓库版本，并已补脚本和测试防止再次删除。
+- `shared/vocab/generated/review/high-frequency-compound-roots.md` 曾被旧清理逻辑误删，已恢复到仓库版本，并已补脚本和测试防止再次删除。

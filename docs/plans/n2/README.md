@@ -4,9 +4,9 @@
 
 N2 不应该沿用 N3 的平铺章节结构。N2 要先拆清楚三层：
 
-- `knowledge/`：文字词汇、语法、敬语这些长期知识体系。
-- `exam/`：阅读、听力、限时、模拟、错题和疲劳管理这些考试执行系统。
-- `scripts/`、`data/`、`tests/`、`docs/plans/`：工程和治理层，继续独立。
+- `n2/knowledge/`：文字词汇、语法、敬语这些长期知识体系。
+- `n2/exam/`：阅读、听力、限时、模拟、错题和疲劳管理这些考试执行系统。
+- `shared/`：词汇、社区元数据和跨域工具这些辅助系统；`docs/plans/` 继续放治理记录。
 
 本计划不从 `17` 开始。`docs/plans/00-16` 属于 N3 Compass 历史整改；N2 使用本目录内的独立 `00-06` 计划序列。第 06 轮之后进入[知识体系学习化长计划](knowledge-buildout/README.md)，不要直接把社区元数据生成成学习页。
 
@@ -15,7 +15,7 @@ N2 不应该沿用 N3 的平铺章节结构。N2 要先拆清楚三层：
 | 轮次 | 文档 | 目标 |
 |---:|---|---|
 | 00 | [总纲](00-master-plan.md) | 定义 N2 项目目标、目录边界和执行顺序 |
-| 01 | [N3 归档](01-n3-archive.md) | 归档 N3 学习内容，不移动工程层 |
+| 01 | [N3 归档](01-n3-archive.md) | 归档 N3 学习内容；辅助系统后续收敛到 `shared/` |
 | 02 | [N2 知识体系](02-knowledge-architecture.md) | 建立文字词汇、语法、敬语三大知识主干 |
 | 03 | [考试执行系统](03-exam-operations.md) | 承接阅读、听力、限时、模拟和疲劳复盘 |
 | 04 | [工程和数据层](04-engineering-data.md) | 规划 N2 词表接入、脚本升级和测试边界 |
@@ -47,12 +47,12 @@ N2 不应该沿用 N3 的平铺章节结构。N2 要先拆清楚三层：
 | 轮次 | 状态 | 证据 |
 |---:|---|---|
 | 00 | 已完成 | 已创建 N2 根入口、总计划和 dashboard |
-| 01 | 已完成 | N3 学习内容已迁入 `archive/n3-2026-07/`，工程层保留原位 |
-| 02 | 已完成 | 已创建 `knowledge/moji-goi`、`knowledge/grammar`、`knowledge/keigo` |
-| 03 | 已完成 | 已创建 `exam/reading.md`、`exam/listening.md`、`exam/timing.md`、`exam/mock-tests.md`、`exam/error-log.md` |
+| 01 | 已完成 | N3 学习内容已迁入 `n3/`，辅助系统已在后续重构中收敛到 `shared/` |
+| 02 | 已完成 | 已创建 `n2/knowledge/moji-goi`、`n2/knowledge/grammar`、`n2/knowledge/keigo` |
+| 03 | 已完成 | 已创建 `n2/exam/reading.md`、`n2/exam/listening.md`、`n2/exam/timing.md`、`n2/exam/mock-tests.md`、`n2/exam/error-log.md` |
 | 04 | 已完成 | 已接入 N2 原始词表，生成 `jlpt-n2-n3-n4-n5.csv` 和 N2/N3/N4/N5 Markdown 词表 |
 | 05 | 已完成 | 已通过统一测试、生成检查、Markdown 链接检查和 diff 检查 |
-| 06 | 已完成 | 已抓取 Hanabira/Bluskyo N2 社区元数据到 `data/community/`，并通过社区元数据检查 |
+| 06 | 已完成 | 已抓取 Hanabira/Bluskyo N2 社区元数据到 `shared/community/data/`，并通过社区元数据检查 |
 | knowledge-buildout 01-09 | 已完成 | 已完成语法、训练、词汇学习页、敬语体系、学习循环、191 条语法全量入口、1809 个 N2 词全量入口和正式词库质量门禁 |
 
 ## 全局规则
@@ -60,16 +60,16 @@ N2 不应该沿用 N3 的平铺章节结构。N2 要先拆清楚三层：
 - 固定在 `main` 上直接修改，不建临时分支。
 - 每轮开始前先运行 `git status --short`，确认不覆盖已有未提交内容。
 - N3 学习内容只归档，不在归档时重写。
-- 生成产物不能手改；词汇问题必须回到 `data/vocab/**` 和 `scripts/**`。
-- 社区来源先进入 `data/community/**`，确认后再转入正式知识体系或正式词库。
+- 生成产物不能手改；词汇问题必须回到 `shared/vocab/data/**` 和 `shared/vocab/scripts/**`。
+- 社区来源先进入 `shared/community/data/**`，确认后再转入正式知识体系或正式词库。
 - 学习内容必须满足 knowledge-buildout 的 Learning-Ready Criteria；只有索引或机器释义不算可学习。
-- 阅读和听力归入 `exam/`，不要继续当作知识体系主干。
+- 阅读和听力归入 `n2/exam/`，不要继续当作知识体系主干。
 - 每轮结束前必须完成本轮验证命令和 checklist。
 
 ## 完成标准
 
 - N3 内容能从归档入口完整查回。
 - 根目录服务 N2 当前备考目标，不再混用 N3 直考叙述。
-- `knowledge/` 能承载文字词汇、语法、敬语三大体系。
-- `exam/` 能承接限时、模拟、错题、听力疲劳和阅读执行策略。
-- 工程层仍保持 `scripts/`、`data/`、`tests/`、`docs/plans/` 独立。
+- `n2/knowledge/` 能承载文字词汇、语法、敬语三大体系。
+- `n2/exam/` 能承接限时、模拟、错题、听力疲劳和阅读执行策略。
+- 辅助系统收敛到 `shared/vocab/`、`shared/community/` 和 `shared/tools/`，不再保留根目录 scripts、data、tests。

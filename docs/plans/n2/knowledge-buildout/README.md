@@ -2,7 +2,7 @@
 
 ## 目标
 
-把 `data/community/**` 和 `data/vocab/**` 中的候选数据转成真正可复习、可做题、可回流错题的 N2 学习内容。
+把 `shared/community/data/**` 和 `shared/vocab/data/**` 中的候选数据转成真正可复习、可做题、可回流错题的 N2 学习内容。
 
 这个长计划不是为了多写 Markdown。目标是防止两种假完成：
 
@@ -11,9 +11,9 @@
 
 ## 非目标
 
-- 本计划落库时不生成新的 `knowledge/**` 学习页。
-- 不把 Hanabira/Bluskyo 词汇候选票写入正式 `data/vocab/source-votes.csv`。
-- 不重建 `vocab/**`。
+- 本计划落库时不生成新的 `n2/knowledge/**` 学习页。
+- 不把 Hanabira/Bluskyo 词汇候选票写入正式 `shared/vocab/data/source-votes.csv`。
+- 不重建 `shared/vocab/generated/**`。
 - 不从 JLPT Sensei、Bunpro、Kanshudo 等受限网页抓正文。
 - 不把敬语从普通语法点里硬凑出来。
 
@@ -40,7 +40,7 @@
 | 标准 | 要求 |
 |---|---|
 | 学习目标 | 写清这页解决什么考试判断问题。 |
-| 来源追踪 | 能回到 `data/community/**`、`data/vocab/**` 或明确人工来源。 |
+| 来源追踪 | 能回到 `shared/community/data/**`、`shared/vocab/data/**` 或明确人工来源。 |
 | 中文重写 | 不能直接搬英文释义，必须改写成中文学习说明。 |
 | 边界 | 语法要有接续和语义边界；词汇要有读音、词义、搭配或语域边界。 |
 | 考试信号 | 写清看到什么前后文、选项或场景时应该调用它。 |
@@ -52,11 +52,11 @@
 
 ## 跨轮不变量
 
-- `knowledge/` 只放学习内容，不放原始抓取数据。
-- `data/community/` 继续保存社区元数据和社区候选票。
-- `data/vocab/` 继续保存正式词库、人工修正、审计状态和 source evidence。
-- `vocab/**` 是生成产物，不能手改。
-- 阅读、听力、限时、模拟和疲劳问题继续归 `exam/`，不塞进知识页。
+- `n2/knowledge/` 只放学习内容，不放原始抓取数据。
+- `shared/community/data/` 继续保存社区元数据和社区候选票。
+- `shared/vocab/data/` 继续保存正式词库、人工修正、审计状态和 source evidence。
+- `shared/vocab/generated/**` 是生成产物，不能手改。
+- 阅读、听力、限时、模拟和疲劳问题继续归 `n2/exam/`，不塞进知识页。
 - 所有“完成”都必须有命令、样本、抽检记录或人工审阅证据。
 
 ## 完成门槛
@@ -66,7 +66,7 @@
 - 语法 core 内容能覆盖 N2 文法选择、语序、阅读长句三类场景。
 - N2 词汇有明确清洗优先级，高优先级内容能进入可学习页。
 - 敬语有独立体系，不依赖零散语法点拼凑。
-- 错题能回流到 `knowledge/`、`data/vocab/**` 或 `exam/`。
+- 错题能回流到 `n2/knowledge/`、`shared/vocab/data/**` 或 `n2/exam/`。
 - `evidence.md` 记录每轮命令、样本和剩余风险。
 
 ## 当前状态
@@ -76,7 +76,7 @@
 - Hanabira N2 vocab raw：1835 条。
 - Bluskyo N2 vocab cleaned：1846 条。
 - 社区 vocab source votes：3678 条。
-- 已完成 [01-grammar-curation.md](01-grammar-curation.md)，产出 `data/community/grammar/curation.csv`。
+- 已完成 [01-grammar-curation.md](01-grammar-curation.md)，产出 `shared/community/data/grammar/curation.csv`。
 - 已完成 [02-grammar-learning-pages.md](02-grammar-learning-pages.md)，产出 5 个 core 语法学习页和 1 个 191 条去向索引。
 - 已完成 [03-grammar-drills.md](03-grammar-drills.md)，产出 180 道 N2 语法训练题。
 - 已完成 [04-vocab-intake.md](04-vocab-intake.md)，产出 N2 词汇清洗优先级和接入看板。

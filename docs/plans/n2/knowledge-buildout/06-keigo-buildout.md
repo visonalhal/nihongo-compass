@@ -14,10 +14,10 @@
 
 更新或新增：
 
-- `knowledge/keigo/01-subject-map.md`
-- `knowledge/keigo/02-service-templates.md`
-- `knowledge/keigo/03-respect-humble-forms.md`
-- `knowledge/keigo/04-workplace-listening.md`
+- `n2/knowledge/keigo/01-subject-map.md`
+- `n2/knowledge/keigo/02-service-templates.md`
+- `n2/knowledge/keigo/03-respect-humble-forms.md`
+- `n2/knowledge/keigo/04-workplace-listening.md`
 
 敬语学习条目最少包含：
 
@@ -39,13 +39,13 @@
 - 至少 30 个服务/职场模板。
 - 至少 20 个听力场景信号。
 - 每个模板都能说明“谁做动作、对谁说、为什么用这个礼貌层级”。
-- 和 `exam/listening.md`、`exam/error-log.md` 有明确回流关系。
+- 和 `n2/exam/listening.md`、`n2/exam/error-log.md` 有明确回流关系。
 
 ## Validation
 
 ```bash
-find knowledge/keigo -maxdepth 1 -type f | sort
-rg -n "动作主体|内外|尊敬|谦让|丁宁|美化语|听力信号|exam/listening|exam/error-log" knowledge/keigo
+find n2/knowledge/keigo -maxdepth 1 -type f | sort
+rg -n "动作主体|内外|尊敬|谦让|丁宁|美化语|听力信号|n2/exam/listening|n2/exam/error-log" n2/knowledge/keigo
 git diff --check
 ```
 
@@ -65,7 +65,7 @@ git diff --check
 
 MVP Validated。
 
-已建立 `knowledge/keigo/` 的四个核心页面：
+已建立 `n2/knowledge/keigo/` 的四个核心页面：
 
 - `01-subject-map.md`：30 个主体和内外关系判断样本。
 - `02-service-templates.md`：30 个服务/职场模板。

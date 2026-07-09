@@ -9,13 +9,13 @@
 - 不写正式学习页。
 - 不翻译全部语法解释。
 - 不生成练习题。
-- 不修改 `knowledge/grammar/**`。
+- 不修改 `n2/knowledge/grammar/**`。
 
 ## Scope
 
 新增或更新：
 
-- `data/community/grammar/curation.csv`
+- `shared/community/data/grammar/curation.csv`
 - 本计划文档的 `Result`
 - [evidence.md](evidence.md) 的 01 轮证据
 
@@ -34,18 +34,18 @@ grammar_id,pattern,function_group,sub_group,target_file,priority,exam_signal_zh,
 
 | function_group | 目标文件 |
 |---|---|
-| structure_forms | `knowledge/grammar/01-structure-forms.md` |
-| logic_connectors | `knowledge/grammar/02-logic-connectors.md` |
-| evaluation_limit | `knowledge/grammar/03-evaluation-limit.md` |
-| discourse_connectors | `knowledge/grammar/04-discourse-connectors.md` |
-| formal_written | `knowledge/grammar/05-formal-written-register.md` |
-| reference_index | `knowledge/grammar/06-pattern-index.md` |
+| structure_forms | `n2/knowledge/grammar/01-structure-forms.md` |
+| logic_connectors | `n2/knowledge/grammar/02-logic-connectors.md` |
+| evaluation_limit | `n2/knowledge/grammar/03-evaluation-limit.md` |
+| discourse_connectors | `n2/knowledge/grammar/04-discourse-connectors.md` |
+| formal_written | `n2/knowledge/grammar/05-formal-written-register.md` |
+| reference_index | `n2/knowledge/grammar/06-pattern-index.md` |
 
 `core` 只给真正影响文法选择、语序和读解长句的项目。连接词、话题转换、总结表达可以进入 `reference`，除非它们在阅读判断中高频影响答案。
 
 ## Acceptance Criteria
 
-- `curation.csv` 有 191 条数据行，和 `data/community/grammar/normalized.csv` 一一对应。
+- `curation.csv` 有 191 条数据行，和 `shared/community/data/grammar/normalized.csv` 一一对应。
 - 每条都有非空 `grammar_id`、`pattern`、`function_group`、`target_file`、`priority`、`include_status`。
 - 至少 60 条进入 `core`，但不超过 120 条，避免把全部都当核心。
 - 每个 `function_group` 至少有 5 条。
@@ -55,10 +55,10 @@ grammar_id,pattern,function_group,sub_group,target_file,priority,exam_signal_zh,
 ## Validation
 
 ```bash
-python3 scripts/fetch_community_metadata.py --check
+python3 shared/community/scripts/fetch_community_metadata.py --check
 python3 - <<'PY'
 import csv
-rows=list(csv.DictReader(open('data/community/grammar/curation.csv', encoding='utf-8')))
+rows=list(csv.DictReader(open('shared/community/data/grammar/curation.csv', encoding='utf-8')))
 assert len(rows) == 191
 allowed_status={'core','reference','defer','skip'}
 allowed_priority={'1','2','3'}
@@ -84,7 +84,7 @@ git diff --check
 
 Implementation Done。
 
-已创建 `data/community/grammar/curation.csv`，把 Hanabira N2 grammar 的 191 条 normalized 元数据全部映射到知识体系目标页、功能组、子类、优先级和 include status。
+已创建 `shared/community/data/grammar/curation.csv`，把 Hanabira N2 grammar 的 191 条 normalized 元数据全部映射到知识体系目标页、功能组、子类、优先级和 include status。
 
 分布：
 
@@ -119,12 +119,12 @@ core 功能组分布：
 验证已通过：
 
 ```bash
-python3 scripts/fetch_community_metadata.py --check
+python3 shared/community/scripts/fetch_community_metadata.py --check
 # community metadata check passed
 
 python3 - <<'PY'
 import csv
-rows=list(csv.DictReader(open('data/community/grammar/curation.csv', encoding='utf-8')))
+rows=list(csv.DictReader(open('shared/community/data/grammar/curation.csv', encoding='utf-8')))
 assert len(rows) == 191
 allowed_status={'core','reference','defer','skip'}
 allowed_priority={'1','2','3'}
@@ -139,4 +139,4 @@ PY
 # OK
 ```
 
-完成边界：本轮只完成语法 curation，不生成学习页、不翻译全部语法、不生成练习题、不修改 `knowledge/grammar/**`。
+完成边界：本轮只完成语法 curation，不生成学习页、不翻译全部语法、不生成练习题、不修改 `n2/knowledge/grammar/**`。

@@ -6,20 +6,20 @@
 
 | 来源 | 位置 | 规模 | 用途 |
 |---|---|---:|---|
-| Hanabira N2 grammar raw | `data/community/grammar/raw/hanabira/n2.json` | 191 | 语法元数据主源 |
-| Hanabira N2 grammar normalized | `data/community/grammar/normalized.csv` | 191 | 语法分组输入 |
-| Hanabira N2 vocab raw | `data/community/vocab/raw/hanabira/n2.json` | 1835 | 词汇候选交叉源 |
-| Bluskyo N2 vocab cleaned | `data/community/vocab/raw/bluskyo/n2_vocab_cleaned.csv` | 1846 | 词形/读音候选交叉源 |
-| Community vocab source votes | `data/community/vocab/source-votes.csv` | 3678 | 词汇候选票 |
+| Hanabira N2 grammar raw | `shared/community/data/grammar/raw/hanabira/n2.json` | 191 | 语法元数据主源 |
+| Hanabira N2 grammar normalized | `shared/community/data/grammar/normalized.csv` | 191 | 语法分组输入 |
+| Hanabira N2 vocab raw | `shared/community/data/vocab/raw/hanabira/n2.json` | 1835 | 词汇候选交叉源 |
+| Bluskyo N2 vocab cleaned | `shared/community/data/vocab/raw/bluskyo/n2_vocab_cleaned.csv` | 1846 | 词形/读音候选交叉源 |
+| Community vocab source votes | `shared/community/data/vocab/source-votes.csv` | 3678 | 词汇候选票 |
 
 ### 已有知识框架
 
 | 目录 | 当前用途 |
 |---|---|
-| `knowledge/grammar/` | N2 语法体系入口和初版结构 |
-| `knowledge/moji-goi/` | 文字词汇、构词、抽象词入口 |
-| `knowledge/keigo/` | 敬语和待遇表达入口 |
-| `exam/` | 阅读、听力、限时、模拟、错题和疲劳管理 |
+| `n2/knowledge/grammar/` | N2 语法体系入口和初版结构 |
+| `n2/knowledge/moji-goi/` | 文字词汇、构词、抽象词入口 |
+| `n2/knowledge/keigo/` | 敬语和待遇表达入口 |
+| `n2/exam/` | 阅读、听力、限时、模拟、错题和疲劳管理 |
 
 ### 关键风险
 
@@ -56,10 +56,10 @@ find docs/plans/n2/knowledge-buildout -maxdepth 1 -type f | sort
 命令：
 
 ```bash
-rg -n "Learning-Ready|验收|证据|source|data/community|data/vocab|错题" docs/plans/n2/knowledge-buildout docs/plans/n2/README.md
+rg -n "Learning-Ready|验收|证据|source|shared/community/data|shared/vocab/data|错题" docs/plans/n2/knowledge-buildout docs/plans/n2/README.md
 ```
 
-结果：通过。检索命中了 Learning-Ready Criteria、证据规则、source 边界、`data/community`、`data/vocab` 和错题回流规则。
+结果：通过。检索命中了 Learning-Ready Criteria、证据规则、source 边界、`shared/community/data`、`shared/vocab/data` 和错题回流规则。
 
 ### Markdown 链接检查证据
 
@@ -96,7 +96,7 @@ git diff --check
 
 ### 跳过验证
 
-未运行 `python3 scripts/build_vocab.py --check`，因为本轮只落计划文档，没有修改 `data/vocab/**`、`scripts/build_vocab.py` 或 `vocab/**`。
+未运行 `python3 shared/vocab/scripts/build_vocab.py --check`，因为本轮只落计划文档，没有修改 `shared/vocab/data/**`、`shared/vocab/scripts/build_vocab.py` 或 `shared/vocab/generated/**`。
 
 ## Milestone 证据占位
 
@@ -106,7 +106,7 @@ Result：Implementation Done。
 
 变更：
 
-- 新增 `data/community/grammar/curation.csv`。
+- 新增 `shared/community/data/grammar/curation.csv`。
 - 更新 `docs/plans/n2/knowledge-buildout/01-grammar-curation.md` 的 Result。
 
 数据规模：
@@ -132,7 +132,7 @@ Result：Implementation Done。
 命令：
 
 ```bash
-python3 scripts/fetch_community_metadata.py --check
+python3 shared/community/scripts/fetch_community_metadata.py --check
 ```
 
 结果：通过，输出 `community metadata check passed`。
@@ -142,7 +142,7 @@ python3 scripts/fetch_community_metadata.py --check
 ```bash
 python3 - <<'PY'
 import csv
-rows=list(csv.DictReader(open('data/community/grammar/curation.csv', encoding='utf-8')))
+rows=list(csv.DictReader(open('shared/community/data/grammar/curation.csv', encoding='utf-8')))
 assert len(rows) == 191
 allowed_status={'core','reference','defer','skip'}
 allowed_priority={'1','2','3'}
@@ -164,7 +164,7 @@ PY
 python3 - <<'PY'
 import csv
 from collections import Counter, defaultdict
-rows=list(csv.DictReader(open('data/community/grammar/curation.csv', encoding='utf-8')))
+rows=list(csv.DictReader(open('shared/community/data/grammar/curation.csv', encoding='utf-8')))
 print('groups', Counter(r['function_group'] for r in rows))
 print('statuses', Counter(r['include_status'] for r in rows))
 conf=defaultdict(int)
@@ -211,7 +211,7 @@ git diff --check
 
 跳过验证：
 
-- 未运行 `python3 scripts/build_vocab.py --check`，因为本轮没有修改 `data/vocab/**`、`scripts/build_vocab.py` 或 `vocab/**`。
+- 未运行 `python3 shared/vocab/scripts/build_vocab.py --check`，因为本轮没有修改 `shared/vocab/data/**`、`shared/vocab/scripts/build_vocab.py` 或 `shared/vocab/generated/**`。
 
 ### 02 Grammar Learning Pages
 
@@ -219,13 +219,13 @@ Result：MVP Validated。
 
 变更：
 
-- 更新 `knowledge/grammar/index.md`。
-- 更新 `knowledge/grammar/01-structure-forms.md`。
-- 更新 `knowledge/grammar/02-logic-connectors.md`。
-- 更新 `knowledge/grammar/03-evaluation-limit.md`。
-- 新增 `knowledge/grammar/04-discourse-connectors.md`。
-- 新增 `knowledge/grammar/05-formal-written-register.md`。
-- 新增 `knowledge/grammar/06-pattern-index.md`。
+- 更新 `n2/knowledge/grammar/index.md`。
+- 更新 `n2/knowledge/grammar/01-structure-forms.md`。
+- 更新 `n2/knowledge/grammar/02-logic-connectors.md`。
+- 更新 `n2/knowledge/grammar/03-evaluation-limit.md`。
+- 新增 `n2/knowledge/grammar/04-discourse-connectors.md`。
+- 新增 `n2/knowledge/grammar/05-formal-written-register.md`。
+- 新增 `n2/knowledge/grammar/06-pattern-index.md`。
 - 更新 `docs/plans/n2/knowledge-buildout/02-grammar-learning-pages.md` 的 Result。
 
 数据规模：
@@ -255,7 +255,7 @@ python3 - <<'PY'
 from pathlib import Path
 required=['来源：','接续：','核心判断：','语义边界：','考试信号：','易混：','例句：','小测：','错题回流：']
 issues=[]
-for p in sorted(Path('knowledge/grammar').glob('0[1-5]-*.md')):
+for p in sorted(Path('n2/knowledge/grammar').glob('0[1-5]-*.md')):
     text=p.read_text(encoding='utf-8')
     blocks=text.split('\n### ')[1:]
     for block in blocks:
@@ -263,7 +263,7 @@ for p in sorted(Path('knowledge/grammar').glob('0[1-5]-*.md')):
         for field in required:
             if field not in block:
                 issues.append((p.name,title,field))
-print('cards_checked', sum(len(p.read_text(encoding='utf-8').split('\n### '))-1 for p in Path('knowledge/grammar').glob('0[1-5]-*.md')))
+print('cards_checked', sum(len(p.read_text(encoding='utf-8').split('\n### '))-1 for p in Path('n2/knowledge/grammar').glob('0[1-5]-*.md')))
 if issues:
     for item in issues:
         print(item)
@@ -280,7 +280,7 @@ python3 - <<'PY'
 import re
 from pathlib import Path
 core_counts={}
-for p in sorted(Path('knowledge/grammar').glob('0[1-5]-*.md')):
+for p in sorted(Path('n2/knowledge/grammar').glob('0[1-5]-*.md')):
     text=p.read_text(encoding='utf-8')
     core_counts[p.name]=len(re.findall(r'^- 来源：`hanabira-n2-\d+`', text, flags=re.M))
 print(core_counts)
@@ -297,7 +297,7 @@ PY
 python3 - <<'PY'
 import re
 from pathlib import Path
-p=Path('knowledge/grammar/06-pattern-index.md')
+p=Path('n2/knowledge/grammar/06-pattern-index.md')
 rows=re.findall(r'^\| `hanabira-n2-\d+` \|', p.read_text(encoding='utf-8'), flags=re.M)
 print('index_rows', len(rows))
 raise SystemExit(0 if len(rows)==191 else 1)
@@ -327,7 +327,7 @@ checks={
  'hanabira-n2-0190':'限り',
 }
 issues=[]
-for p in Path('knowledge/grammar').glob('0[1-5]-*.md'):
+for p in Path('n2/knowledge/grammar').glob('0[1-5]-*.md'):
     text=p.read_text(encoding='utf-8')
     blocks=text.split('\n### ')[1:]
     for block in blocks:
@@ -349,7 +349,7 @@ PY
 
 跳过验证：
 
-- 未运行 `python3 scripts/build_vocab.py --check`，因为本轮没有修改 `data/vocab/**`、`scripts/build_vocab.py` 或 `vocab/**`。
+- 未运行 `python3 shared/vocab/scripts/build_vocab.py --check`，因为本轮没有修改 `shared/vocab/data/**`、`shared/vocab/scripts/build_vocab.py` 或 `shared/vocab/generated/**`。
 
 剩余风险：
 
@@ -362,12 +362,12 @@ Result：MVP Validated。
 
 变更：
 
-- 新增 `knowledge/grammar/drills/index.md`。
-- 新增 `knowledge/grammar/drills/choice.md`。
-- 新增 `knowledge/grammar/drills/word-order.md`。
-- 新增 `knowledge/grammar/drills/confusions.md`。
-- 新增 `knowledge/grammar/drills/long-sentence.md`。
-- 更新 `knowledge/grammar/index.md`，加入 drills 入口。
+- 新增 `n2/knowledge/grammar/drills/index.md`。
+- 新增 `n2/knowledge/grammar/drills/choice.md`。
+- 新增 `n2/knowledge/grammar/drills/word-order.md`。
+- 新增 `n2/knowledge/grammar/drills/confusions.md`。
+- 新增 `n2/knowledge/grammar/drills/long-sentence.md`。
+- 更新 `n2/knowledge/grammar/index.md`，加入 drills 入口。
 - 更新 `docs/plans/n2/knowledge-buildout/03-grammar-drills.md` 的 Result。
 
 题量：
@@ -383,7 +383,7 @@ Result：MVP Validated。
 命令：
 
 ```bash
-find knowledge/grammar/drills -maxdepth 1 -type f | sort
+find n2/knowledge/grammar/drills -maxdepth 1 -type f | sort
 ```
 
 结果：通过，列出 `choice.md`、`confusions.md`、`index.md`、`long-sentence.md`、`word-order.md`。
@@ -391,7 +391,7 @@ find knowledge/grammar/drills -maxdepth 1 -type f | sort
 命令：
 
 ```bash
-rg -n "题目：|答案：|为什么：|错误选项陷阱：|回流：" knowledge/grammar/drills > /tmp/n2_drills_fields.txt
+rg -n "题目：|答案：|为什么：|错误选项陷阱：|回流：" n2/knowledge/grammar/drills > /tmp/n2_drills_fields.txt
 wc -l /tmp/n2_drills_fields.txt
 ```
 
@@ -404,7 +404,7 @@ python3 - <<'PY'
 from pathlib import Path
 expected={'choice.md':80,'word-order.md':40,'confusions.md':40,'long-sentence.md':20}
 for name,count in expected.items():
-    text=(Path('knowledge/grammar/drills')/name).read_text(encoding='utf-8')
+    text=(Path('n2/knowledge/grammar/drills')/name).read_text(encoding='utf-8')
     got=text.count('题目：')
     print(name, got)
     assert got == count, (name, got, count)
@@ -426,7 +426,7 @@ required_by_file={
  'long-sentence.md':['题目：','选项：','答案：','为什么：','错误选项陷阱：','回流：'],
 }
 issues=[]
-base=Path('knowledge/grammar/drills')
+base=Path('n2/knowledge/grammar/drills')
 for name, required in required_by_file.items():
     blocks=(base/name).read_text(encoding='utf-8').split('\n### ')[1:]
     for i, block in enumerate(blocks,1):
@@ -449,7 +449,7 @@ PY
 python3 - <<'PY'
 import re
 from pathlib import Path
-base=Path('knowledge/grammar/drills')
+base=Path('n2/knowledge/grammar/drills')
 issues=[]
 for path in base.glob('*.md'):
     text=path.read_text(encoding='utf-8')
@@ -459,7 +459,7 @@ for path in base.glob('*.md'):
         title=block.splitlines()[0]
         if not re.search(r'`hanabira-n2-\d+`', block):
             issues.append((path.name,title,'missing_source_id'))
-        if '../' not in block or '../../../exam/' not in block:
+        if '../' not in block or '../../../n2/exam/' not in block:
             issues.append((path.name,title,'missing_return_link'))
 print('return_checks', sum(len((p.read_text(encoding='utf-8').split('\n### ')))-1 for p in base.glob('*.md') if p.name != 'index.md'))
 if issues:
@@ -478,7 +478,7 @@ python3 - <<'PY'
 from pathlib import Path
 bad_terms=['を使うと、前後の関係がはっきりする','TODO','待补','missing','undefined','None','nan','??']
 issues=[]
-for p in Path('knowledge/grammar/drills').glob('*.md'):
+for p in Path('n2/knowledge/grammar/drills').glob('*.md'):
     text=p.read_text(encoding='utf-8')
     for term in bad_terms:
         if term in text:
@@ -505,7 +505,7 @@ samples={
  'long-sentence.md':['L001','L004','L005','L008','L009','L012','L013','L016','L017','L020'],
 }
 for name, ids in samples.items():
-    text=(Path('knowledge/grammar/drills')/name).read_text(encoding='utf-8')
+    text=(Path('n2/knowledge/grammar/drills')/name).read_text(encoding='utf-8')
     missing=[sid for sid in ids if f'### {sid}.' not in text]
     print(name, 'sample_count', len(ids), 'missing', missing)
     assert not missing, (name, missing)
@@ -521,7 +521,7 @@ PY
 
 跳过验证：
 
-- 未运行 `python3 scripts/build_vocab.py --check`，因为本轮没有修改 `data/vocab/**`、`scripts/build_vocab.py` 或 `vocab/**`。
+- 未运行 `python3 shared/vocab/scripts/build_vocab.py --check`，因为本轮没有修改 `shared/vocab/data/**`、`shared/vocab/scripts/build_vocab.py` 或 `shared/vocab/generated/**`。
 
 剩余风险：
 
@@ -534,9 +534,9 @@ Result：Implementation Done。
 
 变更：
 
-- 新增 `data/community/vocab/intake-priority.csv`。
-- 新增 `knowledge/moji-goi/04-n2-vocab-intake.md`。
-- 更新 `knowledge/moji-goi/index.md`，加入词汇接入看板。
+- 新增 `shared/community/data/vocab/intake-priority.csv`。
+- 新增 `n2/knowledge/moji-goi/04-n2-vocab-intake.md`。
+- 更新 `n2/knowledge/moji-goi/index.md`，加入词汇接入看板。
 - 更新 `docs/plans/n2/knowledge-buildout/04-vocab-intake.md` 的 Result。
 
 数据规模：
@@ -584,7 +584,7 @@ P1 分布：
 命令：
 
 ```bash
-python3 scripts/fetch_community_metadata.py --check
+python3 shared/community/scripts/fetch_community_metadata.py --check
 ```
 
 结果：通过，输出 `community metadata check passed`。
@@ -594,8 +594,8 @@ python3 scripts/fetch_community_metadata.py --check
 ```bash
 python3 - <<'PY'
 import csv
-formal=[r for r in csv.DictReader(open('data/vocab/jlpt-n2-n3-n4-n5.csv', encoding='utf-8')) if r['level']=='N2']
-rows=list(csv.DictReader(open('data/community/vocab/intake-priority.csv', encoding='utf-8')))
+formal=[r for r in csv.DictReader(open('shared/vocab/data/jlpt-n2-n3-n4-n5.csv', encoding='utf-8')) if r['level']=='N2']
+rows=list(csv.DictReader(open('shared/community/data/vocab/intake-priority.csv', encoding='utf-8')))
 assert len(rows) == len(formal), (len(rows), len(formal))
 assert all(r['expression'] and r['reading'] and r['priority'] and r['next_action'] for r in rows)
 assert sum(1 for r in rows if r['priority']=='1') <= 500
@@ -610,10 +610,10 @@ PY
 命令：
 
 ```bash
-rg -n "community_sources|manual_review|data/community|data/vocab|正式词库|社区票" knowledge/moji-goi/04-n2-vocab-intake.md
+rg -n "community_sources|manual_review|shared/community/data|shared/vocab/data|正式词库|社区票" n2/knowledge/moji-goi/04-n2-vocab-intake.md
 ```
 
-结果：通过。看板明确记录 `community_sources`、`manual_review`、`data/community`、`data/vocab`、正式词库和社区票边界。
+结果：通过。看板明确记录 `community_sources`、`manual_review`、`shared/community/data`、`shared/vocab/data`、正式词库和社区票边界。
 
 命令：
 
@@ -621,7 +621,7 @@ rg -n "community_sources|manual_review|data/community|data/vocab|正式词库|�
 python3 - <<'PY'
 import csv
 from collections import Counter
-rows=list(csv.DictReader(open('data/community/vocab/intake-priority.csv', encoding='utf-8')))
+rows=list(csv.DictReader(open('shared/community/data/vocab/intake-priority.csv', encoding='utf-8')))
 print('priority', Counter(r['priority'] for r in rows))
 print('next_action', Counter(r['next_action'] for r in rows))
 assert Counter(r['priority'] for r in rows)['1'] == 480
@@ -635,7 +635,7 @@ PY
 
 跳过验证：
 
-- 未运行 `python3 scripts/build_vocab.py --check`，因为本轮没有修改 `data/vocab/**`、`scripts/build_vocab.py` 或 `vocab/**`。
+- 未运行 `python3 shared/vocab/scripts/build_vocab.py --check`，因为本轮没有修改 `shared/vocab/data/**`、`shared/vocab/scripts/build_vocab.py` 或 `shared/vocab/generated/**`。
 
 剩余风险：
 
@@ -648,13 +648,13 @@ Result：MVP Validated。
 
 变更：
 
-- 新增 `knowledge/moji-goi/05-abstract-functions.md`。
-- 新增 `knowledge/moji-goi/06-action-verbs.md`。
-- 新增 `knowledge/moji-goi/07-register-collocations.md`。
-- 更新 `knowledge/moji-goi/index.md`。
-- 更新 `data/vocab/manual-meanings.csv`，写入 150 个 N2 P1 词的人工核心义。
-- 更新 `data/vocab/review-status.csv`，写入 `n2_learning_page:reviewed` 和考试信号。
-- 运行 `python3 scripts/build_vocab.py` 重建 `vocab/**`。
+- 新增 `n2/knowledge/moji-goi/05-abstract-functions.md`。
+- 新增 `n2/knowledge/moji-goi/06-action-verbs.md`。
+- 新增 `n2/knowledge/moji-goi/07-register-collocations.md`。
+- 更新 `n2/knowledge/moji-goi/index.md`。
+- 更新 `shared/vocab/data/manual-meanings.csv`，写入 150 个 N2 P1 词的人工核心义。
+- 更新 `shared/vocab/data/review-status.csv`，写入 `n2_learning_page:reviewed` 和考试信号。
+- 运行 `python3 shared/vocab/scripts/build_vocab.py` 重建 `shared/vocab/generated/**`。
 - 更新 `docs/plans/n2/knowledge-buildout/05-vocab-learning-pages.md` 的 Result。
 
 学习化规模：
@@ -675,7 +675,7 @@ files={'05-abstract-functions.md':50,'06-action-verbs.md':80,'07-register-colloc
 required=['来源：','读音：','核心义：','文章功能：','常见搭配：','易混：','例句：','回流：']
 issues=[]
 for name, expected in files.items():
-    text=(Path('knowledge/moji-goi')/name).read_text(encoding='utf-8')
+    text=(Path('n2/knowledge/moji-goi')/name).read_text(encoding='utf-8')
     blocks=text.split('\n### ')[1:]
     print(name, len(blocks))
     if len(blocks)!=expected:
@@ -700,14 +700,14 @@ import csv
 from pathlib import Path
 selected=[]
 for name in ['05-abstract-functions.md','06-action-verbs.md','07-register-collocations.md']:
-    text=(Path('knowledge/moji-goi')/name).read_text(encoding='utf-8')
+    text=(Path('n2/knowledge/moji-goi')/name).read_text(encoding='utf-8')
     for block in text.split('\n### ')[1:]:
         expr=block.splitlines()[0].strip()
         reading_line=next(line for line in block.splitlines() if line.startswith('- 读音：'))
         reading=reading_line.split('`')[1]
         selected.append((expr,reading))
-manual={(r['expression'],r['reading']):r for r in csv.DictReader(open('data/vocab/manual-meanings.csv', encoding='utf-8'))}
-review={(r['expression'],r['reading']):r for r in csv.DictReader(open('data/vocab/review-status.csv', encoding='utf-8'))}
+manual={(r['expression'],r['reading']):r for r in csv.DictReader(open('shared/vocab/data/manual-meanings.csv', encoding='utf-8'))}
+review={(r['expression'],r['reading']):r for r in csv.DictReader(open('shared/vocab/data/review-status.csv', encoding='utf-8'))}
 issues=[]
 for key in selected:
     m=manual.get(key); rv=review.get(key)
@@ -727,7 +727,7 @@ PY
 命令：
 
 ```bash
-python3 scripts/build_vocab.py
+python3 shared/vocab/scripts/build_vocab.py
 ```
 
 结果：通过，输出 `built 5333 vocabulary entries`。
@@ -735,7 +735,7 @@ python3 scripts/build_vocab.py
 命令：
 
 ```bash
-python3 -m unittest tests/test_build_vocab.py
+python3 -m unittest shared/vocab/tests/test_build_vocab.py
 ```
 
 结果：通过，`Ran 87 tests in 469.558s`，`OK`。
@@ -743,7 +743,7 @@ python3 -m unittest tests/test_build_vocab.py
 命令：
 
 ```bash
-python3 scripts/build_vocab.py --check
+python3 shared/vocab/scripts/build_vocab.py --check
 ```
 
 结果：通过。检查输出 N2 合并后 1809 条，总词库 5333 条。
@@ -788,11 +788,11 @@ Result：MVP Validated。
 
 变更：
 
-- 新增 `knowledge/keigo/01-subject-map.md`。
-- 新增 `knowledge/keigo/02-service-templates.md`。
-- 新增 `knowledge/keigo/03-respect-humble-forms.md`。
-- 新增 `knowledge/keigo/04-workplace-listening.md`。
-- 更新 `knowledge/keigo/index.md`。
+- 新增 `n2/knowledge/keigo/01-subject-map.md`。
+- 新增 `n2/knowledge/keigo/02-service-templates.md`。
+- 新增 `n2/knowledge/keigo/03-respect-humble-forms.md`。
+- 新增 `n2/knowledge/keigo/04-workplace-listening.md`。
+- 更新 `n2/knowledge/keigo/index.md`。
 - 更新 `docs/plans/n2/knowledge-buildout/06-keigo-buildout.md` 的 Result。
 
 学习化规模：
@@ -815,7 +815,7 @@ Result：MVP Validated。
 命令：
 
 ```bash
-find knowledge/keigo -maxdepth 1 -type f | sort
+find n2/knowledge/keigo -maxdepth 1 -type f | sort
 ```
 
 结果：通过。列出 5 个敬语体系文件。
@@ -823,7 +823,7 @@ find knowledge/keigo -maxdepth 1 -type f | sort
 命令：
 
 ```bash
-rg -n "动作主体|内外|尊敬|谦让|謙譲|丁宁|美化语|听力信号|exam/listening|exam/error-log" knowledge/keigo
+rg -n "动作主体|内外|尊敬|谦让|謙譲|丁宁|美化语|听力信号|n2/exam/listening|n2/exam/error-log" n2/knowledge/keigo
 ```
 
 结果：通过。敬语页面包含主体、内外、尊敬、謙譲、丁宁、美化语、听力信号和错题回流。
@@ -834,16 +834,16 @@ rg -n "动作主体|内外|尊敬|谦让|謙譲|丁宁|美化语|听力信号|ex
 python3 - <<'PY'
 from pathlib import Path
 checks=[
-    ('knowledge/keigo/01-subject-map.md','| S',30),
-    ('knowledge/keigo/02-service-templates.md','\n### K',30),
-    ('knowledge/keigo/04-workplace-listening.md','\n### L',20),
+    ('n2/knowledge/keigo/01-subject-map.md','| S',30),
+    ('n2/knowledge/keigo/02-service-templates.md','\n### K',30),
+    ('n2/knowledge/keigo/04-workplace-listening.md','\n### L',20),
 ]
 for path, marker, expected in checks:
     text=Path(path).read_text(encoding='utf-8')
     count=text.count(marker)
     print(path, count)
     assert count == expected, (path, count, expected)
-forms=Path('knowledge/keigo/03-respect-humble-forms.md').read_text(encoding='utf-8')
+forms=Path('n2/knowledge/keigo/03-respect-humble-forms.md').read_text(encoding='utf-8')
 for word in ['尊敬语','謙譲語 I','謙譲語 II','丁宁语','美化语']:
     assert word in forms, word
 print('forms_categories_ok')
@@ -859,14 +859,14 @@ python3 - <<'PY'
 from pathlib import Path
 required=['场景：','动作主体：','受益/受影响对象：','形式：','不能这样说：','考试信号：','听力信号：','回流：']
 issues=[]
-for path in ['knowledge/keigo/02-service-templates.md','knowledge/keigo/04-workplace-listening.md']:
+for path in ['n2/knowledge/keigo/02-service-templates.md','n2/knowledge/keigo/04-workplace-listening.md']:
     text=Path(path).read_text(encoding='utf-8')
     blocks=text.split('\n### ')[1:]
     for i, block in enumerate(blocks,1):
         for field in required:
             if field not in block:
                 issues.append((path,i,field))
-print('template_blocks', sum(len(Path(p).read_text(encoding='utf-8').split('\n### ')[1:]) for p in ['knowledge/keigo/02-service-templates.md','knowledge/keigo/04-workplace-listening.md']))
+print('template_blocks', sum(len(Path(p).read_text(encoding='utf-8').split('\n### ')[1:]) for p in ['n2/knowledge/keigo/02-service-templates.md','n2/knowledge/keigo/04-workplace-listening.md']))
 if issues:
     for item in issues[:30]: print(item)
 raise SystemExit(1 if issues else 0)
@@ -881,7 +881,7 @@ PY
 python3 - <<'PY'
 from pathlib import Path
 samples=['K01','K06','K11','K15','K17','K21','K23','K27','K29','K30']
-text=Path('knowledge/keigo/02-service-templates.md').read_text(encoding='utf-8')
+text=Path('n2/knowledge/keigo/02-service-templates.md').read_text(encoding='utf-8')
 missing=[sid for sid in samples if f'### {sid}.' not in text]
 print('sample_count', len(samples), 'missing', missing)
 assert not missing
@@ -901,21 +901,21 @@ Result：MVP Validated。
 
 变更：
 
-- 新增 `knowledge/README.md`。
-- 新增 `knowledge/review-loop.md`。
-- 更新 `exam/error-log.md`。
-- 更新 `exam/mock-tests.md`。
+- 新增 `n2/knowledge/README.md`。
+- 新增 `n2/knowledge/review-loop.md`。
+- 更新 `n2/exam/error-log.md`。
+- 更新 `n2/exam/mock-tests.md`。
 - 更新 `docs/plans/n2/knowledge-buildout/07-study-loop.md` 的 Result。
 
 闭环规则：
 
 | 错误类型 | 回流 |
 |---|---|
-| 知识错误 | `knowledge/grammar`、`knowledge/moji-goi`、`knowledge/keigo` |
-| 执行错误 | `exam/reading.md`、`exam/listening.md`、`exam/timing.md` |
-| 时间错误 | `exam/timing.md` |
-| 疲劳错误 | `exam/listening.md`、`exam/timing.md` |
-| 数据错误 | `data/vocab/**`、`data/community/**` |
+| 知识错误 | `n2/knowledge/grammar`、`n2/knowledge/moji-goi`、`n2/knowledge/keigo` |
+| 执行错误 | `n2/exam/reading.md`、`n2/exam/listening.md`、`n2/exam/timing.md` |
+| 时间错误 | `n2/exam/timing.md` |
+| 疲劳错误 | `n2/exam/listening.md`、`n2/exam/timing.md` |
+| 数据错误 | `shared/vocab/data/**`、`shared/community/data/**` |
 
 20 题样本演练：
 
@@ -930,7 +930,7 @@ Result：MVP Validated。
 命令：
 
 ```bash
-rg -n "知识错误|执行错误|时间错误|疲劳错误|数据错误|知识回流|执行回流|数据回流" knowledge exam
+rg -n "知识错误|执行错误|时间错误|疲劳错误|数据错误|知识回流|执行回流|数据回流" n2/knowledge n2/exam
 ```
 
 结果：通过。知识入口、错题本、模拟复盘和 review loop 均含错误类型与三类回流字段。
@@ -938,7 +938,7 @@ rg -n "知识错误|执行错误|时间错误|疲劳错误|数据错误|知识�
 命令：
 
 ```bash
-rg -n "grammar|moji-goi|keigo|exam/timing|data/vocab|data/community" knowledge exam
+rg -n "grammar|moji-goi|keigo|n2/exam/timing|shared/vocab/data|shared/community/data" n2/knowledge n2/exam
 ```
 
 结果：通过。回流路径覆盖知识主线、考试执行和数据层。
@@ -948,7 +948,7 @@ rg -n "grammar|moji-goi|keigo|exam/timing|data/vocab|data/community" knowledge e
 ```bash
 python3 - <<'PY'
 from pathlib import Path
-text=Path('knowledge/review-loop.md').read_text(encoding='utf-8')
+text=Path('n2/knowledge/review-loop.md').read_text(encoding='utf-8')
 rows=[line for line in text.splitlines() if line.startswith('| R')]
 print('sample_rows', len(rows))
 assert len(rows)==20
@@ -970,7 +970,7 @@ PY
 python3 - <<'PY'
 from pathlib import Path
 required=['日期','题型','错误类型','知识回流','执行回流','数据回流','下次复测']
-for path in ['knowledge/review-loop.md','exam/error-log.md','exam/mock-tests.md']:
+for path in ['n2/knowledge/review-loop.md','n2/exam/error-log.md','n2/exam/mock-tests.md']:
     text=Path(path).read_text(encoding='utf-8')
     missing=[field for field in required if field not in text]
     print(path, 'missing', missing)
@@ -978,19 +978,19 @@ for path in ['knowledge/review-loop.md','exam/error-log.md','exam/mock-tests.md'
 PY
 ```
 
-结果：初次发现 `exam/mock-tests.md` 缺少错题级字段；已补模拟后错题抽样模板。复跑通过，三处均无缺失字段。
+结果：初次发现 `n2/exam/mock-tests.md` 缺少错题级字段；已补模拟后错题抽样模板。复跑通过，三处均无缺失字段。
 
 剩余风险：
 
 - 20 题样本是路由验收，不是实际能力评估。
-- 后续真实训练必须把复测结果写回 `exam/error-log.md`，否则闭环会退化成静态模板。
+- 后续真实训练必须把复测结果写回 `n2/exam/error-log.md`，否则闭环会退化成静态模板。
 
 ## Final Validation：01-07 长计划收口
 
 命令：
 
 ```bash
-python3 scripts/fetch_community_metadata.py --check
+python3 shared/community/scripts/fetch_community_metadata.py --check
 ```
 
 结果：通过，输出 `community metadata check passed`。
@@ -998,7 +998,7 @@ python3 scripts/fetch_community_metadata.py --check
 命令：
 
 ```bash
-python3 scripts/build_vocab.py --check
+python3 shared/vocab/scripts/build_vocab.py --check
 ```
 
 结果：通过。N2 合并后 1809 条，总词库 5333 条。
@@ -1006,7 +1006,7 @@ python3 scripts/build_vocab.py --check
 命令：
 
 ```bash
-python3 -m unittest tests/test_community_metadata.py
+python3 -m unittest shared/community/tests/test_community_metadata.py
 ```
 
 结果：通过，`Ran 5 tests`，`OK`。
@@ -1046,15 +1046,15 @@ git diff --check
 python3 - <<'PY'
 from pathlib import Path
 checks=[
-    ('knowledge/keigo/01-subject-map.md','| S',30),
-    ('knowledge/keigo/02-service-templates.md','\n### K',30),
-    ('knowledge/keigo/04-workplace-listening.md','\n### L',20),
+    ('n2/knowledge/keigo/01-subject-map.md','| S',30),
+    ('n2/knowledge/keigo/02-service-templates.md','\n### K',30),
+    ('n2/knowledge/keigo/04-workplace-listening.md','\n### L',20),
 ]
 for path, marker, expected in checks:
     count=Path(path).read_text(encoding='utf-8').count(marker)
     print(path, count)
     assert count == expected
-text=Path('knowledge/review-loop.md').read_text(encoding='utf-8')
+text=Path('n2/knowledge/review-loop.md').read_text(encoding='utf-8')
 rows=[line for line in text.splitlines() if line.startswith('| R')]
 assert len(rows)==20
 counts={name:0 for name in ['文法选择','语序','词汇','阅读','听力']}
@@ -1065,7 +1065,7 @@ for row in rows:
 print('review_loop_rows', len(rows), counts)
 assert counts=={'文法选择':5,'语序':5,'词汇':5,'阅读':3,'听力':2}
 required=['日期','题型','错误类型','知识回流','执行回流','数据回流','下次复测']
-for path in ['knowledge/review-loop.md','exam/error-log.md','exam/mock-tests.md']:
+for path in ['n2/knowledge/review-loop.md','n2/exam/error-log.md','n2/exam/mock-tests.md']:
     missing=[field for field in required if field not in Path(path).read_text(encoding='utf-8')]
     print(path, 'missing', missing)
     assert not missing
@@ -1080,14 +1080,14 @@ Result：Release Ready。
 
 变更：
 
-- 新增 `scripts/build_n2_learning_completion.py`。
-- 新增 `knowledge/grammar/full/**`，覆盖 Hanabira N2 grammar 191 条。
-- 新增 `knowledge/moji-goi/n2-full/**`，覆盖正式 N2 词库 1809 词。
-- 新增 `data/community/grammar/learning-zh-cache.csv`。
-- 更新 `data/vocab/manual-meanings.csv`，补齐剩余 N2 suspicious 词义。
-- 更新 `data/vocab/review-status.csv`，将 1809 个 N2 词写入 completion review。
-- 新增 `tests/test_n2_learning_completion.py`。
-- 更新 `README.md`、`01-dashboard.md`、`knowledge/README.md`、`knowledge/grammar/index.md`、`knowledge/moji-goi/index.md`。
+- 新增 `shared/tools/scripts/build_n2_learning_completion.py`。
+- 新增 `n2/knowledge/grammar/full/**`，覆盖 Hanabira N2 grammar 191 条。
+- 新增 `n2/knowledge/moji-goi/n2-full/**`，覆盖正式 N2 词库 1809 词。
+- 新增 `shared/community/data/grammar/learning-zh-cache.csv`。
+- 更新 `shared/vocab/data/manual-meanings.csv`，补齐剩余 N2 suspicious 词义。
+- 更新 `shared/vocab/data/review-status.csv`，将 1809 个 N2 词写入 completion review。
+- 新增 `shared/tools/tests/test_n2_learning_completion.py`。
+- 更新 `README.md`、`n2/dashboard.md`、`n2/knowledge/README.md`、`n2/knowledge/grammar/index.md`、`n2/knowledge/moji-goi/index.md`。
 
 数据规模：
 
@@ -1101,20 +1101,20 @@ Result：Release Ready。
 
 关键修正：
 
-- `scripts/vocab/core.py` 现在会把旧待审标记视为 suspicious，防止 `需校对`、`待补中文` 混过审计。
+- `shared/vocab/scripts/vocab/core.py` 现在会把旧待审标记视为 suspicious，防止 `需校对`、`待补中文` 混过审计。
 - 旧 `zh-overrides.csv` 中的脏标记不再覆盖干净翻译；会先剥离旧待审片段。
 - 修正旧审计误杀：`具体`、`混凝土`、`课程表` 不再被错误判为 suspicious。
 - 剩余 31 个 N2 suspicious 词已写入 `manual-meanings.csv` 和 `review-status.csv`。
 - `貨物` 修正为 `运输货品；运载品`，避开旧坏片段审计。
 - 抽样 review 发现语法 `易混` 字段泄漏 `time_stage` 等内部标签；已改成中文易混组说明并复跑生成。
-- 用户复核指出 N2 full 词汇只是覆盖完整，分类不合格；已把 `knowledge/moji-goi/n2-full/**` 从旧 9 个 `study_domain` 大表改为 9 个学习域和 36 个学习小类。
-- 旧 `knowledge/moji-goi/n2-full/07-reading-abstract.md` 已移除；具体词不再被迫塞进阅读抽象页。
+- 用户复核指出 N2 full 词汇只是覆盖完整，分类不合格；已把 `n2/knowledge/moji-goi/n2-full/**` 从旧 9 个 `study_domain` 大表改为 9 个学习域和 36 个学习小类。
+- 旧 `n2/knowledge/moji-goi/n2-full/07-reading-abstract.md` 已移除；具体词不再被迫塞进阅读抽象页。
 - `其他・错题待细分` 当前为 0；最大单个学习小类为 155 词，避免回到 800+ 词的大杂烩。
 
 命令：
 
 ```bash
-python3 scripts/build_vocab.py --translate-online
+python3 shared/vocab/scripts/build_vocab.py --translate-online
 ```
 
 结果：通过，输出 `built 5333 vocabulary entries`。用途：补齐 translation cache，并重新生成词表。
@@ -1122,8 +1122,8 @@ python3 scripts/build_vocab.py --translate-online
 命令：
 
 ```bash
-python3 scripts/build_vocab.py
-python3 scripts/build_n2_learning_completion.py
+python3 shared/vocab/scripts/build_vocab.py
+python3 shared/tools/scripts/build_n2_learning_completion.py
 ```
 
 结果：通过，输出：
@@ -1140,7 +1140,7 @@ python3 - <<'PY'
 import csv,re
 from collections import Counter
 from scripts.vocab import core
-n2=[r for r in csv.DictReader(open('data/vocab/jlpt-n2-n3-n4-n5.csv',encoding='utf-8')) if r['level']=='N2']
+n2=[r for r in csv.DictReader(open('shared/vocab/data/jlpt-n2-n3-n4-n5.csv',encoding='utf-8')) if r['level']=='N2']
 bad=[r for r in n2 if core.is_suspicious_zh(r['meaning_en'], r['meaning_zh']) or re.search(r'[A-Za-z]{3,}', r['meaning_zh'])]
 print('n2',len(n2),'status',Counter(r['review_status'] for r in n2),'needs_review',Counter(r['needs_review'] for r in n2),'bad',len(bad))
 assert len(n2)==1809
@@ -1159,7 +1159,7 @@ n2 1809 status Counter({'reviewed': 1809}) needs_review Counter({'no': 1809}) ba
 命令：
 
 ```bash
-python3 scripts/build_n2_learning_completion.py --check
+python3 shared/tools/scripts/build_n2_learning_completion.py --check
 ```
 
 结果：通过，输出 `n2 learning completion check passed`。
@@ -1167,7 +1167,7 @@ python3 scripts/build_n2_learning_completion.py --check
 命令：
 
 ```bash
-python3 -m unittest tests/test_n2_learning_completion.py
+python3 -m unittest shared/tools/tests/test_n2_learning_completion.py
 ```
 
 结果：通过，`Ran 5 tests`，`OK`。
@@ -1179,7 +1179,7 @@ python3 - <<'PY'
 import csv
 from collections import Counter
 from scripts.build_n2_learning_completion import vocab_cluster
-rows=[r for r in csv.DictReader(open('data/vocab/jlpt-n2-n3-n4-n5.csv',encoding='utf-8')) if r['level']=='N2']
+rows=[r for r in csv.DictReader(open('shared/vocab/data/jlpt-n2-n3-n4-n5.csv',encoding='utf-8')) if r['level']=='N2']
 c=Counter(vocab_cluster(r) for r in rows)
 print(c.most_common(12))
 print('other', c['其他・错题待细分'], 'max', c.most_common(1)[0])
@@ -1191,7 +1191,7 @@ PY
 命令：
 
 ```bash
-python3 -m unittest tests/test_build_vocab.py tests/test_vocab_query.py
+python3 -m unittest shared/vocab/tests/test_build_vocab.py shared/vocab/tests/test_vocab_query.py
 ```
 
 结果：初次失败，原因是新增 suspicious 规则后，fixture 中的 `人形/にんぎょう` 和 `人口/じんこう` 在不加载覆盖表时仍会生成 `待补中文`。已把 `population`、`doll`、`figure` 加入离线词典。复跑通过：
@@ -1204,9 +1204,9 @@ OK
 最终验证：
 
 ```bash
-python3 scripts/build_vocab.py --check
-python3 scripts/build_n2_learning_completion.py --check
-python3 -m unittest tests/test_n2_learning_completion.py tests/test_community_metadata.py
+python3 shared/vocab/scripts/build_vocab.py --check
+python3 shared/tools/scripts/build_n2_learning_completion.py --check
+python3 -m unittest shared/tools/tests/test_n2_learning_completion.py shared/community/tests/test_community_metadata.py
 git diff --check
 ```
 
@@ -1215,7 +1215,7 @@ git diff --check
 剩余风险：
 
 - `reviewed` 表示通过本轮 N2 full completion review、生成检查和坏释义审计；不等于 JLPT 官方词表，也不等于每个词都有真实错题例句。
-- 后续真实训练仍要把错题回写到 `exam/error-log.md`，并把发现的近义词、搭配和语域问题继续补进数据层。
+- 后续真实训练仍要把错题回写到 `n2/exam/error-log.md`，并把发现的近义词、搭配和语域问题继续补进数据层。
 
 ### 09 Vocab Meaning And Classification Quality Gate
 
@@ -1223,10 +1223,10 @@ Result：Implementation Done。
 
 变更：
 
-- 新增 `data/vocab/n2-quality-review.csv`，覆盖 1809 个 N2 词。
-- `scripts/vocab/core.py` 读取质量审查表，用 `target_study_domain` 和 `target_semantic_group` 覆盖正式词库分类。
+- 新增 `shared/vocab/data/n2-quality-review.csv`，覆盖 1809 个 N2 词。
+- `shared/vocab/scripts/vocab/core.py` 读取质量审查表，用 `target_study_domain` 和 `target_semantic_group` 覆盖正式词库分类。
 - `taxonomy.csv`、`SEMANTIC_GROUP_ORDER` 和 N2 full cluster map 新增 `科学技术`。
-- `vocab/study/**` 和 `knowledge/moji-goi/n2-full/**` 已重新生成。
+- `shared/vocab/generated/study/**` 和 `n2/knowledge/moji-goi/n2-full/**` 已重新生成。
 - N2 full 的生活物品域拆成更细的 `设备・机器・工具`、`容器・包装・材料`、`随身・衣物・日用品`，最大学习簇降到 161。
 
 基线问题：
@@ -1253,7 +1253,7 @@ Result：Implementation Done。
 命令：
 
 ```bash
-python3 scripts/build_vocab.py --check
+python3 shared/vocab/scripts/build_vocab.py --check
 ```
 
 结果：通过。输出摘要：
@@ -1266,7 +1266,7 @@ N2: 1809
 命令：
 
 ```bash
-python3 scripts/build_n2_learning_completion.py --check
+python3 shared/tools/scripts/build_n2_learning_completion.py --check
 ```
 
 结果：通过，输出 `n2 learning completion check passed`。
@@ -1274,7 +1274,7 @@ python3 scripts/build_n2_learning_completion.py --check
 命令：
 
 ```bash
-python3 -m unittest tests/test_build_vocab.py tests/test_vocab_query.py tests/test_n2_learning_completion.py
+python3 -m unittest shared/vocab/tests/test_build_vocab.py shared/vocab/tests/test_vocab_query.py shared/tools/tests/test_n2_learning_completion.py
 ```
 
 结果：通过：

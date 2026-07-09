@@ -6,8 +6,8 @@
 
 ## Non-Goals
 
-- 不生成新的 `vocab/**`。
-- 不修改 `data/vocab/source-votes.csv`。
+- 不生成新的 `shared/vocab/generated/**`。
+- 不修改 `shared/vocab/data/source-votes.csv`。
 - 不把 Hanabira/Bluskyo 当作官方范围。
 - 不批量接受机器中文释义。
 
@@ -15,8 +15,8 @@
 
 新增或更新：
 
-- `data/community/vocab/intake-priority.csv`
-- `knowledge/moji-goi/04-n2-vocab-intake.md`
+- `shared/community/data/vocab/intake-priority.csv`
+- `n2/knowledge/moji-goi/04-n2-vocab-intake.md`
 - [evidence.md](evidence.md) 的 04 轮证据
 
 `intake-priority.csv` 字段固定为：
@@ -40,22 +40,22 @@ expression,reading,level,study_domain,semantic_group,review_status,community_sou
 - `intake-priority.csv` 覆盖正式 N2 词库全部条目。
 - 每条都有 `priority` 和 `next_action`。
 - priority 1 数量不超过 500，避免第一轮清洗爆炸。
-- `knowledge/moji-goi/04-n2-vocab-intake.md` 只做看板，不当背诵页。
+- `n2/knowledge/moji-goi/04-n2-vocab-intake.md` 只做看板，不当背诵页。
 - 看板必须解释社区票和正式词库的关系。
 
 ## Validation
 
 ```bash
-python3 scripts/fetch_community_metadata.py --check
+python3 shared/community/scripts/fetch_community_metadata.py --check
 python3 - <<'PY'
 import csv
-formal=[r for r in csv.DictReader(open('data/vocab/jlpt-n2-n3-n4-n5.csv', encoding='utf-8')) if r['level']=='N2']
-rows=list(csv.DictReader(open('data/community/vocab/intake-priority.csv', encoding='utf-8')))
+formal=[r for r in csv.DictReader(open('shared/vocab/data/jlpt-n2-n3-n4-n5.csv', encoding='utf-8')) if r['level']=='N2']
+rows=list(csv.DictReader(open('shared/community/data/vocab/intake-priority.csv', encoding='utf-8')))
 assert len(rows) == len(formal)
 assert all(r['expression'] and r['reading'] and r['priority'] and r['next_action'] for r in rows)
 assert sum(1 for r in rows if r['priority']=='1') <= 500
 PY
-rg -n "community_sources|manual_review|data/community|data/vocab" knowledge/moji-goi/04-n2-vocab-intake.md
+rg -n "community_sources|manual_review|shared/community/data|shared/vocab/data" n2/knowledge/moji-goi/04-n2-vocab-intake.md
 git diff --check
 ```
 
@@ -70,7 +70,7 @@ git diff --check
 
 Implementation Done。
 
-已新增 `data/community/vocab/intake-priority.csv`，覆盖正式 N2 词库 1809 条，并新增 `knowledge/moji-goi/04-n2-vocab-intake.md` 作为清洗看板。
+已新增 `shared/community/data/vocab/intake-priority.csv`，覆盖正式 N2 词库 1809 条，并新增 `n2/knowledge/moji-goi/04-n2-vocab-intake.md` 作为清洗看板。
 
 结果：
 
@@ -84,4 +84,4 @@ Implementation Done。
 
 已发现 2 条读音冲突，标记为 `manual_review_reading_conflict`：`蒸す/ふす`、`琴/きん`。这些条目不能直接进入学习页。
 
-剩余风险：本轮只建立清洗优先级，不确认词义、不改正式 `data/vocab/**`，也不生成 `vocab/**`。05 轮必须先抽小批 P1 人工确认，再做学习页。
+剩余风险：本轮只建立清洗优先级，不确认词义、不改正式 `shared/vocab/data/**`，也不生成 `shared/vocab/generated/**`。05 轮必须先抽小批 P1 人工确认，再做学习页。

@@ -8,17 +8,17 @@
 
 1. 创建归档目标：
    ```text
-   archive/n3-2026-07/
+   n3/
    ```
 2. 只迁移 N3 学习内容：
    - 根目录 N3 学习页：`00-roadmap.md`、`01-checklist.md`、`02-foundation.md` 到 `11-error-log.md`。
    - N3 语法目录：`grammar/`。
    - N3 专项练习：`practice/`。
    - N3 考前导出：`exports/`，如果确认是 N3 final review。
-3. 不迁移工程层：
-   - 不移动 `scripts/`。
-   - 不移动 `data/`。
-   - 不移动 `tests/`。
+3. 不把辅助系统混进 N3 归档：
+   - 词汇系统归 `shared/vocab/`。
+   - 社区元数据归 `shared/community/`。
+   - 跨域工具归 `shared/tools/`。
    - 不移动 `docs/plans/`。
    - 不移动 `.obsidian/`。
 4. 在归档目录新增入口说明：
@@ -31,8 +31,8 @@
 
 ```bash
 git status --short
-find archive/n3-2026-07 -maxdepth 2 -type f | sort
-test -d scripts && test -d data && test -d tests && test -d docs/plans
+find n3 -maxdepth 2 -type f | sort
+test -d shared/vocab && test -d shared/community && test -d shared/tools && test -d docs/plans
 ```
 
 Markdown 链接检查：
@@ -56,22 +56,22 @@ PY
 
 ## 通过标准
 
-- N3 学习内容能从 `archive/n3-2026-07/` 查回。
-- `scripts/`、`data/`、`tests/`、`docs/plans/` 仍在原位置。
+- N3 学习内容能从 `n3/` 查回。
+- 辅助系统在 `shared/` 下维护，`docs/plans/` 仍在原位置。
 - 根目录不再以 N3 直考路线作为主入口。
 - 没有 Markdown 断链。
 
 ## Checklist
 
-- [x] 已创建 `archive/n3-2026-07/`。
+- [x] 已创建 `n3/`。
 - [x] 已迁移 N3 学习内容。
-- [x] 已保留工程层原位。
+- [x] 已确认辅助系统不进入 N3 归档。
 - [x] 已更新入口链接。
 - [x] 已完成断链检查。
 
 ## 执行记录
 
-- 已迁移 N3 根目录学习页、`grammar/`、`practice/` 和 N3 考前导出到 `archive/n3-2026-07/`。
-- 已新增 `archive/n3-2026-07/ARCHIVE.md` 作为归档入口。
-- 已保留 `scripts/`、`data/`、`tests/`、`docs/plans/`、`vocab/` 在原位置。
+- 已迁移 N3 根目录学习页、`grammar/`、`practice/` 和 N3 考前导出到 `n3/`。
+- 已新增 `n3/ARCHIVE.md` 作为归档入口。
+- 已确认 `shared/vocab/`、`shared/community/`、`shared/tools/`、`docs/plans/` 不进入 N3 归档。
 - 已修正归档后 `06-vocab-kanji.md` 指向根目录生成词表的相对链接。

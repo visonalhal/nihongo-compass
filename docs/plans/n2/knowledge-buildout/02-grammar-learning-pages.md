@@ -15,12 +15,12 @@
 
 更新或新增：
 
-- `knowledge/grammar/01-structure-forms.md`
-- `knowledge/grammar/02-logic-connectors.md`
-- `knowledge/grammar/03-evaluation-limit.md`
-- `knowledge/grammar/04-discourse-connectors.md`
-- `knowledge/grammar/05-formal-written-register.md`
-- `knowledge/grammar/06-pattern-index.md`
+- `n2/knowledge/grammar/01-structure-forms.md`
+- `n2/knowledge/grammar/02-logic-connectors.md`
+- `n2/knowledge/grammar/03-evaluation-limit.md`
+- `n2/knowledge/grammar/04-discourse-connectors.md`
+- `n2/knowledge/grammar/05-formal-written-register.md`
+- `n2/knowledge/grammar/06-pattern-index.md`
 
 每个核心语法卡统一字段：
 
@@ -48,13 +48,13 @@
 ## Validation
 
 ```bash
-rg -n "来源：|接续：|核心判断：|考试信号：|小测：|错题回流：" knowledge/grammar
-rg -n "hanabira-n2-[0-9]{4}" knowledge/grammar
+rg -n "来源：|接续：|核心判断：|考试信号：|小测：|错题回流：" n2/knowledge/grammar
+rg -n "hanabira-n2-[0-9]{4}" n2/knowledge/grammar
 python3 - <<'PY'
 from pathlib import Path
 required=['来源：','接续：','核心判断：','考试信号：','小测：','错题回流：']
 issues=[]
-for p in Path('knowledge/grammar').glob('0[1-6]-*.md'):
+for p in Path('n2/knowledge/grammar').glob('0[1-6]-*.md'):
     text=p.read_text(encoding='utf-8')
     if p.name == '06-pattern-index.md':
         continue
