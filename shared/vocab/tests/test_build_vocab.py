@@ -5174,6 +5174,8 @@ class BuildVocabTest(unittest.TestCase):
                 self.assertTrue((build_vocab.VOCAB_DIR / "all.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "reference" / "verbs.md").exists())
                 self.assertTrue((build_vocab.VOCAB_DIR / "review" / "kanji-reading-confusions.md").exists())
+                self.assertTrue((build_vocab.VOCAB_DIR / "word-families" / "index.md").exists())
+                self.assertTrue((build_vocab.VOCAB_DIR / "word-families" / "05-low-confidence-review.md").exists())
                 self.assertIn("拿回来", manual_review.read_text(encoding="utf-8"))
                 audit_messages = "\n".join(
                     message for messages in build_vocab.audit_generated_markdown_files().values() for message in messages
@@ -5213,6 +5215,104 @@ class BuildVocabTest(unittest.TestCase):
             finally:
                 build_vocab.VOCAB_DIR = original_vocab_dir
                 build_vocab.ROOT = original_root
+
+    def test_morpheme_ids_are_unique_and_overrides_match_vocab(self):
+        morpheme_rows = build_vocab.read_csv(build_vocab.MORPHEMES)
+        morpheme_ids = [row["morpheme_id"] for row in morpheme_rows]
+        self.assertEqual(len(morpheme_ids), len(set(morpheme_ids)))
+
+        vocabulary = build_vocab.read_csv(build_vocab.DATA_DIR / build_vocab.VOCAB_DATA_FILENAME)
+        vocabulary_keys = {build_vocab.zh_key(row["expression"], row["reading"]) for row in vocabulary}
+        morpheme_id_set = set(morpheme_ids)
+        for row in build_vocab.load_word_morpheme_overrides():
+            self.assertIn(build_vocab.zh_key(row["expression"], row["reading"]), vocabulary_keys)
+            self.assertIn(row["morpheme_id"], morpheme_id_set)
+
+    def test_word_family_records_cover_all_kanji_words_with_status(self):
+        rows_by_level = {
+            "N3": [
+                {"expression": "確認", "reading": "かくにん", "meaning": "confirmation", "tags": "", "guid": "confirm"},
+                {"expression": "猫", "reading": "ねこ", "meaning": "cat", "tags": "", "guid": "cat"},
+                {"expression": "テーブル", "reading": "テーブル", "meaning": "table", "tags": "", "guid": "table"},
+            ]
+        }
+        entries = build_entries(rows_by_level)
+        records = build_vocab.build_word_morpheme_records(entries)
+        covered = {build_vocab.entry_vocab_key(record["entry"]) for record in records}
+
+        for entry in entries:
+            if build_vocab.unique_kanji_chars(build_vocab.first_expression(entry["expression"])):
+                self.assertIn(build_vocab.entry_vocab_key(entry), covered)
+
+    def test_word_family_pages_include_prefix_and_core_kanji_examples(self):
+        rows_by_level = {
+            "N4": [
+                {"expression": "不安", "reading": "ふあん", "meaning": "anxiety", "tags": "", "guid": "anxiety"},
+                {"expression": "不便", "reading": "ふべん", "meaning": "inconvenience", "tags": "", "guid": "inconvenient"},
+            ],
+            "N3": [
+                {"expression": "不満", "reading": "ふまん", "meaning": "dissatisfaction", "tags": "", "guid": "dissatisfaction"},
+                {"expression": "不足", "reading": "ふそく", "meaning": "shortage", "tags": "", "guid": "shortage"},
+                {"expression": "確認", "reading": "かくにん", "meaning": "confirmation", "tags": "", "guid": "confirmation"},
+                {"expression": "確実", "reading": "かくじつ", "meaning": "certainty", "tags": "", "guid": "certain"},
+                {"expression": "正確", "reading": "せいかく", "meaning": "accurate", "tags": "", "guid": "accurate"},
+            ],
+        }
+        entries = build_entries(rows_by_level)
+        records = build_vocab.build_word_morpheme_records(entries)
+        prefix_page = build_vocab.render_word_family_page(
+            "接头接尾词元",
+            "test",
+            build_vocab.select_word_family_groups(records, "prefix_suffix"),
+        )
+        core_page = build_vocab.render_word_family_page(
+            "核心汉字语素",
+            "test",
+            build_vocab.select_word_family_groups(records, "core_kanji"),
+        )
+
+        for expression in ["不安", "不満", "不足"]:
+            self.assertIn(expression, prefix_page)
+        for expression in ["確認", "確実", "正確"]:
+            self.assertIn(expression, core_page)
+        self.assertIn("## 不：", prefix_page)
+        self.assertIn("## 確：", core_page)
+
+    def test_core_word_family_page_does_not_expand_single_member_sections(self):
+        rows_by_level = {
+            "N3": [
+                {"expression": "確認", "reading": "かくにん", "meaning": "confirmation", "tags": "", "guid": "confirmation"},
+                {"expression": "確実", "reading": "かくじつ", "meaning": "certainty", "tags": "", "guid": "certain"},
+                {"expression": "正確", "reading": "せいかく", "meaning": "accurate", "tags": "", "guid": "accurate"},
+            ]
+        }
+        entries = build_entries(rows_by_level)
+        records = build_vocab.build_word_morpheme_records(entries)
+        core_page = build_vocab.render_word_family_page(
+            "核心汉字语素",
+            "test",
+            build_vocab.select_word_family_groups(records, "core_kanji"),
+        )
+
+        self.assertIn("## 確：", core_page)
+        self.assertNotIn("## 認：", core_page)
+
+    def test_low_confidence_page_collects_missing_core_meaning_candidates(self):
+        rows_by_level = {
+            "N3": [
+                {"expression": "猫", "reading": "ねこ", "meaning": "cat", "tags": "", "guid": "cat"},
+            ]
+        }
+        entries = build_entries(rows_by_level)
+        records = build_vocab.build_word_morpheme_records(entries)
+        low_page = build_vocab.render_word_family_page(
+            "低置信词元候选",
+            "test",
+            build_vocab.select_word_family_groups(records, "low_confidence"),
+        )
+
+        self.assertIn("猫", low_page)
+        self.assertIn("待补中文核心义", low_page)
 
 
 if __name__ == "__main__":

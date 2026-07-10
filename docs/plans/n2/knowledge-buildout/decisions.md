@@ -79,3 +79,11 @@
 原因：N2 有 `電流`、`確率`、`顕微鏡`、`測定` 这类科学、数学、技术词。把它们硬塞进 `物品工具`、`自然物质` 或 `抽象状态` 都会损坏复习分类。
 
 后果：`taxonomy.csv`、`SEMANTIC_GROUP_ORDER` 和 N2 full cluster map 必须同时认识 `科学技术`。
+
+## 2026-07-10：全量词元索引必须生成，不手写
+
+决定：新增 `shared/vocab/generated/word-families/**`，由 `shared/vocab/data/morphemes.csv`、`word-morpheme-overrides.csv` 和正式词库生成。
+
+原因：词元索引要覆盖 5333 词。手写 Markdown 会迅速漂移，也无法证明低置信候选和未覆盖词是否存在。
+
+后果：N2 知识页只链接词元索引；正式词元讲解、低置信候选和 KANJIDIC2 事实层必须通过生成和审计同步。

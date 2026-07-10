@@ -32,6 +32,9 @@ SOURCE_VOTES = DATA_DIR / "source-votes.csv"
 TAXONOMY = DATA_DIR / "taxonomy.csv"
 VERB_TRANSITIVITY = DATA_DIR / "verb-transitivity.csv"
 N2_QUALITY_REVIEW = DATA_DIR / "n2-quality-review.csv"
+MORPHEMES = DATA_DIR / "morphemes.csv"
+WORD_MORPHEME_OVERRIDES = DATA_DIR / "word-morpheme-overrides.csv"
+KANJIDIC_USED_KANJI = DATA_DIR / "external" / "edrdg" / "kanjidic2-used-kanji.csv"
 SOURCE_COMMIT = "1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0"
 SOURCE_BASE = f"https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/{SOURCE_COMMIT}/src"
 SOURCE_NAME = "open-anki-jlpt-decks"
@@ -92,6 +95,34 @@ N2_QUALITY_REVIEW_FIELDS = [
     "meaning_status",
     "classification_status",
     "review_note",
+]
+MORPHEME_FIELDS = [
+    "morpheme_id",
+    "morpheme",
+    "kind",
+    "core_meaning_zh",
+    "exam_signal",
+    "priority",
+    "source_refs",
+    "confidence",
+    "note",
+]
+WORD_MORPHEME_OVERRIDE_FIELDS = [
+    "expression",
+    "reading",
+    "morpheme_id",
+    "role",
+    "formation_note",
+    "confidence",
+    "review_status",
+    "note",
+]
+KANJIDIC_USED_KANJI_FIELDS = [
+    "kanji",
+    "meaning_en",
+    "on_readings",
+    "kun_readings",
+    "source_refs",
 ]
 
 
@@ -1270,7 +1301,17 @@ OLD_VOCAB_FILES = [
 GENERATED_VOCAB_FILES = [
     "review/kanji-reading-confusions.md",
 ]
-GENERATED_VOCAB_DIRS = ["n5", "n4", "n3", "study", "by-pos", "reference"]
+GENERATED_VOCAB_DIRS = ["n5", "n4", "n3", "study", "by-pos", "reference", "word-families"]
+MORPHEME_CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2, "review": 3, "exclude": 4, "": 5}
+MAIN_WORD_FAMILY_CONFIDENCES = {"high", "medium"}
+LOW_WORD_FAMILY_CONFIDENCES = {"low", "review"}
+WORD_FAMILY_PAGE_TARGETS = {
+    "prefix_suffix": "01-prefix-suffix.md",
+    "core_kanji": "02-core-kanji-morphemes.md",
+    "action_change": "03-action-change-roots.md",
+    "expanded_kanji": "04-expanded-kanji-morphemes.md",
+    "low_confidence": "05-low-confidence-review.md",
+}
 I_E_KANA = set("いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ")
 GODAN_RU_EXCEPTIONS = {
     "帰る",
@@ -5489,6 +5530,44 @@ def load_source_votes(path: Path = SOURCE_VOTES) -> List[dict]:
 
 
 @lru_cache(maxsize=4)
+def load_morphemes(path: Path = MORPHEMES) -> Dict[str, dict]:
+    if not path.exists():
+        return {}
+    records = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            cleaned = {key: clean_text(value) for key, value in row.items()}
+            morpheme_id = cleaned.get("morpheme_id", "")
+            if morpheme_id:
+                records[morpheme_id] = cleaned
+    return records
+
+
+def load_word_morpheme_overrides(path: Path = WORD_MORPHEME_OVERRIDES) -> List[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as handle:
+        return [
+            {key: clean_text(value) for key, value in row.items()}
+            for row in csv.DictReader(handle)
+        ]
+
+
+@lru_cache(maxsize=4)
+def load_kanjidic_used_kanji(path: Path = KANJIDIC_USED_KANJI) -> Dict[str, dict]:
+    if not path.exists():
+        return {}
+    records = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            cleaned = {key: clean_text(value) for key, value in row.items()}
+            kanji = cleaned.get("kanji", "")
+            if kanji:
+                records[kanji] = cleaned
+    return records
+
+
+@lru_cache(maxsize=4)
 def load_taxonomy(path: Path = TAXONOMY) -> Dict[tuple[str, str], dict]:
     if not path.exists():
         return {}
@@ -7977,6 +8056,381 @@ def display_type(entry: Mapping[str, str]) -> str:
     return clean_text(entry.get("inflection_type", "")) or "-"
 
 
+def confidence_rank(value: str) -> int:
+    return MORPHEME_CONFIDENCE_ORDER.get(clean_text(value), MORPHEME_CONFIDENCE_ORDER[""])
+
+
+def morpheme_priority(row: Mapping[str, str]) -> int:
+    try:
+        return int(row.get("priority", "") or "99")
+    except ValueError:
+        return 99
+
+
+def unique_kanji_chars(value: str) -> List[str]:
+    return list(dict.fromkeys(kanji_chars(value)))
+
+
+def dynamic_kanji_morpheme(kanji: str) -> dict:
+    fact = load_kanjidic_used_kanji().get(kanji, {})
+    return {
+        "morpheme_id": f"kanji:{kanji}",
+        "morpheme": kanji,
+        "kind": "kanji_morpheme",
+        "core_meaning_zh": "",
+        "exam_signal": "KANJIDIC2 已提供汉字事实；中文学习义待人工确认。",
+        "priority": "99",
+        "source_refs": fact.get("source_refs", "KANJIDIC2"),
+        "confidence": "low",
+        "note": fact.get("meaning_en", ""),
+    }
+
+
+def morpheme_applies_to_surface(morpheme: Mapping[str, str], surface: str) -> bool:
+    token = morpheme.get("morpheme", "")
+    kind = morpheme.get("kind", "")
+    if not token or not surface:
+        return False
+    if kind == "prefix_like":
+        return surface.startswith(token)
+    if kind == "suffix_like":
+        return surface.endswith(token) or surface.startswith(f"～{token}") or surface.startswith(f"〜{token}")
+    if kind in {"kanji_morpheme", "action_root"}:
+        return token in unique_kanji_chars(surface)
+    return False
+
+
+def auto_morpheme_role(morpheme: Mapping[str, str]) -> str:
+    kind = morpheme.get("kind", "")
+    if kind == "prefix_like":
+        return "prefix"
+    if kind == "suffix_like":
+        return "suffix"
+    if kind == "action_root":
+        return "action"
+    return "core"
+
+
+def auto_formation_note(morpheme: Mapping[str, str]) -> str:
+    meaning = morpheme.get("core_meaning_zh", "")
+    if meaning:
+        return f"先按「{meaning}」判断语义方向"
+    return "自动抽取候选；中文核心义待人工确认"
+
+
+def entry_vocab_key(entry: Mapping[str, str]) -> str:
+    return zh_key(entry.get("expression", ""), entry.get("reading", ""))
+
+
+def build_word_morpheme_records(entries: List[dict]) -> List[dict]:
+    morphemes = load_morphemes()
+    records: Dict[tuple[str, str], dict] = {}
+    entries_by_key = {entry_vocab_key(entry): entry for entry in entries}
+
+    for entry in entries:
+        surface = first_expression(entry.get("expression", ""))
+        if not surface:
+            continue
+        entry_key = entry_vocab_key(entry)
+        surface_kanji = unique_kanji_chars(surface)
+        for morpheme_id, morpheme in morphemes.items():
+            if not morpheme_applies_to_surface(morpheme, surface):
+                continue
+            confidence = morpheme.get("confidence", "medium") or "medium"
+            records[(entry_key, morpheme_id)] = {
+                "entry": entry,
+                "morpheme": morpheme,
+                "morpheme_id": morpheme_id,
+                "role": auto_morpheme_role(morpheme),
+                "formation_note": auto_formation_note(morpheme),
+                "confidence": confidence,
+                "review_status": "auto",
+                "note": "",
+            }
+        for char in surface_kanji:
+            covered_ids = {f"kanji:{char}", f"action:{char}", f"prefix:{char}", f"suffix:{char}"}
+            if any((entry_key, morpheme_id) in records for morpheme_id in covered_ids):
+                continue
+            morpheme = dynamic_kanji_morpheme(char)
+            records[(entry_key, morpheme["morpheme_id"])] = {
+                "entry": entry,
+                "morpheme": morpheme,
+                "morpheme_id": morpheme["morpheme_id"],
+                "role": "review",
+                "formation_note": "低置信候选；先不要当正式词根背",
+                "confidence": "low",
+                "review_status": "review",
+                "note": morpheme.get("note", ""),
+            }
+
+    for override in load_word_morpheme_overrides():
+        entry_key = zh_key(override.get("expression", ""), override.get("reading", ""))
+        morpheme_id = override.get("morpheme_id", "")
+        if not entry_key.strip() or entry_key not in entries_by_key or not morpheme_id:
+            continue
+        review_status = override.get("review_status", "")
+        if review_status in {"exclude", "excluded"} or override.get("confidence") == "exclude":
+            records.pop((entry_key, morpheme_id), None)
+            continue
+        morpheme = morphemes.get(morpheme_id)
+        if not morpheme and morpheme_id.startswith("kanji:") and len(morpheme_id.split(":", 1)[1]) == 1:
+            morpheme = dynamic_kanji_morpheme(morpheme_id.split(":", 1)[1])
+        if not morpheme:
+            continue
+        records[(entry_key, morpheme_id)] = {
+            "entry": entries_by_key[entry_key],
+            "morpheme": morpheme,
+            "morpheme_id": morpheme_id,
+            "role": override.get("role", "") or auto_morpheme_role(morpheme),
+            "formation_note": override.get("formation_note", "") or auto_formation_note(morpheme),
+            "confidence": override.get("confidence", "") or morpheme.get("confidence", "medium") or "medium",
+            "review_status": review_status or "reviewed",
+            "note": override.get("note", ""),
+        }
+
+    return sorted(
+        records.values(),
+        key=lambda record: (
+            confidence_rank(record.get("confidence", "")),
+            morpheme_priority(record["morpheme"]),
+            record["morpheme"].get("morpheme", ""),
+            LEVEL_RANK[record["entry"]["level"]],
+            int(record["entry"].get("priority", "99") or "99"),
+            record["entry"]["expression"],
+        ),
+    )
+
+
+def group_word_morpheme_records(records: List[dict]) -> Dict[str, List[dict]]:
+    grouped: Dict[str, List[dict]] = {}
+    for record in records:
+        grouped.setdefault(record["morpheme_id"], []).append(record)
+    return grouped
+
+
+def is_main_word_family_record(record: Mapping[str, object]) -> bool:
+    morpheme = record["morpheme"]  # type: ignore[index]
+    return (
+        record.get("confidence") in MAIN_WORD_FAMILY_CONFIDENCES
+        and bool(morpheme.get("core_meaning_zh", ""))  # type: ignore[union-attr]
+    )
+
+
+def word_family_group_sort_key(item: tuple[str, List[dict]]) -> tuple:
+    morpheme = item[1][0]["morpheme"]
+    return (
+        confidence_rank(morpheme.get("confidence", "")),
+        morpheme_priority(morpheme),
+        -len(item[1]),
+        morpheme.get("morpheme", ""),
+    )
+
+
+def word_family_table(records: List[dict]) -> str:
+    lines = [
+        "| 词 | 读音 | 等级 | 意思 | 构词 | 记忆点 |",
+        "|---|---|---|---|---|---|",
+    ]
+    seen = set()
+    for record in sorted(
+        records,
+        key=lambda item: (
+            LEVEL_RANK[item["entry"]["level"]],
+            int(item["entry"].get("priority", "99") or "99"),
+            item["entry"]["expression"],
+            item["morpheme_id"],
+        ),
+    ):
+        entry = record["entry"]
+        key = (entry["expression"], entry["reading"], record["morpheme_id"])
+        if key in seen:
+            continue
+        seen.add(key)
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    entry["expression"],
+                    entry["reading"],
+                    entry["level"],
+                    display_zh(entry),
+                    record["morpheme"].get("morpheme", ""),
+                    record.get("formation_note", "") or "-",
+                ]
+            )
+            + " |"
+        )
+    return "\n".join(lines)
+
+
+def render_word_family_section(morpheme: Mapping[str, str], records: List[dict]) -> List[str]:
+    core_meaning = morpheme.get("core_meaning_zh", "") or "待补中文核心义"
+    lines = [
+        f"## {morpheme.get('morpheme', '')}：{core_meaning}",
+        "",
+        f"考试价值：{morpheme.get('exam_signal', '') or '先作为候选词元审查，不进入正式记忆。'}",
+        "",
+        f"覆盖 {len(records)} 个词。置信度：`{morpheme.get('confidence', '') or records[0].get('confidence', '')}`。来源：`{morpheme.get('source_refs', '') or '-'}`。",
+        "",
+        word_family_table(records),
+    ]
+    reviewed_notes = [
+        record.get("formation_note", "")
+        for record in records
+        if record.get("review_status") == "reviewed" and record.get("formation_note")
+    ]
+    if reviewed_notes:
+        lines.extend(["", "易错边界："])
+        for note in list(dict.fromkeys(reviewed_notes[:5])):
+            lines.append(f"- {note}")
+    return lines
+
+
+def select_word_family_groups(records: List[dict], page: str) -> List[tuple[str, List[dict]]]:
+    grouped = group_word_morpheme_records(records)
+    selected = []
+    for morpheme_id, group_records in grouped.items():
+        morpheme = group_records[0]["morpheme"]
+        kind = morpheme.get("kind", "")
+        main_records = [record for record in group_records if is_main_word_family_record(record)]
+        if page == "prefix_suffix":
+            if kind in {"prefix_like", "suffix_like"} and len(main_records) >= 2:
+                selected.append((morpheme_id, main_records))
+        elif page == "core_kanji":
+            if kind == "kanji_morpheme" and morpheme_priority(morpheme) <= 2 and len(main_records) >= 2:
+                selected.append((morpheme_id, main_records))
+        elif page == "action_change":
+            if kind == "action_root" and len(main_records) >= 2:
+                selected.append((morpheme_id, main_records))
+        elif page == "expanded_kanji":
+            if kind == "kanji_morpheme" and main_records and not (morpheme_priority(morpheme) <= 2 and len(main_records) >= 2):
+                selected.append((morpheme_id, main_records))
+        elif page == "low_confidence":
+            low_records = [
+                record
+                for record in group_records
+                if record.get("confidence") in LOW_WORD_FAMILY_CONFIDENCES
+                or not record["morpheme"].get("core_meaning_zh", "")
+            ]
+            if low_records:
+                selected.append((morpheme_id, low_records))
+    return sorted(selected, key=word_family_group_sort_key)
+
+
+def render_word_family_page(title: str, intro: str, groups: List[tuple[str, List[dict]]]) -> str:
+    lines = [
+        f"# {title}",
+        "",
+        intro,
+        "",
+        f"本页收录 {len(groups)} 个词元组。只展示中文学习义；英文 KANJIDIC2 义只保留在数据层作事实参考。",
+        "",
+        "## 目录",
+        "",
+        "| 词元 | 数量 | 置信度 |",
+        "|---|---:|---|",
+    ]
+    for _morpheme_id, records in groups:
+        morpheme = records[0]["morpheme"]
+        lines.append(f"| {morpheme.get('morpheme', '')} | {len(records)} | {morpheme.get('confidence', records[0].get('confidence', ''))} |")
+    for _morpheme_id, records in groups:
+        lines.extend(["", *render_word_family_section(records[0]["morpheme"], records)])
+    return "\n".join(lines) + "\n"
+
+
+def render_word_family_index(entries: List[dict], records: List[dict]) -> str:
+    grouped = group_word_morpheme_records(records)
+    main_groups = [
+        item
+        for item in grouped.items()
+        if any(is_main_word_family_record(record) for record in item[1])
+    ]
+    low_records = [
+        record
+        for record in records
+        if record.get("confidence") in LOW_WORD_FAMILY_CONFIDENCES
+        or not record["morpheme"].get("core_meaning_zh", "")
+    ]
+    kanji_entries = [entry for entry in entries if unique_kanji_chars(first_expression(entry.get("expression", "")))]
+    lines = [
+        "# 全量词元索引",
+        "",
+        "这不是汉字字典。它把全量词库按可复习的词元重新索引：正式页只讲高/中置信词元，低置信候选集中进入待审页。",
+        "",
+        "## 覆盖",
+        "",
+        f"- 全量词库：{len(entries)} 词。",
+        f"- 含汉字词：{len(kanji_entries)} 词。",
+        f"- 词元候选关系：{len(records)} 条。",
+        f"- 正式词元组：{len(main_groups)} 组。",
+        f"- 低置信或待补中文核心义关系：{len(low_records)} 条。",
+        "",
+        "## 页面",
+        "",
+        "| 页面 | 用途 |",
+        "|---|---|",
+        "| [接头接尾](01-prefix-suffix.md) | `不・無・未・化・性・的` 等高收益结构。 |",
+        "| [核心汉字语素](02-core-kanji-morphemes.md) | N2 阅读抽象词和书面词里的核心汉字语素。 |",
+        "| [动作变化核心](03-action-change-roots.md) | `出・入・込・返・切・直` 等复合动词方向。 |",
+        "| [扩展汉字语素](04-expanded-kanji-morphemes.md) | 已有中文核心义但暂不作为核心讲解的词元。 |",
+        "| [低置信待审](05-low-confidence-review.md) | 自动抽取或缺中文核心义的候选，不直接背。 |",
+        "",
+        "## 使用规则",
+        "",
+        "- 先看正式页，建立语义方向。",
+        "- 查不到的词去低置信页确认是否只是候选。",
+        "- 不用词元硬拼词义；正式词义仍以 `meaning_zh` 和人工校对为准。",
+        "- 发现错拆法，改 `shared/vocab/data/word-morpheme-overrides.csv`，不要手改生成页。",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def write_word_family_pages(entries: List[dict]) -> None:
+    records = build_word_morpheme_records(entries)
+    family_dir = VOCAB_DIR / "word-families"
+    write_text(family_dir / "index.md", render_word_family_index(entries, records))
+    write_text(
+        family_dir / WORD_FAMILY_PAGE_TARGETS["prefix_suffix"],
+        render_word_family_page(
+            "接头接尾词元",
+            "接头接尾负责快速判断否定、范围、抽象化、人物主体和书面语气。",
+            select_word_family_groups(records, "prefix_suffix"),
+        ),
+    )
+    write_text(
+        family_dir / WORD_FAMILY_PAGE_TARGETS["core_kanji"],
+        render_word_family_page(
+            "核心汉字语素",
+            "这些词元优先服务 N2 阅读中的抽象词、制度词、判断词和书面复合词。",
+            select_word_family_groups(records, "core_kanji"),
+        ),
+    )
+    write_text(
+        family_dir / WORD_FAMILY_PAGE_TARGETS["action_change"],
+        render_word_family_page(
+            "动作变化核心",
+            "这些词元负责复合动词里的方向、结果和动作图像。",
+            select_word_family_groups(records, "action_change"),
+        ),
+    )
+    write_text(
+        family_dir / WORD_FAMILY_PAGE_TARGETS["expanded_kanji"],
+        render_word_family_page(
+            "扩展汉字语素",
+            "这里收录已有中文核心义但暂不作为核心讲解的词元。",
+            select_word_family_groups(records, "expanded_kanji"),
+        ),
+    )
+    write_text(
+        family_dir / WORD_FAMILY_PAGE_TARGETS["low_confidence"],
+        render_word_family_page(
+            "低置信词元候选",
+            "这里是自动抽取和缺中文核心义的候选。它提供覆盖状态，不提供正式记忆结论。",
+            select_word_family_groups(records, "low_confidence"),
+        ),
+    )
+
+
 HIGH_SIGNAL_FAMILY_KANJI = (
     "人",
     "名",
@@ -9141,6 +9595,7 @@ AUDIT_CATEGORIES = (
     "classification",
     "transitivity",
     "lexical_family",
+    "word_family",
     "markdown_structure",
     "known_issue",
     "source_evidence",
@@ -9717,6 +10172,68 @@ def audit_lexical_families(entries: List[dict], issues: Dict[str, List[str]]) ->
                     issues["lexical_family"].append(f"{domain} / {group} breaks family block {family}")
 
 
+def audit_word_morpheme_data(entries: List[dict], issues: Dict[str, List[str]]) -> None:
+    morpheme_rows = read_csv(MORPHEMES) if MORPHEMES.exists() else []
+    morphemes = load_morphemes()
+    seen_ids: Counter[str] = Counter()
+    for index, row in enumerate(morpheme_rows, 2):
+        missing = [field for field in MORPHEME_FIELDS if field not in row]
+        if missing:
+            issues["word_family"].append(f"morphemes.csv row {index} missing columns: {', '.join(missing)}")
+            continue
+        morpheme_id = clean_text(row.get("morpheme_id", ""))
+        seen_ids[morpheme_id] += 1
+        if not morpheme_id:
+            issues["word_family"].append(f"morphemes.csv row {index} missing morpheme_id")
+        if row.get("kind") not in {"kanji_morpheme", "prefix_like", "suffix_like", "action_root"}:
+            issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid kind: {row.get('kind', '')}")
+        if row.get("confidence") not in MORPHEME_CONFIDENCE_ORDER or row.get("confidence") in {"", "exclude"}:
+            issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid confidence: {row.get('confidence', '')}")
+        if not str(row.get("priority", "")).isdigit():
+            issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid priority: {row.get('priority', '')}")
+    for morpheme_id, count in seen_ids.items():
+        if morpheme_id and count > 1:
+            issues["word_family"].append(f"duplicate morpheme_id: {morpheme_id}")
+
+    entry_keys = {entry_vocab_key(entry): entry for entry in entries}
+    for index, row in enumerate(load_word_morpheme_overrides(), 2):
+        missing = [field for field in WORD_MORPHEME_OVERRIDE_FIELDS if field not in row]
+        if missing:
+            issues["word_family"].append(f"word-morpheme-overrides.csv row {index} missing columns: {', '.join(missing)}")
+            continue
+        entry_key = zh_key(row.get("expression", ""), row.get("reading", ""))
+        morpheme_id = row.get("morpheme_id", "")
+        if entry_key not in entry_keys:
+            issues["word_family"].append(f"{row.get('expression', '')}/{row.get('reading', '')} override does not match vocabulary")
+        if morpheme_id not in morphemes:
+            issues["word_family"].append(f"{row.get('expression', '')}/{row.get('reading', '')} uses unknown morpheme_id: {morpheme_id}")
+        if row.get("confidence") not in MORPHEME_CONFIDENCE_ORDER or row.get("confidence") == "":
+            issues["word_family"].append(f"{row.get('expression', '')}/{row.get('reading', '')} has invalid word-family confidence")
+
+    records = build_word_morpheme_records(entries)
+    records_by_entry: Dict[str, List[dict]] = {}
+    for record in records:
+        records_by_entry.setdefault(entry_vocab_key(record["entry"]), []).append(record)
+    for entry in entries:
+        surface = first_expression(entry.get("expression", ""))
+        if unique_kanji_chars(surface) and not records_by_entry.get(entry_vocab_key(entry)):
+            issues["word_family"].append(f"{entry_id(entry)} has kanji but no word-family coverage status")
+
+    grouped = group_word_morpheme_records(records)
+    if "prefix:不" not in grouped:
+        issues["word_family"].append("prefix:不 has no generated word-family records")
+    if "kanji:確" not in grouped:
+        issues["word_family"].append("kanji:確 has no generated word-family records")
+    low_records = [
+        record
+        for record in records
+        if record.get("confidence") in LOW_WORD_FAMILY_CONFIDENCES
+        or not record["morpheme"].get("core_meaning_zh", "")
+    ]
+    if not low_records:
+        issues["word_family"].append("low-confidence word-family review has no records")
+
+
 def audit_entry_structure(entry: Mapping[str, str], issues: Dict[str, List[str]]) -> None:
     domain = entry.get("study_domain", "")
     group = entry.get("semantic_group", "")
@@ -9853,11 +10370,21 @@ def audit_generated_markdown_files() -> Dict[str, List[str]]:
         VOCAB_DIR / "kanji.md",
         DATA_DIR / "README.md",
     ]
-    for dirname in ("study", "reference"):
+    for dirname in ("study", "reference", "word-families"):
         directory = VOCAB_DIR / dirname
         if directory.exists():
             paths.extend(directory.glob("*.md"))
     paths.append(VOCAB_DIR / "review" / "kanji-reading-confusions.md")
+    for required in [
+        VOCAB_DIR / "word-families" / "index.md",
+        VOCAB_DIR / "word-families" / WORD_FAMILY_PAGE_TARGETS["prefix_suffix"],
+        VOCAB_DIR / "word-families" / WORD_FAMILY_PAGE_TARGETS["core_kanji"],
+        VOCAB_DIR / "word-families" / WORD_FAMILY_PAGE_TARGETS["action_change"],
+        VOCAB_DIR / "word-families" / WORD_FAMILY_PAGE_TARGETS["expanded_kanji"],
+        VOCAB_DIR / "word-families" / WORD_FAMILY_PAGE_TARGETS["low_confidence"],
+    ]:
+        if not required.exists():
+            issues["word_family"].append(f"missing generated word-family page: {required}")
     for path in paths:
         if not path.exists():
             continue
@@ -9909,6 +10436,7 @@ def audit_study_entries(
     entries: List[dict],
     require_known_issue_matches: bool = False,
     require_n2_quality_review: bool = False,
+    require_word_morpheme_data: bool = False,
 ) -> Dict[str, List[str]]:
     issues = new_audit_issues()
     for entry in entries:
@@ -9919,6 +10447,8 @@ def audit_study_entries(
     audit_source_votes(entries, issues, require_matches=require_known_issue_matches)
     audit_verb_transitivity(entries, issues, require_source_matches=require_known_issue_matches)
     audit_lexical_families(entries, issues)
+    if require_word_morpheme_data:
+        audit_word_morpheme_data(entries, issues)
     audit_taxonomy_group_sizes(entries, issues)
     if require_n2_quality_review:
         audit_n2_quality_review(entries, issues)
@@ -10072,6 +10602,7 @@ def render_vocab_index(entries: List[dict]) -> str:
             "| [动词](reference/verbs.md) | 五段、一段、する、来る等活用类型。 |",
             "| [形容词和副词](reference/adjectives-adverbs.md) | い形容词、な形容词、副词。 |",
             "| [名词和表达](reference/nouns-expressions.md) | 名词、表达和其他词类。 |",
+            "| [全量词元索引](word-families/index.md) | 按词元横向复习接头接尾、汉字语素和动作变化核心。 |",
             "",
             "## 专项复盘",
             "",
@@ -10346,6 +10877,7 @@ def write_study_pages(entries: List[dict]) -> None:
     kanji_body = page_header("易混汉字和读音专项", "按同音、近形、多读音和自他动词线索做专项复盘。", confusions)
     kanji_body += "\n" + table_rows(confusions, include_pos_type=False) + page_tail(confusions)
     write_text(VOCAB_DIR / "review" / "kanji-reading-confusions.md", kanji_body)
+    write_word_family_pages(entries)
 
 
 def build_confusion_entries(entries: List[dict]) -> List[dict]:
@@ -10388,6 +10920,9 @@ def write_data_readme(entries: List[dict]) -> None:
         "- `known-issues.csv`：已知错误和防回归期望。",
         "- `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。",
         "- `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。",
+        "- `morphemes.csv`：词元学习层字段；只放可讲解的中文核心义和考试识别信号。",
+        "- `word-morpheme-overrides.csv`：词和词元关系的人工覆盖、排除和置信度修正。",
+        "- `external/edrdg/kanjidic2-used-kanji.csv`：本地词库实际用到的 KANJIDIC2 汉字事实子集。",
         "- `verb-transitivity.csv`：动作动词的自他标记和当前词库内自他动词对。",
         "- `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。",
         f"- `{VOCAB_DATA_FILENAME}`：合并、去重、分类、可信状态展开后的本地词库。",
@@ -10396,6 +10931,7 @@ def write_data_readme(entries: List[dict]) -> None:
         "- `../generated/all.md`：合并后的全量 Markdown 总表。",
         "- `../generated/reference/`：按词性和活用类型分组的查表页。",
         "- `../generated/review/`：专项复盘页。",
+        "- `../generated/word-families/`：按词元生成的全量横向复习索引。",
         "- Markdown 学习页只展示中文释义；英文源释义只留在 CSV 内部用于校对。",
         "- `python3 shared/vocab/scripts/build_vocab.py --check` 会运行全局质量审计：释义污染、误分类、词族排序和 study 小节结构都会失败。",
         "",
@@ -10440,6 +10976,9 @@ def write_data_readme(entries: List[dict]) -> None:
             "| `review_status` | 质量层字段；`raw`、`machine`、`suspect`、`reviewed`。 |",
             "| `issue_tags` | 质量层字段；来自 `known-issues.csv` 或 `review-status.csv` 的错误标签。 |",
             "| `needs_review` | 兼容字段；由 `review_status` 派生，`reviewed` 为 `no`，其他为 `yes`。 |",
+            "| `morpheme_id` | 词元层稳定 ID；前缀、后缀、汉字语素和动作核心分开命名。 |",
+            "| `core_meaning_zh` | 词元中文核心义；只写人工可讲解的学习义，不用机器翻译补。 |",
+            "| `formation_note` | 词和词元的构词说明；覆盖自动抽取时写入 `word-morpheme-overrides.csv`。 |",
             "",
             "## 来源等级",
             "",
@@ -10464,6 +11003,9 @@ def write_data_readme(entries: List[dict]) -> None:
             "- `meaning_zh` 只回答“这个词是什么意思”。",
             "- `mnemonic_zh` 只回答“怎么用荒唐但有效的方式记住它”。",
             "- `confusion_note` 记录易混词、搭配、接续和自他动词边界。",
+            "- `morphemes.csv` 只回答“这个词元在学习上怎么帮助判断”，不替代词义。",
+            "- KANJIDIC2 子集只作为汉字事实来源；中文词元解释必须人工写入 `morphemes.csv`。",
+            "- KanjiVG 可用于后续部件/字形记忆；本轮不导入，避免把词元索引做成部首字典。",
             "- 新人工释义写入 `manual-meanings.csv`，不要再把 `zh-overrides.csv` 当人工主表。",
             "- N2 全量质量审查写入 `n2-quality-review.csv`；只有 `meaning_status=reviewed` 且 `classification_status=reviewed` 的 N2 行才会被标记为 `n2_vocab_quality:reviewed`。",
         ]
@@ -10482,6 +11024,7 @@ def write_index(entries: List[dict]) -> None:
         ("动词", "reference/verbs.md", "五段、一段、する、来る等活用类型。"),
         ("形容词和副词", "reference/adjectives-adverbs.md", "い形容词、な形容词、副词。"),
         ("名词和表达", "reference/nouns-expressions.md", "名词、表达和其他非活用词。"),
+        ("全量词元索引", "word-families/index.md", "按词元横向复习接头接尾、汉字语素和动作变化核心。"),
         ("易混汉字和读音专项", "review/kanji-reading-confusions.md", "集中处理同音、多读音和近形词。"),
     ]
     lines = [
@@ -10568,6 +11111,7 @@ def check(entries: List[dict]) -> int:
         entries,
         require_known_issue_matches=True,
         require_n2_quality_review=True,
+        require_word_morpheme_data=True,
     )
     merge_audit_issues(audit_issues, audit_generated_markdown_files())
     if any(audit_issues.values()):

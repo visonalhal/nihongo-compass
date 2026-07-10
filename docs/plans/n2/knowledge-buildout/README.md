@@ -30,6 +30,7 @@
 | 07 | [学习循环](07-study-loop.md) | 把知识页、错题、模拟、疲劳问题接成复习闭环 | MVP Validated |
 | 08 | [全量语法和词汇完成](08-full-grammar-vocab-completion.md) | 补齐 191 条语法和 1809 个 N2 词的全量学习入口 | Release Ready |
 | 09 | [词汇释义与归类正确性门禁](09-vocab-meaning-classification-quality-gate.md) | 让 1809 个 N2 词在正式数据层完成释义和分类审查 | Implementation Done |
+| 10 | [全量词元索引](10-word-family-morpheme-index.md) | 为 N2/N3/N4/N5 全量词库建立可复现词元索引 | Implementation Done |
 
 默认一次只执行一个 milestone。每个 milestone 完成时必须更新该文档的 `Result`，并把证据写入 [evidence.md](evidence.md)。
 
@@ -85,4 +86,5 @@
 - 已完成 [07-study-loop.md](07-study-loop.md)，产出错题、模拟、疲劳和数据回流闭环。
 - 已完成 [08-full-grammar-vocab-completion.md](08-full-grammar-vocab-completion.md)，产出 191 条语法和 1809 个 N2 词的全量学习入口。
 - 已完成 [09-vocab-meaning-classification-quality-gate.md](09-vocab-meaning-classification-quality-gate.md)，把 N2 1809 个词的释义和分类审查推进到正式数据层。
-- 长计划 01-09 已完成；后续进入真实复习迭代，不再用“继续生成页面”代替做题反馈。
+- 已完成 [10-word-family-morpheme-index.md](10-word-family-morpheme-index.md)，为全量词库建立词元横向复习索引。
+- 长计划 01-10 已完成；后续进入真实复习迭代，不再用“继续生成页面”代替做题反馈。

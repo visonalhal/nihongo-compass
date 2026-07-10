@@ -26,6 +26,7 @@
 | [动词](reference/verbs.md) | 五段、一段、する、来る等活用类型。 |
 | [形容词和副词](reference/adjectives-adverbs.md) | い形容词、な形容词、副词。 |
 | [名词和表达](reference/nouns-expressions.md) | 名词、表达和其他非活用词。 |
+| [全量词元索引](word-families/index.md) | 按词元横向复习接头接尾、汉字语素和动作变化核心。 |
 | [易混汉字和读音专项](review/kanji-reading-confusions.md) | 集中处理同音、多读音和近形词。 |
 
 ## 3. 主题分布

@@ -19,6 +19,7 @@ Study 页是学习路径，不是词典导出。发现一个错词时，应该�
 | [动词](reference/verbs.md) | 五段、一段、する、来る等活用类型。 |
 | [形容词和副词](reference/adjectives-adverbs.md) | い形容词、な形容词、副词。 |
 | [名词和表达](reference/nouns-expressions.md) | 名词、表达和其他词类。 |
+| [全量词元索引](word-families/index.md) | 按词元横向复习接头接尾、汉字语素和动作变化核心。 |
 
 ## 专项复盘
 
