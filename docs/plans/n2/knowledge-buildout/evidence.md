@@ -94,6 +94,7 @@ git diff --check
 
 结果：通过。
 
+
 ### 跳过验证
 
 未运行 `python3 shared/vocab/scripts/build_vocab.py --check`，因为本轮只落计划文档，没有修改 `shared/vocab/data/**`、`shared/vocab/scripts/build_vocab.py` 或 `shared/vocab/generated/**`。
@@ -1312,3 +1313,172 @@ PY
 ```
 
 结果：通过。未发现 Markdown 断链。
+
+### 10 N2 Word-Family Learning Projection
+
+> 该投影已由 milestone 11 替代。以下数字保留为旧实现基线，不代表当前学习目录。
+
+Result：Implementation Done。
+
+变更：
+
+- 新增 `n2/knowledge/moji-goi/word-families/**`，与 `n2-full/**` 同级。
+- 正式学习页只展示高/中置信且有中文核心义的词元关系；每组先列 N2 目标词，再列全部 N3/N4/N5 正式锚点。
+- 1809 个 N2 词全部进入覆盖状态页，区分 `可学习`、`待词元审查` 和 `不适用`。
+- 删除临时单页 `08-morpheme-memory.md`，学习动作并入词元家族索引。
+- `build_n2_learning_completion.py --check` 会比较完整渲染结果，拦截缺页、旧页和手工漂移。
+
+当前基线：
+
+| 指标 | 数量 |
+|---|---:|
+| N2 正式词 | 1809 |
+| 可学习 | 346 |
+| 待词元审查 | 1168 |
+| 不适用 | 295 |
+| 含 N2 目标词的正式词元组 | 95 |
+| N3/N4/N5 正式锚点关系 | 576 |
+
+命令：
+
+```bash
+python3 -m unittest discover shared/tools/tests
+```
+
+结果：通过。
+
+```text
+Ran 9 tests in 0.849s
+OK
+```
+
+命令：
+
+```bash
+python3 shared/tools/scripts/build_n2_learning_completion.py --check
+```
+
+结果：通过，输出 `n2 learning completion check passed`。
+
+命令：
+
+```bash
+python3 -m unittest discover shared/vocab/tests
+```
+
+结果：通过。
+
+```text
+Ran 113 tests in 475.299s
+OK
+```
+
+命令：
+
+```bash
+python3 shared/vocab/scripts/build_vocab.py --check
+```
+
+结果：通过，正式合并词库为 5333 词，其中 N2 为 1809 词。
+
+命令：Markdown 相对链接检查。
+
+结果：通过，未发现断链。
+
+命令：
+
+```bash
+git diff --check -- . ':(exclude).obsidian/**'
+```
+
+结果：通过。
+
+### 11 N2 Word-Formation Learning Routes
+
+Result：Implementation Done。
+
+变更：
+
+- 用 `n2/knowledge/moji-goi/word-formation/**` 替代旧 N2 `word-families/**` 投影，生成 8 个学习/索引页。
+- 1809 个 N2 词各有且只有一条主路径；没有 `unclassified` 或“不适用”。
+- 自动字符命中降为候选，正式关系必须逐词 `reviewed`。
+- 旧基线 399 条 N2 自动关系全部完成 include/exclude 裁定；新增 4 类接辞产生的 5 条候选也完成裁定。
+- 172 个无汉字平假名词完成人工主路径审核；121 个片假名词进入外来语路线。
+- 新增空白 `n2/progress/vocab-recall.csv`，约束 3、7、30 日主动回忆记录。
+
+当前路由分布：
+
+| 主路径 | 数量 |
+|---|---:|
+| 接辞格式 | 164 |
+| 已审核词元 | 238 |
+| 和语家族 | 7 |
+| 固定表达 | 57 |
+| 拟声拟态 | 27 |
+| 外来语 | 121 |
+| 汉字复合整词 | 767 |
+| 和语整词 | 427 |
+| 符号 | 1 |
+
+关系审计：
+
+| 指标 | 数量 |
+|---|---:|
+| N2 正式词元关系 | 297 |
+| 至少有一条正式关系的 N2 词 | 264 |
+| 含 N2 目标词的正式词元组 | 88 |
+| 实际展示的 N3/N4/N5 逐词审核锚点 | 70 |
+
+命令：
+
+```bash
+python3 -m unittest discover shared/tools/tests
+```
+
+结果：通过。
+
+```text
+Ran 11 tests in 1.479s
+OK
+```
+
+命令：
+
+```bash
+python3 shared/tools/scripts/build_n2_learning_completion.py --check
+```
+
+结果：通过，输出 `n2 learning completion check passed`。
+
+命令：
+
+```bash
+python3 -m unittest discover shared/vocab/tests
+```
+
+结果：通过。
+
+```text
+Ran 114 tests in 477.620s
+OK
+```
+
+命令：
+
+```bash
+python3 shared/vocab/scripts/build_vocab.py --check
+```
+
+结果：通过，正式合并词库为 5333 词，其中 N2 为 1809 词。
+
+命令：全仓 Markdown 相对链接检查。
+
+结果：通过，未发现断链。
+
+命令：
+
+```bash
+git diff --check -- . ':(exclude).obsidian/**'
+```
+
+结果：通过。

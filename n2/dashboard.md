@@ -5,7 +5,7 @@
 | 项目 | 状态 | 证据 | 下一步 |
 |---|---|---|---|
 | N3 归档 | 已完成 | N3 文件已迁入归档目录，断链检查通过 | 后续只查阅，不继续扩写 N3 |
-| 文字词汇 | N2 全量入口已建 | N2 1809 词已进入 `n2/knowledge/moji-goi/n2-full/`，词表生成检查通过 | 下一步用真实错题补高频搭配和近义辨析 |
+| 文字词汇 | 全量入口和构词路由已建 | N2 1809 词已进入 `n2-full/`，并在 `word-formation/` 各有一条主学习路径 | 用 `n2/progress/vocab-recall.csv` 积累 3/7/30 日真实回忆记录 |
 | 语法 | N2 全量入口已建 | Hanabira N2 grammar 191 条已进入 `n2/knowledge/grammar/full/`，core 精读页 119 条 | 下一步用错题决定哪些 reference 升级为精读 |
 | 敬语 | 首批内容已建 | 已有主体内外关系、服务模板两页 | 下一步补听力场景专项 |
 | 阅读执行 | 入口已建 | 已创建 `n2/exam/reading.md` | 下一步加入限时训练记录 |
@@ -29,6 +29,7 @@
 | 阅读时间不足 | 高 | 长文读完但题没做完 | `n2/exam/reading.md` |
 | 听力疲劳 | 高 | 后半段反应慢、身体不适 | `n2/exam/listening.md` |
 | 抽象词不足 | 中 | 读解定位慢 | `n2/knowledge/moji-goi/index.md` |
+| 构词路径未经实测 | 中 | 某路径没有 20 次 30 日记录，或正确率低于 70% | `n2/knowledge/moji-goi/word-formation/index.md`、`n2/progress/vocab-recall.csv` |
 | 敬语方向混 | 中 | 主体、内外关系判断错 | `n2/knowledge/keigo/index.md` |
 
 ## 4. 更新规则

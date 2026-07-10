@@ -24,8 +24,85 @@ GRAMMAR_NORMALIZED = ROOT / "shared/community/data/grammar/normalized.csv"
 GRAMMAR_CURATION = ROOT / "shared/community/data/grammar/curation.csv"
 GRAMMAR_CACHE = ROOT / "shared/community/data/grammar/learning-zh-cache.csv"
 VOCAB_DATA = ROOT / "shared/vocab/data/jlpt-n2-n3-n4-n5.csv"
+FORMATION_FAMILIES_DATA = ROOT / "shared/vocab/data/formation-families.csv"
+WORD_FORMATION_OVERRIDES_DATA = ROOT / "shared/vocab/data/word-formation-overrides.csv"
+VOCAB_RECALL_DATA = ROOT / "n2/progress/vocab-recall.csv"
 GRAMMAR_FULL_DIR = ROOT / "n2/knowledge/grammar/full"
 VOCAB_FULL_DIR = ROOT / "n2/knowledge/moji-goi/n2-full"
+WORD_FORMATION_DIR = ROOT / "n2/knowledge/moji-goi/word-formation"
+OLD_WORD_FAMILY_DIR = ROOT / "n2/knowledge/moji-goi/word-families"
+
+FORMATION_ROUTES = (
+    "affix_pattern",
+    "verified_morpheme",
+    "wago_family",
+    "fixed_expression",
+    "mimetic",
+    "loanword",
+    "kanji_compound",
+    "wago_whole",
+    "symbol",
+)
+FORMATION_FAMILY_FIELDS = [
+    "family_id",
+    "route",
+    "title",
+    "core_pattern_zh",
+    "exam_signal",
+    "learning_action",
+    "priority",
+    "confidence",
+    "note",
+]
+WORD_FORMATION_OVERRIDE_FIELDS = [
+    "expression",
+    "reading",
+    "primary_route",
+    "family_id",
+    "learning_note",
+    "confidence",
+    "review_status",
+    "note",
+]
+VOCAB_RECALL_FIELDS = [
+    "date",
+    "expression",
+    "reading",
+    "primary_route",
+    "test_type",
+    "interval_days",
+    "result",
+    "error_type",
+    "note",
+]
+RECALL_TEST_TYPES = {"meaning_recall", "reading_recall", "context_choice", "family_inference"}
+RECALL_INTERVALS = {"3", "7", "30"}
+RECALL_RESULTS = {"correct", "partial", "wrong"}
+RECALL_ERROR_TYPES = {"none", "meaning", "reading", "formation", "collocation", "register"}
+NEW_AFFIX_MORPHEME_IDS = {"suffix:感", "suffix:がち", "suffix:ぽい", "suffix:だらけ"}
+
+ROUTE_LABELS = {
+    "affix_pattern": "接辞格式",
+    "verified_morpheme": "已审核词元",
+    "wago_family": "和语家族",
+    "fixed_expression": "固定表达",
+    "mimetic": "拟声拟态",
+    "loanword": "外来语",
+    "kanji_compound": "汉字复合整词",
+    "wago_whole": "和语整词",
+    "symbol": "符号",
+}
+ROUTE_PAGES = {
+    "affix_pattern": "01-affix-patterns.md",
+    "verified_morpheme": "02-kanji-morpheme-families.md",
+    "wago_family": "03-compound-verbs-wago.md",
+    "fixed_expression": "04-fixed-expressions.md",
+    "mimetic": "05-mimetics-reduplication.md",
+    "loanword": "06-loanwords.md",
+    "kanji_compound": "07-whole-word-routes.md",
+    "wago_whole": "07-whole-word-routes.md",
+    "symbol": "07-whole-word-routes.md",
+}
 
 GRAMMAR_GROUPS = {
     "discourse_connectors": ("01-discourse-connectors.md", "话题、连接和篇章衔接"),
@@ -690,6 +767,701 @@ def vocab_row(entry: dict) -> str:
     )
 
 
+def markdown_cell(value: object) -> str:
+    return str(value or "").replace("|", "／").replace("\n", " ").strip()
+
+
+def entry_priority(entry: dict) -> int:
+    try:
+        return int(entry.get("priority", "99") or "99")
+    except ValueError:
+        return 99
+
+
+def csv_header(path: Path) -> list[str]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle).fieldnames or [])
+
+
+def load_formation_families() -> dict[str, dict]:
+    return {row["family_id"]: row for row in read_csv(FORMATION_FAMILIES_DATA)}
+
+
+def load_word_formation_overrides() -> dict[str, dict]:
+    rows = read_csv(WORD_FORMATION_OVERRIDES_DATA)
+    return {vocab_core.zh_key(row["expression"], row["reading"]): row for row in rows}
+
+
+def vocab_recall_header() -> list[str]:
+    return csv_header(VOCAB_RECALL_DATA)
+
+
+def load_vocab_recall_rows() -> list[dict]:
+    return read_csv(VOCAB_RECALL_DATA)
+
+
+def audit_vocab_recall_rows(rows: list[dict]) -> list[str]:
+    issues = []
+    n2_keys = {
+        vocab_core.zh_key(row["expression"], row["reading"])
+        for row in read_csv(VOCAB_DATA)
+        if row["level"] == "N2"
+    }
+    for index, row in enumerate(rows, start=2):
+        key = vocab_core.zh_key(row.get("expression", ""), row.get("reading", ""))
+        if key not in n2_keys:
+            issues.append(f"vocab-recall.csv row {index}: word not in N2 vocabulary")
+        if row.get("primary_route") not in FORMATION_ROUTES:
+            issues.append(f"vocab-recall.csv row {index}: invalid primary_route")
+        if row.get("test_type") not in RECALL_TEST_TYPES:
+            issues.append(f"vocab-recall.csv row {index}: invalid test_type")
+        if row.get("interval_days") not in RECALL_INTERVALS:
+            issues.append(f"vocab-recall.csv row {index}: interval_days must be 3, 7, or 30")
+        if row.get("result") not in RECALL_RESULTS:
+            issues.append(f"vocab-recall.csv row {index}: invalid result")
+        if row.get("error_type") not in RECALL_ERROR_TYPES:
+            issues.append(f"vocab-recall.csv row {index}: invalid error_type")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row.get("date", "")):
+            issues.append(f"vocab-recall.csv row {index}: date must use YYYY-MM-DD")
+    return issues
+
+
+def requires_hiragana_route_review(entry: dict) -> bool:
+    surface = vocab_core.first_expression(entry.get("expression", ""))
+    return (
+        not bool(re.search(r"[一-龯々〆ヶ]", surface))
+        and not bool(re.search(r"[ァ-ヶー]", surface))
+        and bool(re.search(r"[ぁ-ゖ]", surface))
+    )
+
+
+def is_pure_kanji_surface(surface: str) -> bool:
+    compact = re.sub(r"[・/;；\s()（）=＝~〜～]", "", surface)
+    return bool(compact) and bool(re.fullmatch(r"[一-龯々〆ヶ]+", compact))
+
+
+def n2_morpheme_adjudication(entries: list[dict] | None = None) -> dict:
+    all_entries = list(entries) if entries is not None else read_csv(VOCAB_DATA)
+    morphemes = vocab_core.load_morphemes()
+    candidates = set()
+    for entry in all_entries:
+        if entry["level"] != "N2":
+            continue
+        surface = vocab_core.first_expression(entry["expression"])
+        for morpheme_id, morpheme in morphemes.items():
+            if vocab_core.morpheme_applies_to_surface(morpheme, surface):
+                candidates.add((entry["expression"], entry["reading"], morpheme_id))
+    adjudicated = {
+        (row["expression"], row["reading"], row["morpheme_id"])
+        for row in vocab_core.load_word_morpheme_overrides()
+    }
+    baseline = {pair for pair in candidates if pair[2] not in NEW_AFFIX_MORPHEME_IDS}
+    return {
+        "candidate_count": len(candidates),
+        "baseline_count": len(baseline),
+        "missing": sorted(candidates - adjudicated),
+    }
+
+
+def relation_sort_key(record: dict) -> tuple:
+    return (
+        vocab_core.morpheme_priority(record["morpheme"]),
+        record["morpheme"].get("morpheme", ""),
+        record["morpheme_id"],
+    )
+
+
+def anchor_sort_key(record: dict) -> tuple:
+    entry = record["entry"]
+    return (
+        vocab_core.LEVEL_RANK[entry["level"]],
+        entry_priority(entry),
+        entry["reading"],
+        entry["expression"],
+    )
+
+
+def word_formation_projection(entries: list[dict] | None = None) -> dict:
+    all_entries = list(entries) if entries is not None else read_csv(VOCAB_DATA)
+    families = load_formation_families()
+    overrides = load_word_formation_overrides()
+    records = vocab_core.build_word_morpheme_records(all_entries)
+    main_records = [record for record in records if vocab_core.is_main_word_family_record(record)]
+
+    main_by_entry: dict[str, list[dict]] = defaultdict(list)
+    candidate_by_entry: dict[str, list[dict]] = defaultdict(list)
+    main_by_morpheme: dict[str, list[dict]] = defaultdict(list)
+    for record in records:
+        entry_key = vocab_core.entry_vocab_key(record["entry"])
+        if vocab_core.is_main_word_family_record(record):
+            main_by_entry[entry_key].append(record)
+            main_by_morpheme[record["morpheme_id"]].append(record)
+        elif record.get("review_status") not in {"exclude", "excluded"} and record.get("confidence") != "exclude":
+            candidate_by_entry[entry_key].append(record)
+
+    morpheme_groups = []
+    for morpheme_id, group_records in main_by_morpheme.items():
+        n2_records = sorted(
+            (record for record in group_records if record["entry"]["level"] == "N2"),
+            key=lambda record: (
+                entry_priority(record["entry"]),
+                record["entry"]["reading"],
+                record["entry"]["expression"],
+            ),
+        )
+        if not n2_records:
+            continue
+        anchors = sorted(
+            (record for record in group_records if record["entry"]["level"] != "N2"),
+            key=anchor_sort_key,
+        )[:5]
+        morpheme_groups.append(
+            (
+                morpheme_id,
+                {
+                    "morpheme": group_records[0]["morpheme"],
+                    "n2_records": n2_records,
+                    "anchors": anchors,
+                },
+            )
+        )
+    morpheme_groups.sort(
+        key=lambda item: vocab_core.word_family_group_sort_key(
+            (item[0], item[1]["n2_records"] + item[1]["anchors"])
+        )
+    )
+
+    n2_entries = sorted(
+        (entry for entry in all_entries if entry["level"] == "N2"),
+        key=lambda entry: (entry["reading"], entry["expression"]),
+    )
+    route_rows = []
+    for entry in n2_entries:
+        entry_key = vocab_core.entry_vocab_key(entry)
+        override = overrides.get(entry_key)
+        formal_records = sorted(main_by_entry.get(entry_key, []), key=relation_sort_key)
+        candidate_records = candidate_by_entry.get(entry_key, [])
+        surface = vocab_core.first_expression(entry["expression"])
+
+        if override:
+            primary_route = override["primary_route"]
+            route_source = "manual"
+            route_confidence = override["confidence"]
+        elif surface == "×":
+            primary_route = "symbol"
+            route_source = "rule"
+            route_confidence = "high"
+        elif "～" in surface or "〜" in surface:
+            primary_route = "affix_pattern"
+            route_source = "rule"
+            route_confidence = "medium"
+        elif is_katakana_surface(surface):
+            primary_route = "loanword"
+            route_source = "rule"
+            route_confidence = "high"
+        elif formal_records:
+            primary_route = "verified_morpheme"
+            route_source = "reviewed_relation"
+            route_confidence = formal_records[0]["confidence"]
+        elif is_pure_kanji_surface(surface):
+            primary_route = "kanji_compound"
+            route_source = "fallback"
+            route_confidence = "medium"
+        else:
+            primary_route = "wago_whole"
+            route_source = "fallback"
+            route_confidence = "medium"
+
+        family_id = override.get("family_id", "") if override else ""
+        if not family_id and primary_route == "verified_morpheme" and formal_records:
+            family_id = formal_records[0]["morpheme_id"]
+        if not family_id and primary_route == "affix_pattern":
+            affix_record = next(
+                (
+                    record
+                    for record in formal_records
+                    if record["morpheme"].get("kind") in {"prefix_like", "suffix_like"}
+                ),
+                None,
+            )
+            family_id = affix_record["morpheme_id"] if affix_record else "affix:format"
+
+        auxiliary_routes = []
+        if formal_records and primary_route != "verified_morpheme":
+            auxiliary_routes.append("verified_morpheme")
+        if primary_route == "wago_family" or any(
+            record["morpheme"].get("kind") == "action_root" for record in formal_records
+        ):
+            auxiliary_routes.append("wago")
+        auxiliary_routes.append(f"主题：{entry.get('semantic_group', '')}")
+        auxiliary_routes.append("搭配")
+
+        learning_page = ROUTE_PAGES[primary_route]
+        if primary_route == "verified_morpheme" and any(
+            record["morpheme"].get("kind") == "action_root" for record in formal_records
+        ):
+            learning_page = "03-compound-verbs-wago.md"
+        relation_status = "reviewed" if formal_records else ("candidate" if candidate_records else "none")
+        route_rows.append(
+            {
+                "entry": entry,
+                "primary_route": primary_route,
+                "auxiliary_routes": list(dict.fromkeys(auxiliary_routes)),
+                "relation_status": relation_status,
+                "formal_records": formal_records,
+                "candidate_count": len(candidate_records),
+                "family_id": family_id,
+                "family": families.get(family_id, {}),
+                "route_confidence": route_confidence,
+                "route_source": route_source,
+                "learning_note": override.get("learning_note", "") if override else "",
+                "learning_page": learning_page,
+            }
+        )
+
+    route_counts = Counter(row["primary_route"] for row in route_rows)
+    return {
+        "entries": all_entries,
+        "families": families,
+        "overrides": overrides,
+        "records": records,
+        "main_records": main_records,
+        "morpheme_groups": morpheme_groups,
+        "route_rows": route_rows,
+        "route_counts": route_counts,
+    }
+
+
+def audit_word_formation_data(projection: dict | None = None) -> list[str]:
+    issues = []
+    if csv_header(FORMATION_FAMILIES_DATA) != FORMATION_FAMILY_FIELDS:
+        issues.append("formation-families.csv header mismatch")
+    if csv_header(WORD_FORMATION_OVERRIDES_DATA) != WORD_FORMATION_OVERRIDE_FIELDS:
+        issues.append("word-formation-overrides.csv header mismatch")
+    if vocab_recall_header() != VOCAB_RECALL_FIELDS:
+        issues.append("vocab-recall.csv header mismatch")
+
+    family_rows = read_csv(FORMATION_FAMILIES_DATA)
+    family_ids = [row["family_id"] for row in family_rows]
+    if len(family_ids) != len(set(family_ids)):
+        issues.append("formation-families.csv contains duplicate family_id")
+    for row in family_rows:
+        if row["route"] not in FORMATION_ROUTES:
+            issues.append(f"formation family {row['family_id']} has invalid route")
+        if row["confidence"] not in {"high", "medium"}:
+            issues.append(f"formation family {row['family_id']} has invalid confidence")
+        if not row["priority"].isdigit():
+            issues.append(f"formation family {row['family_id']} has invalid priority")
+
+    n2_keys = {
+        vocab_core.zh_key(row["expression"], row["reading"])
+        for row in read_csv(VOCAB_DATA)
+        if row["level"] == "N2"
+    }
+    override_rows = read_csv(WORD_FORMATION_OVERRIDES_DATA)
+    override_keys = [vocab_core.zh_key(row["expression"], row["reading"]) for row in override_rows]
+    if len(override_keys) != len(set(override_keys)):
+        issues.append("word-formation-overrides.csv contains duplicate word keys")
+    for row, key in zip(override_rows, override_keys):
+        if key not in n2_keys:
+            issues.append(f"word formation override not in N2 vocabulary: {row['expression']}")
+        if row["primary_route"] not in FORMATION_ROUTES:
+            issues.append(f"word formation override has invalid route: {row['expression']}")
+        if row["family_id"] and row["family_id"] not in family_ids:
+            issues.append(f"word formation override has unknown family: {row['family_id']}")
+        if row["family_id"] and row["family_id"] in family_ids:
+            family_route = next(
+                family["route"] for family in family_rows if family["family_id"] == row["family_id"]
+            )
+            if family_route != row["primary_route"]:
+                issues.append(
+                    f"word formation override route differs from family: {row['expression']}"
+                )
+        if row["confidence"] not in {"high", "medium"}:
+            issues.append(f"word formation override has invalid confidence: {row['expression']}")
+        if row["review_status"] != "reviewed":
+            issues.append(f"word formation override is not reviewed: {row['expression']}")
+
+    current = projection or word_formation_projection()
+    for row in current["route_rows"]:
+        if requires_hiragana_route_review(row["entry"]) and row["route_source"] != "manual":
+            issues.append(f"hiragana word missing manual route: {row['entry']['expression']}")
+    recall_rows = load_vocab_recall_rows()
+    issues.extend(audit_vocab_recall_rows(recall_rows))
+    expected_routes = {
+        vocab_core.entry_vocab_key(row["entry"]): row["primary_route"]
+        for row in current["route_rows"]
+    }
+    for index, row in enumerate(recall_rows, start=2):
+        key = vocab_core.zh_key(row.get("expression", ""), row.get("reading", ""))
+        if key in expected_routes and row.get("primary_route") != expected_routes[key]:
+            issues.append(f"vocab-recall.csv row {index}: primary_route is stale")
+    return issues
+
+
+def morpheme_record_table(records: list[dict], include_level: bool = False) -> list[str]:
+    headers = ["词", "读音"] + (["等级"] if include_level else []) + ["中文义", "构词记忆"]
+    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
+    for record in records:
+        entry = record["entry"]
+        values = [f"`{markdown_cell(entry['expression'])}`", f"`{markdown_cell(entry['reading'])}`"]
+        if include_level:
+            values.append(entry["level"])
+        values.extend(
+            [
+                markdown_cell(vocab_core.display_zh(entry)),
+                markdown_cell(record.get("formation_note", "")),
+            ]
+        )
+        lines.append("| " + " | ".join(values) + " |")
+    return lines
+
+
+def render_morpheme_page(title: str, intro: str, groups: list[tuple[str, dict]]) -> str:
+    lines = [
+        f"# {title}",
+        "",
+        intro,
+        "",
+        "本页只展示逐词 `reviewed` 的关系。自动字符命中只留在共享审计页。",
+        "",
+        "## 家族目录",
+        "",
+        "| 词元 | N2 目标词 | 低等级锚点 | 核心方向 |",
+        "|---|---:|---:|---|",
+    ]
+    for _morpheme_id, group in groups:
+        morpheme = group["morpheme"]
+        lines.append(
+            f"| {markdown_cell(morpheme['morpheme'])} | {len(group['n2_records'])} | "
+            f"{len(group['anchors'])} | {markdown_cell(morpheme['core_meaning_zh'])} |"
+        )
+    for _morpheme_id, group in groups:
+        morpheme = group["morpheme"]
+        lines.extend(
+            [
+                "",
+                f"## {morpheme['morpheme']}：{morpheme['core_meaning_zh']}",
+                "",
+                f"考试信号：{morpheme['exam_signal']}",
+                "",
+                "### N2 目标词",
+                "",
+                *morpheme_record_table(group["n2_records"]),
+                "",
+                "### 低等级记忆锚点",
+                "",
+            ]
+        )
+        if group["anchors"]:
+            lines.extend(morpheme_record_table(group["anchors"], include_level=True))
+        else:
+            lines.append("暂无逐词审核的 N3/N4/N5 锚点；不要用自动命中补齐。")
+    return "\n".join(lines) + "\n"
+
+
+def route_learning_note(row: dict) -> str:
+    if row["learning_note"]:
+        return row["learning_note"]
+    defaults = {
+        "affix_pattern": "保留完整格式，判断接续位置和语义功能",
+        "verified_morpheme": "词元方向猜义后核对完整词义",
+        "wago_family": "对照基本形、活用、自他和派生",
+        "fixed_expression": "场景到整句产出",
+        "mimetic": "声音或动作图像到语境选择",
+        "loanword": "声音到片假名拼写再到中文义",
+        "kanji_compound": "读音、完整义和一个高频搭配",
+        "wago_whole": "基本形、读音、完整义和一个高频搭配",
+        "symbol": "符号形式、读法和题目功能",
+    }
+    return defaults[row["primary_route"]]
+
+
+def route_word_table(rows: list[dict], include_route: bool = False) -> list[str]:
+    headers = ["词", "读音", "中文义"]
+    if include_route:
+        headers.append("主路径")
+    headers.extend(["家族", "学习动作"])
+    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
+    for row in rows:
+        entry = row["entry"]
+        values = [
+            f"`{markdown_cell(entry['expression'])}`",
+            f"`{markdown_cell(entry['reading'])}`",
+            markdown_cell(vocab_core.display_zh(entry)),
+        ]
+        if include_route:
+            values.append(ROUTE_LABELS[row["primary_route"]])
+        values.extend([markdown_cell(row["family_id"] or "-"), markdown_cell(route_learning_note(row))])
+        lines.append("| " + " | ".join(values) + " |")
+    return lines
+
+
+def render_family_route_page(title: str, intro: str, rows: list[dict], families: dict[str, dict]) -> str:
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        grouped[row["family_id"] or "未分家族"].append(row)
+    lines = [f"# {title}", "", intro]
+    for family_id, group_rows in sorted(
+        grouped.items(),
+        key=lambda item: (
+            int(families.get(item[0], {}).get("priority", "99") or "99"),
+            families.get(item[0], {}).get("title", item[0]),
+        ),
+    ):
+        family = families.get(family_id, {})
+        lines.extend(
+            [
+                "",
+                f"## {family.get('title', family_id)}",
+                "",
+                family.get("core_pattern_zh", "按完整词形学习，不临时编造拆解。"),
+                "",
+                f"考试信号：{family.get('exam_signal', '-')}",
+                "",
+                *route_word_table(group_rows),
+            ]
+        )
+    return "\n".join(lines) + "\n"
+
+
+def render_affix_page(projection: dict) -> str:
+    groups = [
+        item
+        for item in projection["morpheme_groups"]
+        if item[1]["morpheme"].get("kind") in {"prefix_like", "suffix_like"}
+    ]
+    route_rows = [row for row in projection["route_rows"] if row["primary_route"] == "affix_pattern"]
+    text = render_morpheme_page(
+        "N2 接辞与格式",
+        "先确认接续位置和语义功能。尚未审核的波浪线项目按完整格式学习，不当作词元结论。",
+        groups,
+    ).rstrip()
+    return text + "\n\n## 完整格式项目\n\n" + "\n".join(route_word_table(route_rows)) + "\n"
+
+
+def render_compound_wago_page(projection: dict) -> str:
+    groups = [
+        item
+        for item in projection["morpheme_groups"]
+        if item[1]["morpheme"].get("kind") == "action_root"
+    ]
+    wago_rows = [row for row in projection["route_rows"] if row["primary_route"] == "wago_family"]
+    text = render_morpheme_page(
+        "N2 复合动词与和语家族",
+        "动作词元训练方向和结果；和语家族训练基本形、词性、自他和派生对照。",
+        groups,
+    ).rstrip()
+    return text + "\n\n## 和语家族\n\n" + render_family_route_page(
+        "和语家族表",
+        "只收录人工确认的可复用对照。",
+        wago_rows,
+        projection["families"],
+    ).split("\n", 2)[2]
+
+
+def render_loanword_page(projection: dict) -> str:
+    rows = [row for row in projection["route_rows"] if row["primary_route"] == "loanword"]
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        grouped[row["entry"].get("semantic_group", "未分类")].append(row)
+    lines = [
+        "# N2 外来语",
+        "",
+        "按正式语义小类组织。固定动作是声音到片假名拼写，再到中文义和易混义。",
+    ]
+    for label, group_rows in sorted(grouped.items()):
+        lines.extend(["", f"## {label}", "", *route_word_table(group_rows)])
+    return "\n".join(lines) + "\n"
+
+
+def render_whole_word_page(projection: dict) -> str:
+    rows = [
+        row
+        for row in projection["route_rows"]
+        if row["primary_route"] in {"kanji_compound", "wago_whole", "symbol"}
+    ]
+    grouped: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for row in rows:
+        grouped[(row["primary_route"], row["entry"].get("semantic_group", "未分类"))].append(row)
+    lines = [
+        "# N2 整词路线",
+        "",
+        "这里不是失败桶。没有可靠家族时，最稳的学习单位就是读音、完整词义和一个高频搭配。",
+    ]
+    for (route, label), group_rows in sorted(grouped.items(), key=lambda item: (item[0][0], item[0][1])):
+        lines.extend(["", f"## {ROUTE_LABELS[route]}：{label}", "", *route_word_table(group_rows)])
+    return "\n".join(lines) + "\n"
+
+
+def render_route_index(projection: dict) -> str:
+    lines = [
+        "# N2 全量构词路线索引",
+        "",
+        "1809 个 N2 词各出现一次。主路径决定第一次学习动作；辅助路径只用于复习和迁移。",
+        "",
+        "| 词 | 读音 | 主路径 | 辅助路径 | 关系状态 | 家族 | 路由置信度 | 学习页面 |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for row in projection["route_rows"]:
+        entry = row["entry"]
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    f"`{markdown_cell(entry['expression'])}`",
+                    f"`{markdown_cell(entry['reading'])}`",
+                    f"`{row['primary_route']}`",
+                    "、".join(markdown_cell(value) for value in row["auxiliary_routes"]),
+                    f"`{row['relation_status']}`",
+                    f"`{markdown_cell(row['family_id'] or '-')}`",
+                    f"`{row['route_confidence']}`",
+                    f"[{ROUTE_LABELS[row['primary_route']]}]({row['learning_page']})",
+                ]
+            )
+            + " |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def render_word_formation_index(projection: dict) -> str:
+    lines = [
+        "# N2 全量构词与记忆路径",
+        "",
+        "本目录给 1809 个 N2 词各分配一条主学习路径。全覆盖不等于全拆词元；不可靠的拆法会退回整词和搭配。",
+        "",
+        "当前完成级别：`Implementation Done`。在真实 3/7/30 日回忆记录足够之前，不宣称路径效果已经验证。",
+        "",
+        "## 路径分布",
+        "",
+        "| 主路径 | 数量 | 核心动作 |",
+        "|---|---:|---|",
+    ]
+    actions = {
+        "affix_pattern": "接续位置、语义功能、完整格式",
+        "verified_morpheme": "词元方向、目标词回忆、同族猜义",
+        "wago_family": "基本形、活用、自他、派生对照",
+        "fixed_expression": "场景到整句产出",
+        "mimetic": "声音或动作图像到语境选择",
+        "loanword": "声音到片假名拼写再到中文义",
+        "kanji_compound": "读音、完整义、一个高频搭配",
+        "wago_whole": "基本形、完整义、一个高频搭配",
+        "symbol": "符号、读法和题目功能",
+    }
+    for route in FORMATION_ROUTES:
+        lines.append(f"| {ROUTE_LABELS[route]} | {projection['route_counts'][route]} | {actions[route]} |")
+    lines.extend(
+        [
+            "",
+            "## 学习顺序",
+            "",
+            "1. [接辞与格式](01-affix-patterns.md)",
+            "2. [汉字词元家族](02-kanji-morpheme-families.md)",
+            "3. [复合动词与和语家族](03-compound-verbs-wago.md)",
+            "4. [固定表达](04-fixed-expressions.md)",
+            "5. [拟声拟态与叠词](05-mimetics-reduplication.md)",
+            "6. [外来语](06-loanwords.md)",
+            "7. [整词路线](07-whole-word-routes.md)",
+            "8. [1809 词路线索引](08-route-index.md)",
+            "",
+            "## 复测协议",
+            "",
+            "- 初学时短暂集中观察同族词，测试时交错不同家族。",
+            "- 每条路径都做主动回忆，并在 3、7、30 日复测，记录到 `n2/progress/vocab-recall.csv`。",
+            "- 某路径至少有 20 次 30 日测试后才报告描述性回忆率。低于 70% 时回到整词加搭配路线并检查分类。",
+            "- 同一词连续两次在同一路径失败，直接回退整词加搭配，不继续硬套构词解释。",
+            "- 词元路线额外做 `family_inference`；方向正确率低于 70% 时重写家族核心义。",
+            "",
+            "## 关系边界",
+            "",
+            "- `reviewed` 才能进入正式词元页。`candidate` 只说明存在待审候选，不展示具体拆法作为结论。",
+            "- 共享 [全量词元索引](../../../../shared/vocab/generated/word-families/index.md) 继续承担全等级审计，本目录只承担 N2 学习投影。",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def word_formation_learning_outputs(projection: dict | None = None) -> dict[str, str]:
+    current = projection or word_formation_projection()
+    kanji_groups = [
+        item
+        for item in current["morpheme_groups"]
+        if item[1]["morpheme"].get("kind") == "kanji_morpheme"
+    ]
+    fixed_rows = [row for row in current["route_rows"] if row["primary_route"] == "fixed_expression"]
+    mimetic_rows = [row for row in current["route_rows"] if row["primary_route"] == "mimetic"]
+    return {
+        "index.md": render_word_formation_index(current),
+        "01-affix-patterns.md": render_affix_page(current),
+        "02-kanji-morpheme-families.md": render_morpheme_page(
+            "N2 汉字词元家族",
+            "只保留逐词确认能稳定贡献完整词义的汉字词元关系。",
+            kanji_groups,
+        ),
+        "03-compound-verbs-wago.md": render_compound_wago_page(current),
+        "04-fixed-expressions.md": render_family_route_page(
+            "N2 固定表达",
+            "按场景和角色整体产出，不逐字拆敬语和寒暄。",
+            fixed_rows,
+            current["families"],
+        ),
+        "05-mimetics-reduplication.md": render_family_route_page(
+            "N2 拟声拟态与叠词",
+            "按动作图像、声音、外观和语气组织，训练语境选择。",
+            mimetic_rows,
+            current["families"],
+        ),
+        "06-loanwords.md": render_loanword_page(current),
+        "07-whole-word-routes.md": render_whole_word_page(current),
+        "08-route-index.md": render_route_index(current),
+    }
+
+
+def build_word_formation_learning() -> None:
+    outputs = word_formation_learning_outputs()
+    if OLD_WORD_FAMILY_DIR.exists():
+        for path in OLD_WORD_FAMILY_DIR.glob("*.md"):
+            path.unlink()
+        if not any(OLD_WORD_FAMILY_DIR.iterdir()):
+            OLD_WORD_FAMILY_DIR.rmdir()
+    for path in WORD_FORMATION_DIR.glob("*.md"):
+        path.unlink()
+    for filename, content in outputs.items():
+        write_text(WORD_FORMATION_DIR / filename, content)
+
+
+def check_word_formation_learning() -> None:
+    projection = word_formation_projection()
+    issues = audit_word_formation_data(projection)
+    adjudication = n2_morpheme_adjudication(projection["entries"])
+    if adjudication["baseline_count"] != 399 or adjudication["missing"]:
+        issues.append(
+            f"N2 morpheme adjudication mismatch: baseline={adjudication['baseline_count']} "
+            f"missing={adjudication['missing'][:5]}"
+        )
+    route_keys = [
+        vocab_core.entry_vocab_key(row["entry"])
+        for row in projection["route_rows"]
+    ]
+    if len(route_keys) != 1809 or len(route_keys) != len(set(route_keys)):
+        issues.append("N2 route index must contain 1809 unique words")
+    if issues:
+        raise SystemExit("; ".join(issues[:20]))
+
+    outputs = word_formation_learning_outputs(projection)
+    actual_files = {path.name for path in WORD_FORMATION_DIR.glob("*.md")}
+    if actual_files != set(outputs):
+        raise SystemExit(
+            f"N2 word-formation pages differ: expected={sorted(outputs)}, actual={sorted(actual_files)}"
+        )
+    for filename, expected in outputs.items():
+        actual = (WORD_FORMATION_DIR / filename).read_text(encoding="utf-8")
+        if actual != expected.rstrip() + "\n":
+            raise SystemExit(f"stale N2 word-formation page: {filename}")
+    if OLD_WORD_FAMILY_DIR.exists():
+        raise SystemExit("obsolete word-families directory still exists")
+
+
 def build_vocab_full() -> None:
     rows = [row for row in read_csv(VOCAB_DATA) if row["level"] == "N2"]
     rows.sort(
@@ -833,6 +1605,7 @@ def check_completion() -> None:
     for marker in bad_markers:
         if marker in vocab_text:
             raise SystemExit(f"vocab full pages contain marker: {marker}")
+    check_word_formation_learning()
     print("n2 learning completion check passed")
 
 
@@ -846,6 +1619,7 @@ def main() -> int:
         return 0
     build_grammar(translate_online=args.translate_online)
     build_vocab_full()
+    build_word_formation_learning()
     check_completion()
     return 0
 

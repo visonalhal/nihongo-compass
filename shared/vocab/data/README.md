@@ -16,7 +16,9 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 - `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。
 - `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。
 - `morphemes.csv`：词元学习层字段；只放可讲解的中文核心义和考试识别信号。
-- `word-morpheme-overrides.csv`：词和词元关系的人工覆盖、排除和置信度修正。
+- `word-morpheme-overrides.csv`：逐词裁定词元关系；只有 `reviewed` 的高/中置信关系可进入正式学习页。
+- `formation-families.csv`：N2 构词学习家族的模式、考试信号和固定学习动作。
+- `word-formation-overrides.csv`：N2 逐词主路径覆盖；负责固定表达、拟声拟态、和语家族及例外。
 - `external/edrdg/kanjidic2-used-kanji.csv`：本地词库实际用到的 KANJIDIC2 汉字事实子集。
 - `verb-transitivity.csv`：动作动词的自他标记和当前词库内自他动词对。
 - `zh-overrides.csv`：旧版全量释义快照，保留兼容；新人工修正优先写入 `manual-meanings.csv`。
@@ -82,6 +84,8 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 | `morpheme_id` | 词元层稳定 ID；前缀、后缀、汉字语素和动作核心分开命名。 |
 | `core_meaning_zh` | 词元中文核心义；只写人工可讲解的学习义，不用机器翻译补。 |
 | `formation_note` | 词和词元的构词说明；覆盖自动抽取时写入 `word-morpheme-overrides.csv`。 |
+| `primary_route` | N2 词的唯一主学习路径；与词元关系状态分开。 |
+| `family_id` | 可选学习家族；固定表达、拟声拟态、和语和接辞使用。 |
 
 ## 来源等级
 
@@ -107,6 +111,8 @@ JLPT 官方不公布新版考试的词汇清单，本目录只作为备考词库
 - `mnemonic_zh` 只回答“怎么用荒唐但有效的方式记住它”。
 - `confusion_note` 记录易混词、搭配、接续和自他动词边界。
 - `morphemes.csv` 只回答“这个词元在学习上怎么帮助判断”，不替代词义。
+- 自动字符命中一律是 `candidate`；只有 `word-morpheme-overrides.csv` 的逐词 `reviewed` 关系才能进入正式词元页。
+- `word-formation-overrides.csv` 只决定主学习路径，不会把候选词元升级为正式关系。
 - KANJIDIC2 子集只作为汉字事实来源；中文词元解释必须人工写入 `morphemes.csv`。
 - KanjiVG 可用于后续部件/字形记忆；本轮不导入，避免把词元索引做成部首字典。
 - 新人工释义写入 `manual-meanings.csv`，不要再把 `zh-overrides.csv` 当人工主表。

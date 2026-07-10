@@ -10,7 +10,7 @@ N2 的知识体系只保留三条主线：文字词汇、语法、敬语。阅�
 
 | 主线 | 入口 | 解决的问题 |
 |---|---|---|
-| 文字・語彙 | [moji-goi](moji-goi/index.md) / [N2 全量词汇](moji-goi/n2-full/index.md) | 汉字读音、构词、抽象词、搭配、语域；N2 1809 词全量入口 |
+| 文字・語彙 | [moji-goi](moji-goi/index.md) / [构词记忆路径](moji-goi/word-formation/index.md) / [N2 全量词汇](moji-goi/n2-full/index.md) | 汉字读音、构词、和语、固定表达、外来语、搭配、语域；N2 1809 词全量入口 |
 | 文法 | [grammar](grammar/index.md) / [N2 全量语法](grammar/full/index.md) | 接续、语义边界、逻辑关系、语序、长句拆块；N2 191 条全量入口 |
 | 敬語・待遇表現 | [keigo](keigo/index.md) | 动作主体、内外关系、尊敬语、谦让语、服务场景 |
 | 学习循环 | [review-loop](review-loop.md) | 错题归因、知识回流、执行回流、数据回流、复测 |

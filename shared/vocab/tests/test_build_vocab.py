@@ -5244,6 +5244,23 @@ class BuildVocabTest(unittest.TestCase):
             if build_vocab.unique_kanji_chars(build_vocab.first_expression(entry["expression"])):
                 self.assertIn(build_vocab.entry_vocab_key(entry), covered)
 
+    def test_automatic_word_morpheme_matches_are_candidates_until_reviewed(self):
+        rows_by_level = {
+            "N3": [
+                {"expression": "確々", "reading": "かくかく", "meaning": "certain", "tags": "", "guid": "auto-only"},
+            ]
+        }
+        entries = build_entries(rows_by_level)
+        records = build_vocab.build_word_morpheme_records(entries)
+        auto_record = next(record for record in records if record["morpheme_id"] == "kanji:確")
+
+        self.assertEqual("auto", auto_record["review_status"])
+        self.assertEqual("review", auto_record["confidence"])
+        self.assertFalse(build_vocab.is_main_word_family_record(auto_record))
+
+        reviewed_record = dict(auto_record, review_status="reviewed", confidence="high")
+        self.assertTrue(build_vocab.is_main_word_family_record(reviewed_record))
+
     def test_word_family_pages_include_prefix_and_core_kanji_examples(self):
         rows_by_level = {
             "N4": [

@@ -3,6 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
+from shared.tools.scripts import build_n2_learning_completion as n2_builder
 from shared.tools.scripts.build_n2_learning_completion import VOCAB_CLUSTER_ORDER, vocab_cluster
 from shared.vocab.scripts.vocab import core as vocab_core
 
@@ -116,6 +117,167 @@ class N2LearningCompletionTest(unittest.TestCase):
 
         self.assertNotIn("其他抽象: 885", study_index)
         self.assertNotIn("其他抽象", study_index)
+
+    def test_n2_word_formation_projection_has_one_route_per_word(self):
+        projection = n2_builder.word_formation_projection()
+        route_rows = projection["route_rows"]
+        route_keys = {
+            (row["entry"]["expression"], row["entry"]["reading"])
+            for row in route_rows
+        }
+        n2_rows = [
+            row
+            for row in read_csv("shared/vocab/data/jlpt-n2-n3-n4-n5.csv")
+            if row["level"] == "N2"
+        ]
+        expected_keys = {(row["expression"], row["reading"]) for row in n2_rows}
+
+        self.assertEqual(1809, len(route_rows))
+        self.assertEqual(expected_keys, route_keys)
+        self.assertEqual(len(route_rows), len(route_keys))
+        self.assertFalse(
+            [row for row in route_rows if row["primary_route"] not in n2_builder.FORMATION_ROUTES]
+        )
+        self.assertFalse([row for row in route_rows if not row["learning_page"]])
+        self.assertEqual(121, projection["route_counts"]["loanword"])
+        self.assertEqual(1, projection["route_counts"]["symbol"])
+        self.assertTrue(
+            all(
+                n2_builder.is_pure_kanji_surface(
+                    vocab_core.first_expression(row["entry"]["expression"])
+                )
+                for row in route_rows
+                if row["primary_route"] == "kanji_compound"
+            )
+        )
+
+        by_expression = {row["entry"]["expression"]: row for row in route_rows}
+        expected_routes = {
+            "圧縮": "kanji_compound",
+            "見上げる": "verified_morpheme",
+            "～感": "affix_pattern",
+            "お元気で": "fixed_expression",
+            "うろうろ": "mimetic",
+            "アクセント": "loanword",
+            "あいまい": "wago_whole",
+            "×": "symbol",
+        }
+        for expression, route in expected_routes.items():
+            with self.subTest(expression=expression):
+                self.assertEqual(route, by_expression[expression]["primary_route"])
+        self.assertIn("wago", by_expression["見上げる"]["auxiliary_routes"])
+
+    def test_n2_morpheme_relations_are_reviewed_and_fully_adjudicated(self):
+        projection = n2_builder.word_formation_projection()
+        main_records = projection["main_records"]
+        self.assertTrue(main_records)
+        self.assertTrue(all(record["review_status"] == "reviewed" for record in main_records))
+        self.assertTrue(all(vocab_core.is_main_word_family_record(record) for record in main_records))
+
+        main_pairs = {
+            (record["entry"]["expression"], record["morpheme_id"])
+            for record in main_records
+        }
+        for pair in {
+            ("上品", "action:上"),
+            ("下品", "action:下"),
+            ("～振り", "action:振"),
+            ("御中", "suffix:中"),
+        }:
+            self.assertNotIn(pair, main_pairs)
+        for pair in {
+            ("見上げる", "action:上"),
+            ("売り切れる", "action:切"),
+            ("不満", "prefix:不"),
+        }:
+            self.assertIn(pair, main_pairs)
+
+        audit = n2_builder.n2_morpheme_adjudication()
+        self.assertEqual(399, audit["baseline_count"])
+        self.assertEqual([], audit["missing"])
+
+    def test_n2_word_formation_groups_use_reviewed_bounded_anchors(self):
+        projection = n2_builder.word_formation_projection()
+        for _morpheme_id, group in projection["morpheme_groups"]:
+            self.assertTrue(group["n2_records"])
+            self.assertLessEqual(len(group["anchors"]), 5)
+            self.assertTrue(
+                all(record["review_status"] == "reviewed" for record in group["anchors"])
+            )
+
+        hiragana_review_rows = [
+            row
+            for row in projection["route_rows"]
+            if n2_builder.requires_hiragana_route_review(row["entry"])
+        ]
+        self.assertEqual(172, len(hiragana_review_rows))
+        self.assertTrue(all(row["route_source"] == "manual" for row in hiragana_review_rows))
+
+    def test_n2_word_formation_pages_follow_generated_contract(self):
+        formation_dir = ROOT / "n2/knowledge/moji-goi/word-formation"
+        expected_files = {
+            "index.md",
+            "01-affix-patterns.md",
+            "02-kanji-morpheme-families.md",
+            "03-compound-verbs-wago.md",
+            "04-fixed-expressions.md",
+            "05-mimetics-reduplication.md",
+            "06-loanwords.md",
+            "07-whole-word-routes.md",
+            "08-route-index.md",
+        }
+        self.assertEqual(expected_files, {path.name for path in formation_dir.glob("*.md")})
+        self.assertFalse((ROOT / "n2/knowledge/moji-goi/word-families").exists())
+
+        formal_text = "\n".join(
+            (formation_dir / filename).read_text(encoding="utf-8")
+            for filename in [
+                "01-affix-patterns.md",
+                "02-kanji-morpheme-families.md",
+                "03-compound-verbs-wago.md",
+            ]
+        )
+        self.assertNotIn("待补中文核心义", formal_text)
+        self.assertNotIn("自动抽取候选", formal_text)
+
+        route_index = (formation_dir / "08-route-index.md").read_text(encoding="utf-8")
+        n2_rows = [
+            row
+            for row in read_csv("shared/vocab/data/jlpt-n2-n3-n4-n5.csv")
+            if row["level"] == "N2"
+        ]
+        for row in n2_rows:
+            marker = f"| `{row['expression']}` | `{row['reading']}` |"
+            self.assertEqual(1, route_index.count(marker), marker)
+        self.assertNotIn("unclassified", route_index)
+        self.assertNotIn("不适用", route_index)
+
+        knowledge_index = (ROOT / "n2/knowledge/README.md").read_text(encoding="utf-8")
+        moji_goi_index = (ROOT / "n2/knowledge/moji-goi/index.md").read_text(encoding="utf-8")
+        formation = (ROOT / "n2/knowledge/moji-goi/02-word-formation.md").read_text(encoding="utf-8")
+        self.assertIn("moji-goi/word-formation/index.md", knowledge_index)
+        self.assertIn("word-formation/index.md", moji_goi_index)
+        self.assertIn("word-formation/index.md", formation)
+
+    def test_vocab_recall_log_schema_and_values(self):
+        rows = n2_builder.load_vocab_recall_rows()
+        self.assertEqual(n2_builder.VOCAB_RECALL_FIELDS, n2_builder.vocab_recall_header())
+        self.assertEqual([], n2_builder.audit_vocab_recall_rows(rows))
+
+        invalid = [{
+            "date": "2026-07-10",
+            "expression": "圧縮",
+            "reading": "あっしゅく",
+            "primary_route": "kanji_compound",
+            "test_type": "meaning_recall",
+            "interval_days": "5",
+            "result": "maybe",
+            "error_type": "none",
+            "note": "",
+        }]
+        issues = n2_builder.audit_vocab_recall_rows(invalid)
+        self.assertTrue(any("interval_days" in issue for issue in issues))
+        self.assertTrue(any("invalid result" in issue for issue in issues))
 
 
 if __name__ == "__main__":
