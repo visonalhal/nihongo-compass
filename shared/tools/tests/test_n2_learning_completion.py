@@ -196,13 +196,30 @@ class N2LearningCompletionTest(unittest.TestCase):
         self.assertEqual(399, audit["baseline_count"])
         self.assertEqual([], audit["missing"])
 
-    def test_n2_word_formation_groups_use_reviewed_bounded_anchors(self):
+    def test_n2_word_formation_groups_merge_all_reviewed_relations(self):
         projection = n2_builder.word_formation_projection()
-        for _morpheme_id, group in projection["morpheme_groups"]:
-            self.assertTrue(group["n2_records"])
-            self.assertLessEqual(len(group["anchors"]), 5)
+        main_by_morpheme = {}
+        for record in projection["main_records"]:
+            main_by_morpheme.setdefault(record["morpheme_id"], []).append(record)
+
+        for morpheme_id, group in projection["morpheme_groups"]:
+            self.assertTrue(any(record["entry"]["level"] == "N2" for record in group["records"]))
             self.assertTrue(
-                all(record["review_status"] == "reviewed" for record in group["anchors"])
+                all(record["review_status"] == "reviewed" for record in group["records"])
+            )
+            self.assertEqual(
+                {
+                    (record["entry"]["expression"], record["entry"]["reading"], record["morpheme_id"])
+                    for record in main_by_morpheme[morpheme_id]
+                },
+                {
+                    (record["entry"]["expression"], record["entry"]["reading"], record["morpheme_id"])
+                    for record in group["records"]
+                },
+            )
+            self.assertTrue(
+                group["morpheme"].get("readings")
+                or group["morpheme"].get("reading_rule_zh")
             )
 
         hiragana_review_rows = [
@@ -239,6 +256,35 @@ class N2LearningCompletionTest(unittest.TestCase):
         )
         self.assertNotIn("待补中文核心义", formal_text)
         self.assertNotIn("自动抽取候选", formal_text)
+        self.assertNotIn("## 家族目录", formal_text)
+        self.assertNotIn("### N2 目标词", formal_text)
+        self.assertNotIn("### 低等级记忆锚点", formal_text)
+        self.assertNotIn("| 词 | 读音 | 等级 |", formal_text)
+        self.assertNotIn("暂无逐词审核", formal_text)
+
+        kanji_text = (formation_dir / "02-kanji-morpheme-families.md").read_text(encoding="utf-8")
+        action_text = (formation_dir / "03-compound-verbs-wago.md").read_text(encoding="utf-8")
+        affix_text = (formation_dir / "01-affix-patterns.md").read_text(encoding="utf-8")
+        self.assertIn("## 確\n\n**读音**：`カク`<br>\n**方向**：确定；确实；可靠", kanji_text)
+        self.assertIn("## 不\n\n**读音**：`フ`／`ブ`<br>", affix_text)
+        self.assertIn("## 上\n\n**读音**：`あがる`／`あげる`／`のぼる`<br>", action_text)
+        self.assertIn("**读音提示**：完成和提高多用", action_text)
+
+        def section(text: str, heading: str) -> str:
+            start = text.index(f"## {heading}\n")
+            end = text.find("\n## ", start + len(heading) + 4)
+            return text[start:] if end < 0 else text[start:end]
+
+        self.assertIn("`確認`", section(kanji_text, "確"))
+        self.assertIn("`確率`", section(kanji_text, "確"))
+        self.assertIn("`不満`", section(affix_text, "不"))
+        self.assertIn("`不運`", section(affix_text, "不"))
+        self.assertIn("`上げる`", section(action_text, "上"))
+        self.assertIn("`見上げる`", section(action_text, "上"))
+
+        for filename in expected_files - {"index.md"}:
+            first_line = (formation_dir / filename).read_text(encoding="utf-8").splitlines()[0]
+            self.assertFalse(first_line.startswith("# N2 "), filename)
 
         route_index = (formation_dir / "08-route-index.md").read_text(encoding="utf-8")
         n2_rows = [

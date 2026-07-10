@@ -32,6 +32,7 @@
 | 09 | [词汇释义与归类正确性门禁](09-vocab-meaning-classification-quality-gate.md) | 让 1809 个 N2 词在正式数据层完成释义和分类审查 | Implementation Done |
 | 10 | [全量词元索引](10-word-family-morpheme-index.md) | 建立全等级词元关系审计 | Implementation Done |
 | 11 | [N2 全量构词与科学记忆路径](11-word-formation-learning-routes.md) | 为 1809 词分配唯一主学习路径并修正词元审核门禁 | Implementation Done |
+| 12 | [词元读音与学习视图降噪](12-morpheme-reading-learning-view.md) | 合并等级分区，补全词元家族实际读音 | Implementation Done |
 
 默认一次只执行一个 milestone。每个 milestone 完成时必须更新该文档的 `Result`，并把证据写入 [evidence.md](evidence.md)。
 
@@ -89,4 +90,5 @@
 - 已完成 [09-vocab-meaning-classification-quality-gate.md](09-vocab-meaning-classification-quality-gate.md)，把 N2 1809 个词的释义和分类审查推进到正式数据层。
 - 已完成 [10-word-family-morpheme-index.md](10-word-family-morpheme-index.md)，建立全等级词元审计。
 - 已完成 [11-word-formation-learning-routes.md](11-word-formation-learning-routes.md)，为 1809 个 N2 词建立唯一主路径、逐词关系门禁和 3/7/30 日记录入口。
-- 长计划 01-11 已完成实现；后续进入真实复习验证，不再用“继续生成页面”代替回忆数据。
+- 已完成 [12-morpheme-reading-learning-view.md](12-morpheme-reading-learning-view.md)，把 88 个正式词元组改成读音、方向和对应词优先的无等级分区学习视图。
+- 长计划 01-12 已完成实现；后续进入真实复习验证，不再用“继续生成页面”代替回忆数据。

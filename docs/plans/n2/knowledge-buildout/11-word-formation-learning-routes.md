@@ -24,7 +24,7 @@
 - 旧基线 399 条 N2 自动关系全部在覆盖表中明确 `reviewed` 或 `excluded`。
 - `上品→action:上`、`下品→action:下`、`～振り→action:振`、`御中→suffix:中` 已排除。
 - `見上げる→action:上`、`売り切れる→action:切`、`不満→prefix:不` 已保留。
-- 低等级锚点只使用逐词审核关系，每组最多 5 个。
+- 正式词元关系全部要求逐词审核；学习页的等级分区和锚点上限已由 milestone 12 取消。
 
 ## Generated Directory
 

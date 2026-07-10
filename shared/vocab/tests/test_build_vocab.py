@@ -5218,6 +5218,7 @@ class BuildVocabTest(unittest.TestCase):
 
     def test_morpheme_ids_are_unique_and_overrides_match_vocab(self):
         morpheme_rows = build_vocab.read_csv(build_vocab.MORPHEMES)
+        self.assertEqual(build_vocab.MORPHEME_FIELDS, list(morpheme_rows[0]))
         morpheme_ids = [row["morpheme_id"] for row in morpheme_rows]
         self.assertEqual(len(morpheme_ids), len(set(morpheme_ids)))
 
@@ -5227,6 +5228,22 @@ class BuildVocabTest(unittest.TestCase):
         for row in build_vocab.load_word_morpheme_overrides():
             self.assertIn(build_vocab.zh_key(row["expression"], row["reading"]), vocabulary_keys)
             self.assertIn(row["morpheme_id"], morpheme_id_set)
+
+    def test_morpheme_reading_metadata_is_manual_and_learning_scoped(self):
+        morphemes = {row["morpheme_id"]: row for row in build_vocab.read_csv(build_vocab.MORPHEMES)}
+
+        self.assertEqual("カク", morphemes["kanji:確"]["readings"])
+        self.assertEqual("フ|ブ", morphemes["prefix:不"]["readings"])
+        self.assertEqual("あがる|あげる|のぼる", morphemes["action:上"]["readings"])
+        self.assertIn("完成和提高多用", morphemes["action:上"]["reading_rule_zh"])
+
+        for morpheme_id, row in morphemes.items():
+            readings = row.get("readings", "")
+            if not readings:
+                continue
+            forms = readings.split("|")
+            self.assertTrue(all(forms), morpheme_id)
+            self.assertEqual(len(forms), len(set(forms)), morpheme_id)
 
     def test_word_family_records_cover_all_kanji_words_with_status(self):
         rows_by_level = {
@@ -5292,8 +5309,10 @@ class BuildVocabTest(unittest.TestCase):
             self.assertIn(expression, prefix_page)
         for expression in ["確認", "確実", "正確"]:
             self.assertIn(expression, core_page)
-        self.assertIn("## 不：", prefix_page)
-        self.assertIn("## 確：", core_page)
+        self.assertIn("## 不\n", prefix_page)
+        self.assertIn("## 確\n", core_page)
+        self.assertIn("**读音**：`フ`／`ブ`", prefix_page)
+        self.assertIn("**读音**：`カク`", core_page)
 
     def test_core_word_family_page_does_not_expand_single_member_sections(self):
         rows_by_level = {
@@ -5311,7 +5330,7 @@ class BuildVocabTest(unittest.TestCase):
             build_vocab.select_word_family_groups(records, "core_kanji"),
         )
 
-        self.assertIn("## 確：", core_page)
+        self.assertIn("## 確\n", core_page)
         self.assertNotIn("## 認：", core_page)
 
     def test_low_confidence_page_collects_missing_core_meaning_candidates(self):

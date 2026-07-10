@@ -1393,7 +1393,10 @@ git diff --check -- . ':(exclude).obsidian/**'
 
 结果：通过。
 
+
 ### 11 N2 Word-Formation Learning Routes
+
+> 词元页的目标词/锚点展示契约已由 milestone 12 简化；本节数量保留为实现时基线。
 
 Result：Implementation Done。
 
@@ -1480,5 +1483,68 @@ python3 shared/vocab/scripts/build_vocab.py --check
 ```bash
 git diff --check -- . ':(exclude).obsidian/**'
 ```
+
+结果：通过。
+
+### 12 Morpheme Readings And Learning View Cleanup
+
+Result：Implementation Done。
+
+变更：
+
+- `morphemes.csv` 新增 `readings` 和 `reading_rule_zh`，当前 88 个正式词元组全部完成人工读音审核。
+- N2 `word-formation/01-03` 合并 N2/N3/N4/N5 reviewed 关系，共展示 367 条正式关系。
+- 删除家族统计目录、目标词/锚点分区、等级列和空锚点提示。
+- `確` 显示 `カク`，`不` 显示 `フ／ブ`，`上` 显示 `あがる／あげる／のぼる` 及使用提示。
+- `01-08` 子页删除重复的 `N2` 标题前缀；根索引继续保留 N2 上下文。
+- 共享正式词元页同步读音和方向；无人工读音的动态低置信候选保留原审计格式。
+- 1809 个 N2 词的主路径和路由分布保持不变。
+
+页面噪音审计：
+
+| 标记 | 出现次数 |
+|---|---:|
+| `N2 目标词` | 0 |
+| `低等级记忆锚点` | 0 |
+| `家族目录` | 0 |
+| `暂无逐词审核` | 0 |
+| 学习页等级列 | 0 |
+
+命令：
+
+```bash
+python3 -m unittest discover shared/tools/tests
+```
+
+结果：通过。
+
+```text
+Ran 11 tests in 1.475s
+OK
+```
+
+命令：
+
+```bash
+python3 -m unittest discover shared/vocab/tests
+```
+
+结果：通过。
+
+```text
+Ran 115 tests in 476.387s
+OK
+```
+
+命令：
+
+```bash
+python3 shared/tools/scripts/build_n2_learning_completion.py --check
+python3 shared/vocab/scripts/build_vocab.py --check
+```
+
+结果：通过；N2 路由仍为 1809 词，正式合并词库仍为 5333 词。
+
+命令：全仓 Markdown 相对链接检查和 `git diff --check -- . ':(exclude).obsidian/**'`。
 
 结果：通过。

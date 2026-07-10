@@ -100,6 +100,8 @@ MORPHEME_FIELDS = [
     "morpheme_id",
     "morpheme",
     "kind",
+    "readings",
+    "reading_rule_zh",
     "core_meaning_zh",
     "exam_signal",
     "priority",
@@ -8077,6 +8079,8 @@ def dynamic_kanji_morpheme(kanji: str) -> dict:
         "morpheme_id": f"kanji:{kanji}",
         "morpheme": kanji,
         "kind": "kanji_morpheme",
+        "readings": "",
+        "reading_rule_zh": "",
         "core_meaning_zh": "",
         "exam_signal": "KANJIDIC2 已提供汉字事实；中文学习义待人工确认。",
         "priority": "99",
@@ -8273,17 +8277,54 @@ def word_family_table(records: List[dict]) -> str:
     return "\n".join(lines)
 
 
-def render_word_family_section(morpheme: Mapping[str, str], records: List[dict]) -> List[str]:
+def morpheme_reading_display(morpheme: Mapping[str, str]) -> str:
+    return "／".join(
+        f"`{form}`"
+        for form in morpheme.get("readings", "").split("|")
+        if form
+    )
+
+
+def render_morpheme_learning_metadata(morpheme: Mapping[str, str]) -> List[str]:
     core_meaning = morpheme.get("core_meaning_zh", "") or "待补中文核心义"
-    lines = [
-        f"## {morpheme.get('morpheme', '')}：{core_meaning}",
-        "",
-        f"考试价值：{morpheme.get('exam_signal', '') or '先作为候选词元审查，不进入正式记忆。'}",
-        "",
-        f"覆盖 {len(records)} 个词。置信度：`{morpheme.get('confidence', '') or records[0].get('confidence', '')}`。来源：`{morpheme.get('source_refs', '') or '-'}`。",
-        "",
-        word_family_table(records),
-    ]
+    values = []
+    readings = morpheme_reading_display(morpheme)
+    if readings:
+        values.append(f"**读音**：{readings}")
+    if morpheme.get("reading_rule_zh", ""):
+        values.append(f"**读音提示**：{morpheme['reading_rule_zh']}")
+    values.extend(
+        [
+            f"**方向**：{core_meaning}",
+            f"**信号**：{morpheme.get('exam_signal', '') or '先作为候选词元审查，不进入正式记忆。'}",
+        ]
+    )
+    return [f"{value}<br>" if index < len(values) - 1 else value for index, value in enumerate(values)]
+
+
+def render_word_family_section(morpheme: Mapping[str, str], records: List[dict]) -> List[str]:
+    if morpheme.get("readings") or morpheme.get("reading_rule_zh"):
+        lines = [
+            f"## {morpheme.get('morpheme', '')}",
+            "",
+            *render_morpheme_learning_metadata(morpheme),
+            "",
+        ]
+    else:
+        core_meaning = morpheme.get("core_meaning_zh", "") or "待补中文核心义"
+        lines = [
+            f"## {morpheme.get('morpheme', '')}：{core_meaning}",
+            "",
+            f"考试价值：{morpheme.get('exam_signal', '') or '先作为候选词元审查，不进入正式记忆。'}",
+            "",
+        ]
+    lines.extend(
+        [
+            f"覆盖 {len(records)} 个词。置信度：`{morpheme.get('confidence', '') or records[0].get('confidence', '')}`。来源：`{morpheme.get('source_refs', '') or '-'}`。",
+            "",
+            word_family_table(records),
+        ]
+    )
     reviewed_notes = [
         record.get("formation_note", "")
         for record in records
@@ -10208,6 +10249,11 @@ def audit_word_morpheme_data(entries: List[dict], issues: Dict[str, List[str]]) 
             issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid kind: {row.get('kind', '')}")
         if row.get("confidence") not in MORPHEME_CONFIDENCE_ORDER or row.get("confidence") in {"", "exclude"}:
             issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid confidence: {row.get('confidence', '')}")
+        readings = row.get("readings", "")
+        if readings:
+            forms = readings.split("|")
+            if any(not form or form != form.strip() for form in forms) or len(forms) != len(set(forms)):
+                issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid readings: {readings}")
         if not str(row.get("priority", "")).isdigit():
             issues["word_family"].append(f"{morpheme_id or 'row ' + str(index)} has invalid priority: {row.get('priority', '')}")
     for morpheme_id, count in seen_ids.items():
@@ -10948,7 +10994,7 @@ def write_data_readme(entries: List[dict]) -> None:
         "- `known-issues.csv`：已知错误和防回归期望。",
         "- `source-votes.csv`：候选来源、词典事实来源、频率来源的分层证据。",
         "- `taxonomy.csv`：一级主题、二级小类、学习理由和考试信号。",
-        "- `morphemes.csv`：词元学习层字段；只放可讲解的中文核心义和考试识别信号。",
+        "- `morphemes.csv`：词元学习层字段；保存人工审核的家族读音、中文核心义和考试识别信号。",
         "- `word-morpheme-overrides.csv`：逐词裁定词元关系；只有 `reviewed` 的高/中置信关系可进入正式学习页。",
         "- `formation-families.csv`：N2 构词学习家族的模式、考试信号和固定学习动作。",
         "- `word-formation-overrides.csv`：N2 逐词主路径覆盖；负责固定表达、拟声拟态、和语家族及例外。",
@@ -11007,6 +11053,8 @@ def write_data_readme(entries: List[dict]) -> None:
             "| `issue_tags` | 质量层字段；来自 `known-issues.csv` 或 `review-status.csv` 的错误标签。 |",
             "| `needs_review` | 兼容字段；由 `review_status` 派生，`reviewed` 为 `no`，其他为 `yes`。 |",
             "| `morpheme_id` | 词元层稳定 ID；前缀、后缀、汉字语素和动作核心分开命名。 |",
+            "| `readings` | 当前词元家族实际使用的人工审核读音；多读音用 `|` 分隔。 |",
+            "| `reading_rule_zh` | 多读音、连浊、促音或随词变化的中文提示。 |",
             "| `core_meaning_zh` | 词元中文核心义；只写人工可讲解的学习义，不用机器翻译补。 |",
             "| `formation_note` | 词和词元的构词说明；覆盖自动抽取时写入 `word-morpheme-overrides.csv`。 |",
             "| `primary_route` | N2 词的唯一主学习路径；与词元关系状态分开。 |",
@@ -11036,6 +11084,7 @@ def write_data_readme(entries: List[dict]) -> None:
             "- `mnemonic_zh` 只回答“怎么用荒唐但有效的方式记住它”。",
             "- `confusion_note` 记录易混词、搭配、接续和自他动词边界。",
             "- `morphemes.csv` 只回答“这个词元在学习上怎么帮助判断”，不替代词义。",
+            "- `readings` 描述当前已审核家族的实际读法，不等于 KANJIDIC2 的全部音训读。",
             "- 自动字符命中一律是 `candidate`；只有 `word-morpheme-overrides.csv` 的逐词 `reviewed` 关系才能进入正式词元页。",
             "- `word-formation-overrides.csv` 只决定主学习路径，不会把候选词元升级为正式关系。",
             "- KANJIDIC2 子集只作为汉字事实来源；中文词元解释必须人工写入 `morphemes.csv`。",

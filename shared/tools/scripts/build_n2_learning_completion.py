@@ -871,16 +871,6 @@ def relation_sort_key(record: dict) -> tuple:
     )
 
 
-def anchor_sort_key(record: dict) -> tuple:
-    entry = record["entry"]
-    return (
-        vocab_core.LEVEL_RANK[entry["level"]],
-        entry_priority(entry),
-        entry["reading"],
-        entry["expression"],
-    )
-
-
 def word_formation_projection(entries: list[dict] | None = None) -> dict:
     all_entries = list(entries) if entries is not None else read_csv(VOCAB_DATA)
     families = load_formation_families()
@@ -901,33 +891,29 @@ def word_formation_projection(entries: list[dict] | None = None) -> dict:
 
     morpheme_groups = []
     for morpheme_id, group_records in main_by_morpheme.items():
-        n2_records = sorted(
-            (record for record in group_records if record["entry"]["level"] == "N2"),
+        if not any(record["entry"]["level"] == "N2" for record in group_records):
+            continue
+        reviewed_records = sorted(
+            group_records,
             key=lambda record: (
                 entry_priority(record["entry"]),
                 record["entry"]["reading"],
                 record["entry"]["expression"],
+                vocab_core.LEVEL_RANK[record["entry"]["level"]],
             ),
         )
-        if not n2_records:
-            continue
-        anchors = sorted(
-            (record for record in group_records if record["entry"]["level"] != "N2"),
-            key=anchor_sort_key,
-        )[:5]
         morpheme_groups.append(
             (
                 morpheme_id,
                 {
                     "morpheme": group_records[0]["morpheme"],
-                    "n2_records": n2_records,
-                    "anchors": anchors,
+                    "records": reviewed_records,
                 },
             )
         )
     morpheme_groups.sort(
         key=lambda item: vocab_core.word_family_group_sort_key(
-            (item[0], item[1]["n2_records"] + item[1]["anchors"])
+            (item[0], item[1]["records"])
         )
     )
 
@@ -1086,6 +1072,10 @@ def audit_word_formation_data(projection: dict | None = None) -> list[str]:
     for row in current["route_rows"]:
         if requires_hiragana_route_review(row["entry"]) and row["route_source"] != "manual":
             issues.append(f"hiragana word missing manual route: {row['entry']['expression']}")
+    for morpheme_id, group in current["morpheme_groups"]:
+        morpheme = group["morpheme"]
+        if not morpheme.get("readings") and not morpheme.get("reading_rule_zh"):
+            issues.append(f"formal morpheme group missing reading review: {morpheme_id}")
     recall_rows = load_vocab_recall_rows()
     issues.extend(audit_vocab_recall_rows(recall_rows))
     expected_routes = {
@@ -1099,14 +1089,12 @@ def audit_word_formation_data(projection: dict | None = None) -> list[str]:
     return issues
 
 
-def morpheme_record_table(records: list[dict], include_level: bool = False) -> list[str]:
-    headers = ["词", "读音"] + (["等级"] if include_level else []) + ["中文义", "构词记忆"]
+def morpheme_record_table(records: list[dict]) -> list[str]:
+    headers = ["词", "读音", "中文义", "构词联系"]
     lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
     for record in records:
         entry = record["entry"]
         values = [f"`{markdown_cell(entry['expression'])}`", f"`{markdown_cell(entry['reading'])}`"]
-        if include_level:
-            values.append(entry["level"])
         values.extend(
             [
                 markdown_cell(vocab_core.display_zh(entry)),
@@ -1122,41 +1110,19 @@ def render_morpheme_page(title: str, intro: str, groups: list[tuple[str, dict]])
         f"# {title}",
         "",
         intro,
-        "",
-        "本页只展示逐词 `reviewed` 的关系。自动字符命中只留在共享审计页。",
-        "",
-        "## 家族目录",
-        "",
-        "| 词元 | N2 目标词 | 低等级锚点 | 核心方向 |",
-        "|---|---:|---:|---|",
     ]
-    for _morpheme_id, group in groups:
-        morpheme = group["morpheme"]
-        lines.append(
-            f"| {markdown_cell(morpheme['morpheme'])} | {len(group['n2_records'])} | "
-            f"{len(group['anchors'])} | {markdown_cell(morpheme['core_meaning_zh'])} |"
-        )
     for _morpheme_id, group in groups:
         morpheme = group["morpheme"]
         lines.extend(
             [
                 "",
-                f"## {morpheme['morpheme']}：{morpheme['core_meaning_zh']}",
+                f"## {morpheme['morpheme']}",
                 "",
-                f"考试信号：{morpheme['exam_signal']}",
+                *vocab_core.render_morpheme_learning_metadata(morpheme),
                 "",
-                "### N2 目标词",
-                "",
-                *morpheme_record_table(group["n2_records"]),
-                "",
-                "### 低等级记忆锚点",
-                "",
+                *morpheme_record_table(group["records"]),
             ]
         )
-        if group["anchors"]:
-            lines.extend(morpheme_record_table(group["anchors"], include_level=True))
-        else:
-            lines.append("暂无逐词审核的 N3/N4/N5 锚点；不要用自动命中补齐。")
     return "\n".join(lines) + "\n"
 
 
@@ -1233,7 +1199,7 @@ def render_affix_page(projection: dict) -> str:
     ]
     route_rows = [row for row in projection["route_rows"] if row["primary_route"] == "affix_pattern"]
     text = render_morpheme_page(
-        "N2 接辞与格式",
+        "接辞与格式",
         "先确认接续位置和语义功能。尚未审核的波浪线项目按完整格式学习，不当作词元结论。",
         groups,
     ).rstrip()
@@ -1248,7 +1214,7 @@ def render_compound_wago_page(projection: dict) -> str:
     ]
     wago_rows = [row for row in projection["route_rows"] if row["primary_route"] == "wago_family"]
     text = render_morpheme_page(
-        "N2 复合动词与和语家族",
+        "复合动词与和语家族",
         "动作词元训练方向和结果；和语家族训练基本形、词性、自他和派生对照。",
         groups,
     ).rstrip()
@@ -1266,7 +1232,7 @@ def render_loanword_page(projection: dict) -> str:
     for row in rows:
         grouped[row["entry"].get("semantic_group", "未分类")].append(row)
     lines = [
-        "# N2 外来语",
+        "# 外来语",
         "",
         "按正式语义小类组织。固定动作是声音到片假名拼写，再到中文义和易混义。",
     ]
@@ -1285,7 +1251,7 @@ def render_whole_word_page(projection: dict) -> str:
     for row in rows:
         grouped[(row["primary_route"], row["entry"].get("semantic_group", "未分类"))].append(row)
     lines = [
-        "# N2 整词路线",
+        "# 整词路线",
         "",
         "这里不是失败桶。没有可靠家族时，最稳的学习单位就是读音、完整词义和一个高频搭配。",
     ]
@@ -1296,7 +1262,7 @@ def render_whole_word_page(projection: dict) -> str:
 
 def render_route_index(projection: dict) -> str:
     lines = [
-        "# N2 全量构词路线索引",
+        "# 全量构词路线索引",
         "",
         "1809 个 N2 词各出现一次。主路径决定第一次学习动作；辅助路径只用于复习和迁移。",
         "",
@@ -1394,19 +1360,19 @@ def word_formation_learning_outputs(projection: dict | None = None) -> dict[str,
         "index.md": render_word_formation_index(current),
         "01-affix-patterns.md": render_affix_page(current),
         "02-kanji-morpheme-families.md": render_morpheme_page(
-            "N2 汉字词元家族",
+            "汉字词元家族",
             "只保留逐词确认能稳定贡献完整词义的汉字词元关系。",
             kanji_groups,
         ),
         "03-compound-verbs-wago.md": render_compound_wago_page(current),
         "04-fixed-expressions.md": render_family_route_page(
-            "N2 固定表达",
+            "固定表达",
             "按场景和角色整体产出，不逐字拆敬语和寒暄。",
             fixed_rows,
             current["families"],
         ),
         "05-mimetics-reduplication.md": render_family_route_page(
-            "N2 拟声拟态与叠词",
+            "拟声拟态与叠词",
             "按动作图像、声音、外观和语气组织，训练语境选择。",
             mimetic_rows,
             current["families"],
