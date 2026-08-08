@@ -38,4 +38,4 @@
 
 原因：当前 Codex 会话绑定本地路径；内部结构先稳定，外层 rename 才有明确边界。
 
-后果：本计划完成后再单独安排 `nihongo-n3-compass` 到 `nihongo-compass` 的目录/远端 rename。
+后果：本地目录与远端仓库已统一为 `nihongo-compass`。
