@@ -10,8 +10,6 @@
 | [N2 进度仪表盘](dashboard.md) | 每周更新知识、执行、模拟和风险状态。 |
 | [文字・語彙](knowledge/moji-goi/index.md) | 汉字读音、构词、抽象词、搭配和语域。 |
 | [文法](knowledge/grammar/index.md) | N2 语法体系、接续、语气、逻辑关系和语序拆块。 |
-| [N2 全量词汇](knowledge/moji-goi/n2-full/index.md) | 1809 个 N2 词的全量学习入口。 |
-| [N2 全量语法](knowledge/grammar/full/index.md) | 191 条 N2 语法的全量学习入口。 |
 | [敬語・待遇表現](knowledge/keigo/index.md) | 尊敬语、谦让语、丁宁语、职场和服务表达。 |
 | [考试执行](exam/timing.md) | 限时、阅读听力执行、模拟、疲劳和错题闭环。 |
 | [N3 归档](../n3/ARCHIVE.md) | 已完成的 N3 备考材料。 |

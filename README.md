@@ -10,7 +10,7 @@
 | [N3 归档](n3/ARCHIVE.md) | 已完成的 2026 年 7 月 N3 备考资料。 |
 | [共享词汇系统](shared/vocab/generated/kanji.md) | N2/N3/N4/N5 融合词表和汉字生成产物。 |
 | [词汇源数据](shared/vocab/data/README.md) | 正式词库、人工释义、分类、审计状态和来源证据。 |
-| [结构重构计划](docs/plans/restructure/README.md) | 本仓库从 N2 根目录重构为 Nihongo Compass 的执行计划。 |
+| [结构重构历史](docs/archive/plans/restructure/README.md) | 本仓库从 N2 根目录重构为 Nihongo Compass 的历史实施记录。 |
 | [全局计划索引](docs/plans/README.md) | 历史计划、N2 计划和结构计划的总索引。 |
 
 ## 结构原则
