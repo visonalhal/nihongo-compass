@@ -1,6 +1,6 @@
 # AGENTS 工作流指南
 
-治理 profile：`nihongo-content`。这是轻量内容项目，不要把它当成重型软件工程仓库处理。
+这是轻量内容项目，不要把它当成重型软件工程仓库处理。项目不启用额外治理 Skill，依赖全局合同和本文件的内容边界。
 
 ## Git 工作流
 
@@ -18,13 +18,11 @@
 - 词汇源数据在 `shared/vocab/data/**`；生成产物在 `shared/vocab/generated/**`。不要手改生成产物来绕过数据或脚本问题。
 - 社区来源在 `shared/community/data/**`，只作为候选和元数据；正式词库仍以 `shared/vocab/data/**` 为准。
 
-## Skills 边界
+## 能力边界
 
-- 默认可用：`intent-routing`、`brainstorming-lite`、`verification-before-completion-lite`。
-- `brainstorming-lite` 只在学习路线、章节结构或内容取舍不清时使用；简单改错、补例句、改表格直接做。
-- `testing-quality` 已废弃，不要使用。
-- 不使用 `build-web-apps`、原始 Superpowers workflow、前端设计、E2E、Playwright、PR review 流程，除非用户明确把任务改成对应工程任务。
-- 只有脚本报错、测试失败、生成结果明显不符合预期，或用户明确要求排障时，才使用 `systematic-debugging-lite`。
+- 不假定历史治理文档或磁盘里出现过的 Skill 仍然可用；只使用当前会话实际暴露且与任务明确匹配的最小能力集合。
+- 普通内容编辑、改错、补例句和表格维护直接完成，不升级成 brainstorming、TDD、前端、E2E、PR review 或多 Agent 流程。
+- 只有真实脚本错误、测试失败、生成异常或用户明确要求排障时，才进入系统化诊断。
 
 ## 内容规则
 
