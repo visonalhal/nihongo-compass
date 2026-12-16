@@ -1,1 +1,0 @@
-"""Community metadata support package."""

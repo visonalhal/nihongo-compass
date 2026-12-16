@@ -1,31 +1,30 @@
 # Nihongo Compass
 
-日语 JLPT 备考资料库。根目录只做路由：学习内容按级别进入，跨级别数据和工具进入 `shared/`。
+面向 **2027 年 7 月 JLPT N2** 的轻量日语备考资料库。目录扁平清晰，所有学习笔记全假名注音，打开即读。
 
 ## 主入口
 
-| 入口 | 用途 |
-|---|---|
-| [N2 当前主线](n2/README.md) | 面向 2026 年 12 月 JLPT N2 的学习计划、知识体系和考试执行。 |
-| [N3 归档](n3/ARCHIVE.md) | 已完成的 2026 年 7 月 N3 备考资料。 |
-| [共享词汇系统](shared/vocab/generated/kanji.md) | N2/N3/N4/N5 融合词表和汉字生成产物。 |
-| [词汇源数据](shared/vocab/data/README.md) | 正式词库、人工释义、分类、审计状态和来源证据。 |
-| [结构重构历史](docs/archive/plans/restructure/README.md) | 本仓库从 N2 根目录重构为 Nihongo Compass 的历史实施记录。 |
-| [全局计划索引](docs/plans/README.md) | 历史计划、N2 计划和结构计划的总索引。 |
+| 模块 | 入口 | 内容概览 |
+|---|---|---|
+| **总大纲** | [知识大纲与跨课辨析](syllabus.md) | 25 篇精编课程目录 + 9 大跨课易混语法家族一键跳转 |
+| **文法** | [文法 12 课金句主线](grammar/index.md) | `00` 先修 + `01–12` 正式课（30 秒速查表 + 金句卡片流 + 小测） |
+| **文字・語彙** | [文字词汇 8 课精讲](moji-goi/index.md) | 读音、接辞、复合动词、7 组近义词、搭配、高频副词、拟态词、外来语 |
+| **敬語** | [敬语 4 课实战](keigo/index.md) | 主体与内外圈、10 组特殊动词、职场缓冲套话、4 大听力对话 |
+| **词库** | [词汇系统总览](vocab/README.md) | [N2 专项核心词表](vocab/n2/index.md)（5 册按提分顺序）+ [N5–N3 完整基础词表](vocab/foundation/index.md)（3,524 词） |
+| **备考执行** | [备考计划](plan.md) · [进度仪表盘](dashboard.md) · [错题本](exam/error-log.md) | 阶段节奏、阅读/听力/限时执行清单与错题回流 |
 
-## 结构原则
+## 目录地图
 
-- `n2/` 是当前主学习入口。
-- `n3/` 只作为历史归档查阅，不作为当前主线继续扩写。
-- `shared/vocab/` 是词汇数据、生成产物、脚本和测试。
-- `shared/community/` 是社区来源元数据，不直接等同正式词库。
-- `shared/tools/` 是跨语法、词汇和 N2 学习页的维护工具。
-- `docs/` 记录计划、证据和历史决策。
-
-## 使用顺序
-
-1. 当前备考先看 [n2/README.md](n2/README.md)。
-2. 每周更新 [N2 dashboard](n2/dashboard.md)。
-3. 学习内容只从 `n2/knowledge/` 和 `n2/exam/` 进入。
-4. 词义、读音、分类或生成结果可疑时，回到 `shared/vocab/data/**` 和脚本验证。
-5. 旧 N3 内容只从 `n3/` 查回，不在归档里继续扩写。
+```text
+nihongo-compass/
+├── README.md        # 首页导航
+├── syllabus.md      # 25 课知识大纲 + 跨课易混辨析
+├── plan.md          # 2027-07 N2 备考计划
+├── dashboard.md     # 每周进度与风险看板
+├── grammar/         # 文法 12 课（00 先修 + 01–12 正式课）
+├── moji-goi/        # 文字・語彙 8 课精讲
+├── keigo/           # 敬语 4 课实战
+├── vocab/           # 词库（n2/ 专项 5 册 + foundation/ N5–N3 分级 + data/ CSV）
+├── exam/            # 阅读、听力、限时、模考与错题本
+└── scripts/         # 词表生成与全库校验脚本
+```
